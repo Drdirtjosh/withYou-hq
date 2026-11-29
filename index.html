@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>withYou HQ — Command Center</title>
+  <meta name="theme-color" content="#134e2a" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN GATE -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="logo-icon.png" alt="withYou" class="login-logo" />
+      <h1>withYou HQ</h1>
+      <p class="muted">Private Yes / No / Edit command center</p>
+      <form id="loginForm">
+        <input type="password" id="loginPassword" class="text-input" placeholder="Admin Password" required />
+        <button type="submit" class="btn btn-green full-width" id="loginBtn">Unlock HQ</button>
+      </form>
+      <p id="loginErr" class="err-text hidden"></p>
+    </div>
+  </div>
+
+  <!-- MAIN HQ APP -->
+  <div id="hqShell" class="hidden">
+    <header class="top-bar">
+      <div class="brand">
+        <img src="logo-icon.png" alt="withYou" class="brand-logo" />
+        <span class="brand-name">withYou HQ</span>
+      </div>
+      <div class="top-actions">
+        <a href="/watch" target="_blank" class="pill-link">🎬 /watch</a>
+        <button class="btn-ghost" id="logoutBtn">Lock</button>
+      </div>
+    </header>
+
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="inbox">📥<span>Inbox</span><em class="badge hidden" id="inboxBadge">0</em></button>
+      <button class="tab-btn" data-tab="profit">💵<span>Profit</span></button>
+      <button class="tab-btn" data-tab="commercials">🎬<span>Ads</span></button>
+      <button class="tab-btn" data-tab="emails">📧<span>Emails</span></button>
+      <button class="tab-btn" data-tab="brain">🧠<span>Brain</span></button>
+    </nav>
+
+    <main class="main-wrap">
+      <!-- 1. INBOX (YES / NO / EDIT) -->
+      <section class="view active" id="tab-inbox">
+        <div class="section-head">
+          <h2>Yes / No / Edit Queue</h2>
+          <button class="btn btn-outline btn-sm" id="runSignalCheckBtn">✨ Check Signals</button>
+        </div>
+        <p class="muted small-mb">Every edit or rejection teaches HQ your voice and preferences. Ad buys can also be approved by replying <strong>YES</strong>, <strong>NO</strong>, or <strong>EDIT:</strong> to your SMS.</p>
+        <div id="queueList" class="stack"></div>
+      </section>
+
+      <!-- 2. PROFIT & USAGE -->
+      <section class="view" id="tab-profit">
+        <div class="section-head">
+          <h2>Profit &amp; Live Usage</h2>
+          <button class="btn btn-outline btn-sm" id="refreshMetricsBtn">↻ Refresh</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Today's Net Profit</div>
+            <div class="kpi-val" id="kpiTodayProfit">$0.00</div>
+            <div class="kpi-sub" id="kpiTodayBreak">Rev $0 • Cost $0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Month Net Profit</div>
+            <div class="kpi-val" id="kpiMonthProfit">$0.00</div>
+            <div class="kpi-sub" id="kpiMonthBreak">Rev $0 • Cost $0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>API Cost Breakdown (This Month)</h3>
+          <div id="apiBreakdown" class="metric-rows"></div>
+        </div>
+
+        <div class="card">
+          <h3>Guest Activity &amp; Where They Use withYou</h3>
+          <div id="guestTabsList" class="metric-rows"></div>
+          <div class="divider"></div>
+          <h3>Commercial Referral Links (?ref=)</h3>
+          <div id="refLeaderboard" class="metric-rows"></div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Log Revenue / Ad Spend</h3>
+          <div class="row-gap">
+            <input type="number" step="0.01" id="logRevInput" class="text-input" placeholder="Square Sale ($)" />
+            <input type="number" step="0.01" id="logAdInput" class="text-input" placeholder="Ad Spend ($)" />
+            <button class="btn btn-green" id="logFinanceBtn">Log</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. COMMERCIALS & SOCIAL -->
+      <section class="view" id="tab-commercials">
+        <div class="section-head">
+          <h2>Commercials &amp; Social</h2>
+          <a href="/watch" target="_blank" class="btn btn-outline btn-sm">View Public Page →</a>
+        </div>
+
+        <div class="card">
+          <h3>Upload / Add Commercial</h3>
+          <p class="muted small-mb">Published commercials auto-post to your live <code>/watch</code> showcase page with tracking links.</p>
+          <input type="text" id="commTitle" class="text-input mb" placeholder="Title (e.g., Traveling Nurse — Different Clocks)" />
+          <input type="text" id="commHook" class="text-input mb" placeholder="Short description / tagline" />
+          <div class="row-gap mb">
+            <input type="text" id="commAudience" class="text-input" placeholder="Target audience (e.g., Night-shift nurses)" />
+            <input type="text" id="commRef" class="text-input" placeholder="ref tag (e.g., nurse)" />
+          </div>
+          <input type="file" id="commFile" accept="video/*" class="text-input mb" />
+          <input type="text" id="commUrl" class="text-input mb" placeholder="Or paste direct MP4 / video URL" />
+          <label class="check-row mb"><input type="checkbox" id="commPublished" checked /> Auto-publish to public /watch page</label>
+          <button class="btn btn-green full-width" id="saveCommBtn">+ Save Commercial</button>
+        </div>
+
+        <div id="commercialsList" class="stack"></div>
+      </section>
+
+      <!-- 4. EMAILS & NEWSLETTERS -->
+      <section class="view" id="tab-emails">
+        <div class="section-head">
+          <h2>Emails &amp; Newsletters</h2>
+          <span class="pill" id="memberCountPill">0 contacts</span>
+        </div>
+
+        <div class="card">
+          <h3>AI Draft to Approval Queue</h3>
+          <input type="text" id="nlSubject" class="text-input mb" placeholder="Subject (e.g., New Dr. Dirt Storybooks + Voice Tips)" />
+          <textarea id="nlTopic" class="text-input mb" rows="2" placeholder="What should this newsletter or email cover?"></textarea>
+          <div class="row-gap">
+            <button class="btn btn-green flex-1" id="draftNewsletterBtn">📰 Draft Newsletter</button>
+            <button class="btn btn-dark flex-1" id="draftCloneRemBtn">⏳ Draft 72h Reminder</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Add Subscriber Email</h3>
+          <div class="row-gap">
+            <input type="text" id="subName" class="text-input" placeholder="Name" />
+            <input type="email" id="subEmail" class="text-input" placeholder="email@example.com" />
+            <button class="btn btn-green" id="addSubBtn">Add</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Saved Members &amp; Subscribers</h3>
+          <div id="membersList" class="metric-rows"></div>
+        </div>
+      </section>
+
+      <!-- 5. BRAIN & SETTINGS -->
+      <section class="view" id="tab-brain">
+        <h2>AI Brain &amp; Guardrails</h2>
+
+        <div class="card">
+          <h3>Connected Pipes</h3>
+          <div id="statusBadges" class="badge-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3>Hard Spend Guardrails &amp; App URL</h3>
+          <label class="field-lbl">Main withYou App URL
+            <input type="text" id="setAppUrl" class="text-input" />
+          </label>
+          <div class="row-gap">
+            <label class="field-lbl flex-1">Max Daily Ad Cap ($)
+              <input type="number" id="setDailyCap" class="text-input" min="1" />
+            </label>
+            <label class="field-lbl flex-1">Max Monthly Cap ($)
+              <input type="number" id="setMonthlyCap" class="text-input" min="5" />
+            </label>
+          </div>
+          <label class="check-row mb"><input type="checkbox" id="setAutoTextAds" checked /> Automatically text me for YES/NO verification on Ad Spend</label>
+          <button class="btn btn-green full-width" id="saveSettingsBtn">Save Guardrails</button>
+        </div>
+
+        <div class="card">
+          <h3>Edit-to-Learn Memory</h3>
+          <p class="muted small-mb">Rules HQ learned from your edits and rejections. Every future draft follows these automatically.</p>
+          <div id="rulesList" class="stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>✏️ Edit &amp; Approve (Teaches HQ)</h3>
+        <button class="close-btn" id="closeEditModal">&times;</button>
+      </div>
+      <input type="text" id="editTitleInput" class="text-input mb" />
+      <textarea id="editBodyInput" class="text-input mb" rows="6"></textarea>
+      <button class="btn btn-green full-width" id="confirmEditBtn">Save Edit, Approve &amp; Learn</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
