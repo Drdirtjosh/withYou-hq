@@ -1,208 +1,2097 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>withYou HQ — Command Center</title>
-  <meta name="theme-color" content="#134e2a" />
-  <link rel="stylesheet" href="styles.css" />
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+ <title>withYou HQ — Master Command Center (v22)</title>
+ <meta name="theme-color" content="#0c2217" />
+ <meta name="apple-mobile-web-app-capable" content="yes" />
+ <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+ <meta name="apple-mobile-web-app-title" content="withYou HQ" />
+ <link rel="manifest" href="manifest.json" />
+ <style>
+ /* === WITHYOU HQ v22 — HIGH-VISIBILITY & THUMB-FRIENDLY COMMAND CENTER === */
+ :root {
+ --bg-deep: #07130d;
+ --bg-grad-top: #123120;
+ --header-bg: rgba(9, 25, 17, 0.97);
+ --card: #112a1d;
+ --card-2: #173826;
+ --row-bg: #0c1f15;
+ --input-bg: #07140d;
+ --gold: #f3c969;
+ --gold-bright: #ffe08a;
+ --gold-border: rgba(243, 201, 105, 0.44);
+ --border-soft: rgba(243, 201, 105, 0.28);
+ --text-main: #fffdf7;
+ --text-sub: #d7e6dc;
+ --btn-gold-fg: #1b1304;
+ --green-ok: #34d399;
+ --green-bg: rgba(16, 185, 129, 0.2);
+ --amber-warn: #fbbf24;
+ --red-alert: #f87171;
+ --red-bg: rgba(220, 38, 38, 0.26);
+ --soil-bg: rgba(124, 77, 35, 0.34);
+ --soil-border: #d99b52;
+ --sky-bg: rgba(14, 165, 233, 0.24);
+ --sky-border: #7dd3fc;
+ --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+ --radius: 16px;
+ }
+
+ body.daylight-mode {
+ --bg-deep: #f4efe3;
+ --bg-grad-top: #ebe3d0;
+ --header-bg: rgba(252, 249, 242, 0.98);
+ --card: #ffffff;
+ --card-2: #f7f2e6;
+ --row-bg: #fcf9f2;
+ --input-bg: #ffffff;
+ --gold: #8a5a10;
+ --gold-bright: #114a28;
+ --gold-border: #bfa05a;
+ --border-soft: #d5c59d;
+ --text-main: #102318;
+ --text-sub: #355040;
+ --btn-gold-fg: #1a1204;
+ --green-ok: #0f764a;
+ --green-bg: rgba(16, 185, 129, 0.16);
+ --red-alert: #b91c1c;
+ --red-bg: rgba(220, 38, 38, 0.12);
+ --soil-bg: rgba(146, 92, 40, 0.15);
+ --soil-border: #8c5828;
+ --sky-bg: rgba(2, 132, 199, 0.14);
+ --sky-border: #0369a1;
+ --shadow: 0 8px 22px rgba(18, 40, 26, 0.1);
+ }
+
+ * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+ html, body {
+ margin: 0; padding: 0;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+ font-size: 16px;
+ line-height: 1.5;
+ background: radial-gradient(circle at top, var(--bg-grad-top) 0%, var(--bg-deep) 74%) fixed;
+ color: var(--text-main);
+ min-height: 100vh;
+ }
+ .hidden { display: none !important; }
+ h1, h2, h3 {
+ font-family: Georgia, "Times New Roman", serif;
+ margin: 0 0 8px;
+ color: var(--text-main);
+ line-height: 1.25;
+ }
+ h2 { font-size: 1.38rem; }
+ h3 { font-size: 1.14rem; }
+ p { margin: 0 0 10px; line-height: 1.5; }
+ a { color: var(--gold-bright); font-weight: 700; }
+ code {
+ background: rgba(243, 201, 105, 0.16);
+ padding: 2px 6px;
+ border-radius: 6px;
+ font-size: 0.88em;
+ }
+
+ /* Login */
+ .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+ .login-card {
+ width: 100%; max-width: 430px; background: var(--card);
+ border: 2px solid var(--gold-border); border-radius: 22px; padding: 30px 24px;
+ box-shadow: var(--shadow); text-align: center;
+ }
+ .crest-svg { width: 68px; height: 68px; margin: 0 auto 12px; display: block; }
+
+ /* Top Header + Heartbeat */
+ .hq-top {
+ position: sticky; top: 0; z-index: 60;
+ background: var(--header-bg); backdrop-filter: blur(10px);
+ border-bottom: 2px solid var(--gold-border); padding: 10px 14px;
+ }
+ .hq-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+ .hq-brand { display: flex; align-items: center; gap: 10px; }
+ .hq-brand-icon { width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0; }
+ .hq-brand-title { font-family: Georgia, serif; font-size: 1.22rem; font-weight: 800; color: var(--gold-bright); }
+ .hq-brand-sub { font-size: 0.82rem; color: var(--text-sub); display: block; font-weight: 600; }
+ .hq-top-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+
+ .hb-strip { display: flex; gap: 7px; overflow-x: auto; padding: 9px 0 2px; scrollbar-width: none; }
+ .hb-strip::-webkit-scrollbar { display: none; }
+ .hb-pill {
+ display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+ padding: 5px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+ background: var(--card-2); border: 1.5px solid var(--border-soft); color: var(--text-main);
+ }
+ .hb-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-sub); flex-shrink: 0; }
+ .hb-pill.ok .hb-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+ .hb-pill.bad .hb-dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+ /* Always-Visible 3x3 Room Navigation Grid (Zero Hidden Horizontal Scrolling!) */
+ .hq-nav-shell {
+ max-width: 1160px;
+ margin: 12px auto 0;
+ padding: 0 14px;
+ }
+ .hq-room-grid {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 8px;
+ }
+ @media (min-width: 920px) {
+ .hq-room-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+ }
+ .tab-pill {
+ min-height: 58px;
+ padding: 8px 8px;
+ border-radius: 14px;
+ border: 1.5px solid var(--gold-border);
+ background: var(--card);
+ color: var(--text-main);
+ font-weight: 800;
+ font-size: 0.85rem;
+ line-height: 1.2;
+ cursor: pointer;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ text-align: center;
+ gap: 4px;
+ position: relative;
+ box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+ transition: transform 0.1s ease, border-color 0.15s ease;
+ }
+ .tab-pill .tp-ico { font-size: 1.22rem; line-height: 1; }
+ .tab-pill .tp-lbl { display: block; word-break: break-word; }
+ .tab-pill.active {
+ background: linear-gradient(135deg, #f7d788, #d29d39);
+ color: #191104;
+ border-color: #fff1c2;
+ box-shadow: 0 6px 18px rgba(210, 157, 57, 0.38);
+ }
+ .badge-cnt {
+ position: absolute; top: -5px; right: -4px;
+ background: #dc2626; color: #ffffff;
+ border: 2px solid var(--bg-deep);
+ border-radius: 999px; padding: 1px 7px;
+ font-size: 0.74rem; font-weight: 900;
+ }
+
+ .hq-active-room-bar {
+ display: flex; align-items: center; justify-content: space-between; gap: 10px;
+ margin-top: 10px; padding: 10px 14px; border-radius: 13px;
+ background: var(--card-2); border: 1.5px solid var(--gold-border);
+ font-weight: 800; font-size: 0.95rem;
+ }
+
+ /* Layout & High-Contrast Cards */
+ .hq-main { max-width: 1160px; margin: 0 auto; padding: 14px 14px 90px; }
+ .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+ .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px; }
+ .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 11px; margin-bottom: 14px; }
+ .card {
+ background: var(--card);
+ border: 1.5px solid var(--gold-border);
+ border-radius: var(--radius);
+ padding: 18px;
+ margin-bottom: 15px;
+ box-shadow: var(--shadow);
+ }
+ .stat-card {
+ background: var(--card-2);
+ border: 1.5px solid var(--border-soft);
+ border-radius: 15px;
+ padding: 14px;
+ }
+ .stat-lbl {
+ font-size: 0.8rem;
+ font-weight: 800;
+ color: var(--text-sub);
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ }
+ .stat-val {
+ font-size: 1.68rem;
+ font-weight: 900;
+ color: var(--gold-bright);
+ margin-top: 4px;
+ line-height: 1.15;
+ }
+ .stat-sub { font-size: 0.84rem; color: var(--text-sub); margin-top: 5px; font-weight: 600; }
+
+ /* Form Controls (16px minimum prevents iPhone auto-zoom, crisp borders!) */
+ label {
+ display: block;
+ font-size: 0.88rem;
+ font-weight: 800;
+ color: var(--gold-bright);
+ margin: 12px 0 5px;
+ }
+ input, select, textarea {
+ width: 100%;
+ min-height: 44px;
+ padding: 10px 13px;
+ border-radius: 12px;
+ border: 1.5px solid var(--gold-border);
+ background: var(--input-bg);
+ color: var(--text-main);
+ font-size: 16px;
+ font-family: inherit;
+ }
+ input:focus, select:focus, textarea:focus {
+ outline: 2px solid var(--gold);
+ outline-offset: 1px;
+ }
+ textarea { min-height: 92px; resize: vertical; line-height: 1.45; }
+ .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+ /* Tactile High-Contrast Buttons */
+ .btn {
+ display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+ min-height: 42px; padding: 10px 16px; border-radius: 12px;
+ border: 1.5px solid var(--gold-border);
+ background: var(--card-2); color: var(--text-main);
+ font-weight: 800; font-size: 0.92rem;
+ cursor: pointer; text-decoration: none;
+ }
+ .btn:active { transform: translateY(1px); }
+ .btn-gold {
+ background: linear-gradient(135deg, #f7d889, #cc9633);
+ color: var(--btn-gold-fg);
+ border: 1.5px solid #ffeab3;
+ font-weight: 900;
+ }
+ .btn-green {
+ background: #15803d;
+ border-color: #4ade80;
+ color: #ffffff;
+ }
+ .btn-red {
+ background: var(--red-bg);
+ border-color: var(--red-alert);
+ color: var(--text-main);
+ }
+ .btn-sm { min-height: 36px; padding: 7px 12px; font-size: 0.84rem; border-radius: 10px; }
+
+ .item-row {
+ background: var(--row-bg);
+ border: 1.5px solid var(--border-soft);
+ border-radius: 13px;
+ padding: 14px;
+ margin-bottom: 10px;
+ }
+ .item-row.is-sponsor { border-color: #f5c451; background: rgba(245, 196, 81, 0.1); }
+ .item-row.is-soil { border-color: var(--soil-border); background: var(--soil-bg); }
+ .item-row.is-need { border-color: var(--sky-border); background: var(--sky-bg); }
+
+ .pill-tag {
+ display: inline-flex; align-items: center; gap: 4px;
+ padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+ background: rgba(243, 201, 105, 0.2); color: var(--gold-bright);
+ border: 1px solid var(--gold-border);
+ }
+ .pill-tag.green { background: var(--green-bg); color: var(--green-ok); border-color: var(--green-ok); }
+ .pill-tag.red { background: var(--red-bg); color: var(--red-alert); border-color: var(--red-alert); }
+ .pill-tag.soil { background: var(--soil-bg); color: #fbd38d; border-color: var(--soil-border); }
+ body.daylight-mode .pill-tag.soil { color: #6b3e16; }
+ .pill-tag.sky { background: var(--sky-bg); color: #bae6fd; border-color: var(--sky-border); }
+ body.daylight-mode .pill-tag.sky { color: #075985; }
+
+ .filter-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+ .filter-chip {
+ min-height: 38px; padding: 7px 13px; border-radius: 999px;
+ border: 1.5px solid var(--border-soft); background: var(--card-2);
+ color: var(--text-main); font-weight: 800; font-size: 0.84rem; cursor: pointer;
+ }
+ .filter-chip.active {
+ background: linear-gradient(135deg, #f7d889, #cc9633);
+ color: #191104; border-color: #ffeab3;
+ }
+
+ .dock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 11px; }
+ .dock-link {
+ display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+ padding: 13px; border-radius: 14px; background: var(--card-2);
+ border: 1.5px solid var(--border-soft); color: var(--text-main);
+ }
+ .dock-ico { font-size: 1.55rem; line-height: 1; flex-shrink: 0; }
+ .dock-txt strong { display: block; font-size: 0.96rem; color: var(--gold-bright); line-height: 1.3; }
+ .dock-txt small { display: block; font-size: 0.82rem; color: var(--text-sub); margin-top: 3px; line-height: 1.35; }
+
+ .alert-strip {
+ display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+ padding: 13px 16px; border-radius: 14px; margin-bottom: 14px;
+ background: linear-gradient(135deg, rgba(245, 196, 81, 0.2), rgba(21, 128, 61, 0.25));
+ border: 2px solid var(--gold);
+ }
+
+ .toast {
+ position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+ background: #f6d580; color: #191205; padding: 12px 20px; border-radius: 999px;
+ font-weight: 900; font-size: 0.92rem; z-index: 250;
+ box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); border: 2px solid #fff3cd;
+ max-width: 92vw; text-align: center;
+ }
+
+ @media print {
+ body * { visibility: hidden; }
+ #printableFlyerArea, #printableFlyerArea * { visibility: visible; }
+ #printableFlyerArea {
+ position: fixed; inset: 0; background: #fff !important;
+ color: #111 !important; padding: 36px; text-align: center;
+ }
+ }
+ </style>
 </head>
 <body>
-  <!-- LOGIN GATE -->
-  <div id="loginScreen" class="login-screen">
-    <div class="login-card">
-      <img src="logo-icon.png" alt="withYou" class="login-logo" />
-      <h1>withYou HQ</h1>
-      <p class="muted">Private Yes / No / Edit command center</p>
-      <form id="loginForm">
-        <input type="password" id="loginPassword" class="text-input" placeholder="Admin Password" required />
-        <button type="submit" class="btn btn-green full-width" id="loginBtn">Unlock HQ</button>
-      </form>
-      <p id="loginErr" class="err-text hidden"></p>
-    </div>
-  </div>
+ <!-- LOGIN SCREEN -->
+ <div id="loginScreen" class="login-wrap hidden">
+ <div class="login-card">
+ <svg class="crest-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect width="64" height="64" rx="16" fill="#134e2a" stroke="#f3c969" stroke-width="3.2"/>
+ <text x="32" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="#fffdf7">wY</text>
+ </svg>
+ <h2>withYou HQ</h2>
+ <p style="color:var(--text-sub);font-size:0.95rem;">Master Command Center • Natural Healing for Plants and People LLC</p>
+ <form id="loginForm">
+ <label for="hqPassInput" style="text-align:left;">Admin Password</label>
+ <input type="password" id="hqPassInput" placeholder="Enter your ADMIN_PASSWORD" autocomplete="current-password" required />
+ <button type="submit" class="btn btn-gold" style="width:100%;margin-top:16px;min-height:48px;font-size:1rem;">Unlock Command Center &rarr;</button>
+ </form>
+ <p id="loginErr" style="color:var(--red-alert);font-size:0.9rem;font-weight:700;margin-top:12px;"></p>
+ </div>
+ </div>
 
-  <!-- MAIN HQ APP -->
-  <div id="hqShell" class="hidden">
-    <header class="top-bar">
-      <div class="brand">
-        <img src="logo-icon.png" alt="withYou" class="brand-logo" />
-        <span class="brand-name">withYou HQ</span>
-      </div>
-      <div class="top-actions">
-        <a href="/watch" target="_blank" class="pill-link">🎬 /watch</a>
-        <button class="btn-ghost" id="logoutBtn">Lock</button>
-      </div>
-    </header>
+ <!-- MAIN HQ COMMAND CENTER -->
+ <div id="hqApp" class="hidden">
+ <header class="hq-top" id="hqTopAnchor">
+ <div class="hq-top-row">
+ <div class="hq-brand">
+ <svg class="hq-brand-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+ <rect width="64" height="64" rx="15" fill="#134e2a" stroke="#f3c969" stroke-width="3.2"/>
+ <text x="32" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="#fffdf7">wY</text>
+ </svg>
+ <div>
+ <span class="hq-brand-title">withYou HQ</span>
+ <span class="hq-brand-sub">Command Center • alongwithyou.app</span>
+ </div>
+ </div>
+ <div class="hq-top-actions">
+ <button type="button" class="btn btn-sm" id="btnToggleDaylight" title="Switch Indoor / Outdoor Sun-Readable Contrast">☀️ Daylight</button>
+ <a class="btn btn-sm" href="https://alongwithyou.app" target="_blank" rel="noopener">🚪 Live App</a>
+ <a class="btn btn-sm" href="/watch" target="_blank" rel="noopener">🎬 /watch</a>
+ <button type="button" class="btn btn-sm btn-gold" id="btnRefreshAll">↻ Refresh</button>
+ <button type="button" class="btn btn-sm" id="btnMasterBackup">💾 Backup</button>
+ </div>
+ </div>
+ <div class="hb-strip" id="heartbeatStrip">
+ <span class="hb-pill"><span class="hb-dot"></span> Checking systems...</span>
+ </div>
+ </header>
 
-    <nav class="tab-bar">
-      <button class="tab-btn active" data-tab="inbox">📥<span>Inbox</span><em class="badge hidden" id="inboxBadge">0</em></button>
-      <button class="tab-btn" data-tab="profit">💵<span>Profit</span></button>
-      <button class="tab-btn" data-tab="commercials">🎬<span>Ads</span></button>
-      <button class="tab-btn" data-tab="emails">📧<span>Emails</span></button>
-      <button class="tab-btn" data-tab="brain">🧠<span>Brain</span></button>
-    </nav>
+ <!-- ALWAYS-VISIBLE 9-ROOM NAVIGATION GRID -->
+ <div class="hq-nav-shell">
+ <nav class="hq-room-grid" id="hqTabs" aria-label="HQ Command Rooms">
+ <button type="button" class="tab-pill active" data-room="overview" data-label="Overview &amp; Command Dock">
+ <span class="tp-ico">🛡️</span><span class="tp-lbl">Overview</span>
+ </button>
+ <button type="button" class="tab-pill" data-room="inbox" data-label="Inbox, Sponsors &amp; Requests">
+ <span class="tp-ico">💬</span><span class="tp-lbl">Inbox &amp; Gifts</span>
+ <span id="inboxUnreadBadge" class="badge-cnt hidden">0</span>
+ </button>
+ <button type="button" class="tab-pill" data-room="customers" data-label="Customer Concierge (God-Mode)">
+ <span class="tp-ico">👑</span><span class="tp-lbl">Customers</span>
+ </button>
+ <button type="button" class="tab-pill" data-room="radar" data-label="Live Now Playing &amp; Passersby">
+ <span class="tp-ico">📡</span><span class="tp-lbl">Live Radar</span>
+ <span id="radarActiveBadge" class="badge-cnt hidden" style="background:#15803d;">0</span>
+ </button>
+ <button type="button" class="tab-pill" data-room="books" data-label="Bookshelf &amp; $0 Audio Cache">
+ <span class="tp-ico">📚</span><span class="tp-lbl">Books &amp; $0</span>
+ </button>
+ <button type="button" class="tab-pill" data-room="packages" data-label="23-Package Companion Studio">
+ <span class="tp-ico">🎙️</span><span class="tp-lbl">23 Packages</span>
+ </button>
+ <button type="button" class="tab-pill" data-room="sales" data-label="Sales, Sponsors &amp; Promos">
+ <span class="tp-ico">💳</span><span class="tp-lbl">Sales &amp; Funds</span>
+ </button>
+ <button type="button" class="tab-pill" data-room="marketing" data-label="Ads, /watch &amp; Booth QR">
+ <span class="tp-ico">📣</span><span class="tp-lbl">Ads &amp; QR</span>
+ </button>
+ <button type="button" class="tab-pill" data-room="finances" data-label="Finances &amp; Hawaiʻi GET Taxes">
+ <span class="tp-ico">🌺</span><span class="tp-lbl">HI Taxes</span>
+ </button>
+ </nav>
+ <div id="activeRoomBar" class="hq-active-room-bar hidden">
+ <span id="activeRoomLabel">🛡️ Overview &amp; Command Dock</span>
+ <button type="button" class="btn btn-sm" id="btnBackToOverview">⬆ Back to Overview</button>
+ </div>
+ </div>
 
-    <main class="main-wrap">
-      <!-- 1. INBOX (YES / NO / EDIT) -->
-      <section class="view active" id="tab-inbox">
-        <div class="section-head">
-          <h2>Yes / No / Edit Queue</h2>
-          <button class="btn btn-outline btn-sm" id="runSignalCheckBtn">✨ Check Signals</button>
-        </div>
-        <p class="muted small-mb">Every edit or rejection teaches HQ your voice and preferences. Ad buys can also be approved by replying <strong>YES</strong>, <strong>NO</strong>, or <strong>EDIT:</strong> to your SMS.</p>
-        <div id="queueList" class="stack"></div>
-      </section>
+ <main class="hq-main">
+ <!-- ROOM 1: OVERVIEW & COMMAND DOCK -->
+ <section class="hq-room" id="room-overview">
+ <div id="overviewAlertStrip" class="alert-strip hidden"></div>
+ <div class="grid-4" id="overviewStats"></div>
 
-      <!-- 2. PROFIT & USAGE -->
-      <section class="view" id="tab-profit">
-        <div class="section-head">
-          <h2>Profit &amp; Live Usage</h2>
-          <button class="btn btn-outline btn-sm" id="refreshMetricsBtn">↻ Refresh</button>
-        </div>
+ <div class="grid-2">
+ <div class="card">
+ <div class="row" style="justify-content:space-between;">
+ <h3>🛡️ Wallet Guard (Bill Circuit Breaker)</h3>
+ <span id="wgStatusBadge" class="pill-tag green">Armed</span>
+ </div>
+ <p style="font-size:0.9rem;color:var(--text-sub);">Protects your ElevenLabs &amp; AI budget automatically ($0.04/1k Turbo v2.5). If daily uncached API spend hits your ceiling, guest traffic shifts smoothly to $0 cached/free voices.</p>
+ <div class="grid-2">
+ <div><label for="wgDailyCap">Daily API Spend Limit ($ USD)</label><input type="number" id="wgDailyCap" step="0.50" min="0.50" value="8.00" /></div>
+ <div><label for="wgPhone">SMS Alert Phone (Optional)</label><input type="tel" id="wgPhone" placeholder="+1808..." /></div>
+ </div>
+ <div class="row" style="margin-top:12px;gap:14px;">
+ <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="wgEnabled" checked style="width:20px;height:20px;min-height:20px;" /> Circuit Breaker On</label>
+ <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="wgManualTrip" style="width:20px;height:20px;min-height:20px;" /> Force $0 Guest Safe-Mode</label>
+ </div>
+ <div class="row" style="margin-top:14px;">
+ <button type="button" class="btn btn-gold btn-sm" id="btnSaveWalletGuard">Save Wallet Guard</button>
+ <span id="wgSpendSummary" style="font-size:0.9rem;font-weight:700;color:var(--text-sub);"></span>
+ </div>
+ </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">Today's Net Profit</div>
-            <div class="kpi-val" id="kpiTodayProfit">$0.00</div>
-            <div class="kpi-sub" id="kpiTodayBreak">Rev $0 • Cost $0</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">Month Net Profit</div>
-            <div class="kpi-val" id="kpiMonthProfit">$0.00</div>
-            <div class="kpi-sub" id="kpiMonthBreak">Rev $0 • Cost $0</div>
-          </div>
-        </div>
+ <div class="card">
+ <h3>📢 Live App Banner &amp; 1-Tap Business Backup</h3>
+ <p style="font-size:0.9rem;color:var(--text-sub);">Post a warm top announcement inside withYou, or download a complete dated backup of every customer, book, gift, and tax record.</p>
+ <label for="appBannerText">Top Banner Text Inside withYou</label>
+ <input type="text" id="appBannerText" placeholder="e.g. When Winter Had Teeth &amp; Borrowed Cheer are live &amp; Free!" />
+ <div class="row" style="margin-top:12px;">
+ <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="appBannerEnabled" style="width:20px;height:20px;min-height:20px;" /> Show Live</label>
+ <select id="appBannerTarget" style="width:auto;flex:1;min-width:155px;">
+ <option value="books">Button &rarr; Bookshelf</option>
+ <option value="companion">Button &rarr; Companion</option>
+ <option value="drive">Button &rarr; Drive</option>
+ <option value="shop">Button &rarr; Store</option>
+ </select>
+ <button type="button" class="btn btn-gold btn-sm" id="btnSaveBanner">Update Banner</button>
+ </div>
+ <hr style="border:none;border-top:1.5px solid var(--border-soft);margin:16px 0;" />
+ <div class="row">
+ <button type="button" class="btn btn-green btn-sm" id="btnDownloadBackup2">⬇️ Download Master Backup (.json)</button>
+ <label class="btn btn-sm" style="margin:0;cursor:pointer;">⬆️ Restore Backup <input type="file" id="restoreBackupInput" accept=".json" class="hidden" /></label>
+ </div>
+ </div>
+ </div>
 
-        <div class="card">
-          <h3>API Cost Breakdown (This Month)</h3>
-          <div id="apiBreakdown" class="metric-rows"></div>
-        </div>
+ <div class="card">
+ <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+ <div>
+ <h3>🚀 Quick-Launch Command Dock ("Every Place I Go")</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);margin:0;">1-tap shortcuts to 11Studio, alongwithyou.app, drdirt.earth, Square, Hawaiʻi Tax Online, Cloudflare, GitHub &amp; Google Drive.</p>
+ </div>
+ <button type="button" class="btn btn-sm btn-gold" id="btnToggleAddLink">+ Add / Edit Link</button>
+ </div>
+ <div id="addLinkBox" class="item-row hidden">
+ <input type="hidden" id="editLinkId" value="" />
+ <div class="grid-3">
+ <div><label for="newLinkTitle">Shortcut Title</label><input type="text" id="newLinkTitle" placeholder="e.g. Hilo Market Vendor Portal" /></div>
+ <div><label for="newLinkUrl">Web Link (URL)</label><input type="text" id="newLinkUrl" placeholder="https://..." /></div>
+ <div>
+ <label>Icon &amp; Category</label>
+ <div class="row"><input type="text" id="newLinkIcon" value="🔗" style="width:60px;text-align:center;" /><input type="text" id="newLinkGroup" value="My Custom Links" style="flex:1;" /></div>
+ </div>
+ </div>
+ <label for="newLinkNote">Short Note (Optional)</label>
+ <input type="text" id="newLinkNote" placeholder="What you use this shortcut for" />
+ <div class="row" style="margin-top:12px;">
+ <button type="button" class="btn btn-gold btn-sm" id="btnSaveNewLink">Pin to Command Dock</button>
+ <button type="button" class="btn btn-sm hidden" id="btnCancelEditLink">Cancel Edit</button>
+ </div>
+ </div>
+ <div id="dockContainer"></div>
+ </div>
 
-        <div class="card">
-          <h3>Guest Activity &amp; Where They Use withYou</h3>
-          <div id="guestTabsList" class="metric-rows"></div>
-          <div class="divider"></div>
-          <h3>Commercial Referral Links (?ref=)</h3>
-          <div id="refLeaderboard" class="metric-rows"></div>
-        </div>
+ <div class="card">
+ <h3>✅ Ordered 1-to-10 Launch &amp; Growth Checklist</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Tap each step as you finish it — synced across your phone and laptop in WITHYOU_KV.</p>
+ <div id="checklistContainer"></div>
+ </div>
+ </section>
 
-        <div class="card">
-          <h3>Quick Log Revenue / Ad Spend</h3>
-          <div class="row-gap">
-            <input type="number" step="0.01" id="logRevInput" class="text-input" placeholder="Square Sale ($)" />
-            <input type="number" step="0.01" id="logAdInput" class="text-input" placeholder="Ad Spend ($)" />
-            <button class="btn btn-green" id="logFinanceBtn">Log</button>
-          </div>
-        </div>
-      </section>
+ <!-- ROOM 2: LIVE RADAR -->
+ <section class="hq-room hidden" id="room-radar">
+ <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+ <h2>📡 Live "Now Playing" &amp; Passerby Radar</h2>
+ <button type="button" class="btn btn-gold btn-sm" id="btnRefreshRadar">↻ Refresh Live Feed</button>
+ </div>
+ <div class="grid-4" id="radarStats"></div>
+ <div class="grid-2">
+ <div class="card">
+ <h3>🎧 Who's Playing What Right Now</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Real-time &amp; recent book pages, Companion packages, Ask Dr. Dirt sessions, and Drive routes — showing voice &amp; $0 cache status.</p>
+ <div id="nowPlayingList"></div>
+ </div>
+ <div class="card">
+ <h3>👀 Passerby &amp; Window-Shopper Intelligence</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Privacy-safe visitor log: referral source (?ref= TikTok, QR flyer, drdirt.earth), island/city, phone type, and Front Door trail.</p>
+ <div id="passersbyList"></div>
+ </div>
+ </div>
+ </section>
 
-      <!-- 3. COMMERCIALS & SOCIAL -->
-      <section class="view" id="tab-commercials">
-        <div class="section-head">
-          <h2>Commercials &amp; Social</h2>
-          <a href="/watch" target="_blank" class="btn btn-outline btn-sm">View Public Page →</a>
-        </div>
+ <!-- ROOM 3: CUSTOMERS (CONCIERGE / GOD-MODE) -->
+ <section class="hq-room hidden" id="room-customers">
+ <div class="card">
+ <div class="row" style="justify-content:space-between;">
+ <div>
+ <h2>👑 Customer Concierge ("God-Mode")</h2>
+ <p style="font-size:0.9rem;color:var(--text-sub);margin:0;">Gift any book or Voice Credits free, grant Sponsored VIP or 50% Military, reset free samples/phones, or clean a broken upload.</p>
+ </div>
+ <button type="button" class="btn btn-gold btn-sm" id="btnTogglePreGrant">🎁 Gift by Email (Before Signup)</button>
+ </div>
+ <div id="preGrantBox" class="item-row hidden" style="margin-top:14px;">
+ <h3>🎁 Queue Free Gift or Sponsored VIP for Any Email</h3>
+ <div class="grid-3">
+ <div><label for="pgEmail">Recipient Email</label><input type="email" id="pgEmail" placeholder="family@email.com" /></div>
+ <div><label for="pgCredits">Bonus Voice Credits</label><input type="number" id="pgCredits" value="300" min="0" /></div>
+ <div><label for="pgBookSelect">Free Book / Bundle</label><select id="pgBookSelect"><option value="">— Optional Book —</option></select></div>
+ </div>
+ <div class="row" style="margin-top:12px;">
+ <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="pgVip" style="width:20px;height:20px;min-height:20px;" /> Grant Full VIP Free Unlimited Access</label>
+ <input type="text" id="pgNote" placeholder="Warm note (e.g. Sponsored Family Seat — We're here for you!)" style="flex:1;min-width:200px;" />
+ <button type="button" class="btn btn-gold btn-sm" id="btnSendPreGrant">Save Gift for Email</button>
+ </div>
+ </div>
+ <div class="row" style="margin-top:14px;">
+ <input type="search" id="custSearchInput" placeholder="Search customer by name or email..." style="flex:1;" />
+ <button type="button" class="btn btn-sm" id="btnSearchCust">Search</button>
+ </div>
+ </div>
+ <div id="customersList"></div>
+ </section>
 
-        <div class="card">
-          <h3>Upload / Add Commercial</h3>
-          <p class="muted small-mb">Published commercials auto-post to your live <code>/watch</code> showcase page with tracking links.</p>
-          <input type="text" id="commTitle" class="text-input mb" placeholder="Title (e.g., Traveling Nurse — Different Clocks)" />
-          <input type="text" id="commHook" class="text-input mb" placeholder="Short description / tagline" />
-          <div class="row-gap mb">
-            <input type="text" id="commAudience" class="text-input" placeholder="Target audience (e.g., Night-shift nurses)" />
-            <input type="text" id="commRef" class="text-input" placeholder="ref tag (e.g., nurse)" />
-          </div>
-          <input type="file" id="commFile" accept="video/*" class="text-input mb" />
-          <input type="text" id="commUrl" class="text-input mb" placeholder="Or paste direct MP4 / video URL" />
-          <label class="check-row mb"><input type="checkbox" id="commPublished" checked /> Auto-publish to public /watch page</label>
-          <button class="btn btn-green full-width" id="saveCommBtn">+ Save Commercial</button>
-        </div>
+ <!-- ROOM 4: BOOKS & $0 R2 CACHE -->
+ <section class="hq-room hidden" id="room-books">
+ <div class="grid-2">
+ <div class="card">
+ <div class="row" style="justify-content:space-between;">
+ <h3>💚 Global $0 R2 Audio + Word-Highlight Pre-Cacher</h3>
+ <button type="button" class="btn btn-sm btn-gold" id="btnRunCacheAudit">Check R2 Cache</button>
+ </div>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Pre-records Dr. Dirt books, <em>The Last Gardener</em>, <em>Borrowed Cheer</em> &amp; <em>When Winter Had Teeth</em> in Dr. Dirt's voice (plus word-by-word highlight timings!) into R2 so every listener plays at $0.00 forever. Non-Dr.-Dirt classics automatically use free Luna AI.</p>
+ <div id="cacheAuditSummary" class="item-row">Tap "Check R2 Cache" to inspect live R2 audio files &amp; $0 hit rate.</div>
+ <label for="precacheBookSelect">Pick Book to Pre-Cache (or Purge Old Audio)</label>
+ <div class="row">
+ <select id="precacheBookSelect" style="flex:1;"></select>
+ <select id="precacheVoiceRole" style="width:auto;">
+ <option value="auto">Auto Strict Book Voice</option>
+ <option value="author">Dr. Dirt (Kids Stories)</option>
+ <option value="folklore">Dr. Dirt (Folklore &amp; Borrowed Cheer)</option>
+ <option value="last_gardener">Dr. Dirt (The Last Gardener)</option>
+ </select>
+ </div>
+ <div class="row" style="margin-top:12px;">
+ <button type="button" class="btn btn-gold btn-sm" id="btnStartPrecache">⚡ 1-Tap Pre-Cache Book ($0 + Timings)</button>
+ <button type="button" class="btn btn-red btn-sm" id="btnPurgeBookCache">🧹 Purge Old R2 Audio</button>
+ </div>
+ <div id="precacheProgress" style="font-size:0.88rem;font-weight:700;color:var(--gold-bright);margin-top:10px;"></div>
+ </div>
 
-        <div id="commercialsList" class="stack"></div>
-      </section>
+ <div class="card">
+ <h3>🎙️ 11Studio Built-In 4-Voice Roles (All Labeled "Dr. Dirt" In-App)</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Strictly locked to Dr. Dirt's books, <em>The Last Gardener</em>, <em>Borrowed Cheer</em>, <em>When Winter Had Teeth</em>, Ask Dr. Dirt, and paid Live doors.</p>
+ <div class="grid-2">
+ <div><label for="roleStorySelect">1. Dr. Dirt — Kids Storybooks</label><select id="roleStorySelect"></select></div>
+ <div><label for="roleFolkloreSelect">2. Dr. Dirt — Folklore (Winter Teeth &amp; Borrowed Cheer)</label><select id="roleFolkloreSelect"></select></div>
+ <div><label for="roleGardenerSelect">3. Dr. Dirt — The Last Gardener</label><select id="roleGardenerSelect"></select></div>
+ <div><label for="roleCompanionSelect">4. Dr. Dirt — Ask Dr. Dirt, Companion &amp; Drive</label><select id="roleCompanionSelect"></select></div>
+ </div>
+ <div class="row" style="margin-top:14px;">
+ <button type="button" class="btn btn-gold btn-sm" id="btnSaveVoiceRoles">Save All 4 Voice Roles Live</button>
+ <button type="button" class="btn btn-sm" id="btnPreviewFolklore">▶ Test Folklore</button>
+ <button type="button" class="btn btn-sm" id="btnPreviewGardener">▶ Test Last Gardener</button>
+ </div>
+ </div>
+ </div>
 
-      <!-- 4. EMAILS & NEWSLETTERS -->
-      <section class="view" id="tab-emails">
-        <div class="section-head">
-          <h2>Emails &amp; Newsletters</h2>
-          <span class="pill" id="memberCountPill">0 contacts</span>
-        </div>
+ <div class="card" id="bookEditorCard">
+ <div class="row" style="justify-content:space-between;">
+ <h3 id="bookFormHeading">📖 Add or Edit Any Shelf Book Live (No Code Deploy Needed)</h3>
+ <button type="button" class="btn btn-gold btn-sm" id="btnToggleNewBookForm">+ Add New Book</button>
+ </div>
+ <div id="newBookFormBox" class="item-row hidden" style="margin-top:12px;">
+ <input type="hidden" id="bkEditId" value="" />
+ <input type="hidden" id="bkEditIsBuiltin" value="false" />
+ <div class="grid-3">
+ <div><label for="bkTitle">Book Title</label><input type="text" id="bkTitle" placeholder="e.g. Dr. Dirt and the Hungry Hibiscus" /></div>
+ <div><label for="bkAuthor">Author Line</label><input type="text" id="bkAuthor" value="By Joshua Eisman (Dr. Dirt C.S.)" /></div>
+ <div><label for="bkCategory">Shelf Category</label><select id="bkCategory"><option value="dr-dirt">🌱 Dr. Dirt</option><option value="poetry">🪶 Poetry</option><option value="classic-short">🌙 Bedtime</option><option value="classic-family">📖 Family</option><option value="classic-road">🧭 Classics</option></select></div>
+ </div>
+ <div class="grid-4">
+ <div><label for="bkPrice">Price ($ USD, 0 = Free)</label><input type="number" id="bkPrice" step="0.01" min="0" value="2.99" /></div>
+ <div><label for="bkVoice">Default Voice</label><select id="bkVoice"><option value="author">Dr. Dirt (Dr. Dirt Books Only)</option><option value="folklore_poem">Dr. Dirt Folklore</option><option value="last_gardener">Dr. Dirt Last Gardener</option><option value="cf_luna">Luna (Free AI • Classics)</option></select></div>
+ <div><label>Icon &amp; Spine Color</label><div class="row"><input type="text" id="bkIcon" value="🌱" style="width:58px;text-align:center;" /><input type="color" id="bkSpine" value="#1f4d34" style="height:44px;padding:3px;flex:1;" /></div></div>
+ <div><label for="bkCoverFile">Cover Art (Optional)</label><input type="file" id="bkCoverFile" accept="image/*" /></div>
+ </div>
+ <label for="bkDesc">Short Description / Moral</label>
+ <input type="text" id="bkDesc" placeholder="Short summary shown on 3D leather cover..." />
+ <label for="bkPagesText">Story Pages (Put ---PAGE--- between pages)</label>
+ <textarea id="bkPagesText" style="min-height:170px;" placeholder="Paste full story or poem here. Put ---PAGE--- between pages."></textarea>
+ <div class="row" style="margin-top:12px;">
+ <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="bkFreePickable" style="width:20px;height:20px;min-height:20px;" /> Eligible for "Pick 2 Free"</label>
+ <button type="button" class="btn btn-gold" id="btnPublishBook">Publish Straight to withYou Shelf</button>
+ <button type="button" class="btn hidden" id="btnCancelBookEdit">Cancel Edit</button>
+ </div>
+ </div>
+ <div class="row" style="margin-top:14px;"><input type="search" id="bookFilterInput" placeholder="Search all 52+ shelf books to Edit or Hide..." style="flex:1;" /></div>
+ <div id="booksCatalogList" style="margin-top:12px;"></div>
+ </div>
+ </section>
 
-        <div class="card">
-          <h3>AI Draft to Approval Queue</h3>
-          <input type="text" id="nlSubject" class="text-input mb" placeholder="Subject (e.g., New Dr. Dirt Storybooks + Voice Tips)" />
-          <textarea id="nlTopic" class="text-input mb" rows="2" placeholder="What should this newsletter or email cover?"></textarea>
-          <div class="row-gap">
-            <button class="btn btn-green flex-1" id="draftNewsletterBtn">📰 Draft Newsletter</button>
-            <button class="btn btn-dark flex-1" id="draftCloneRemBtn">⏳ Draft 72h Reminder</button>
-          </div>
-        </div>
+ <!-- ROOM 5: 23-PACKAGE STUDIO -->
+ <section class="hq-room hidden" id="room-packages">
+ <div class="card">
+ <h2>🎙️ 23-Package Companion Studio (With ▶ Live Listen &amp; Edit)</h2>
+ <p style="font-size:0.9rem;color:var(--text-sub);">Pick any of the 23 Companion packages, adjust voice speed/energy, add or edit spoken lines, and tap ▶ Listen right here before saving live.</p>
+ <div class="grid-2">
+ <div><label for="pkgStudioSelect">Select Companion Package</label><select id="pkgStudioSelect"></select></div>
+ <div><label for="pkgPreviewVoice">Preview Voice for ▶ Listen</label><select id="pkgPreviewVoice"><option value="companion">Dr. Dirt (Companion &amp; Ask Dr. Dirt)</option><option value="last_gardener">Dr. Dirt (The Last Gardener)</option><option value="author">Dr. Dirt (Kids Stories)</option><option value="folklore">Dr. Dirt (Folklore &amp; Poetry)</option><option value="cf_luna">Luna (Free AI)</option></select></div>
+ </div>
+ <div class="grid-3" style="margin-top:8px;">
+ <div><label for="pkgRate">Speech Speed (0.70x – 1.50x)</label><input type="number" id="pkgRate" step="0.05" min="0.7" max="1.5" value="1.0" /></div>
+ <div><label for="pkgStability">Voice Stability (Lower = Expressive)</label><input type="number" id="pkgStability" step="0.02" min="0.25" max="0.85" value="0.45" /></div>
+ <div><label for="pkgMinLen">Min Reply Length Floor (1–5)</label><input type="number" id="pkgMinLen" min="1" max="5" value="2" /></div>
+ </div>
+ <label for="pkgCustomPrompt">Custom AI Tone / Instruction Override (Leave blank for default)</label>
+ <textarea id="pkgCustomPrompt" placeholder="Optional extra guidance for this package..."></textarea>
+ <div class="row" style="margin-top:12px;">
+ <button type="button" class="btn btn-gold btn-sm" id="btnSavePkgSettings">Save Package Tone Live</button>
+ <button type="button" class="btn btn-red btn-sm" id="btnResetPkgDefaults">Restore Built-In Defaults</button>
+ </div>
+ </div>
+ <div class="card" id="pkgEntryFormCard">
+ <h3 id="pkgAddHeading">➕ Add or Edit Spoken Line / Joke / Riddle</h3>
+ <input type="hidden" id="pkgEditEntryId" value="" />
+ <div id="pkgStandardAdd"><label for="pkgNewText">Spoken Line / Entry</label><textarea id="pkgNewText" placeholder="Write the spoken phrase exactly how you want it read aloud..."></textarea></div>
+ <div id="pkgInteractiveAdd" class="hidden">
+ <div class="grid-2">
+ <div><label for="pkgNewSetup">Joke Setup / Trivia Question</label><input type="text" id="pkgNewSetup" placeholder="Setup or question spoken first..." /></div>
+ <div><label for="pkgNewPunch">Punchline / Answer</label><input type="text" id="pkgNewPunch" placeholder="Punchline or answer after pause..." /></div>
+ </div>
+ <label for="pkgNewHint">Optional Hint</label><input type="text" id="pkgNewHint" placeholder="Clue if they ask for a hint..." />
+ </div>
+ <div class="row" style="margin-top:12px;">
+ <button type="button" class="btn btn-sm" id="btnPreviewNewEntry">▶ Listen to Draft</button>
+ <button type="button" class="btn btn-gold btn-sm" id="btnAddPkgEntry">+ Save Entry to Live Package</button>
+ <button type="button" class="btn btn-sm hidden" id="btnCancelPkgEdit">Cancel Edit</button>
+ </div>
+ <hr style="border:none;border-top:1.5px solid var(--border-soft);margin:16px 0;" />
+ <h3 id="pkgEntriesHeader">Spoken Entries</h3>
+ <div id="pkgEntriesList"></div>
+ </div>
+ </section>
 
-        <div class="card">
-          <h3>Add Subscriber Email</h3>
-          <div class="row-gap">
-            <input type="text" id="subName" class="text-input" placeholder="Name" />
-            <input type="email" id="subEmail" class="text-input" placeholder="email@example.com" />
-            <button class="btn btn-green" id="addSubBtn">Add</button>
-          </div>
-        </div>
+ <!-- ROOM 6: INBOX, SPONSORSHIPS, SOIL FUND & FREE ACCESS REQUESTS -->
+ <section class="hq-room hidden" id="room-inbox">
+ <div class="card">
+ <div class="row" style="justify-content:space-between;">
+ <div>
+ <h2>💬 Inbox — Questions, Sponsors, Free Access Requests &amp; Soil Gifts</h2>
+ <p style="font-size:0.9rem;color:var(--text-sub);margin:0;">Every floating box inside withYou lands right here, color-coded by section: Questions &amp; Praise, Family Sponsorships, Free Access Requests ("We're Here for You"), and Dr. Dirt Soil &amp; Free Books gifts.</p>
+ </div>
+ <button type="button" class="btn btn-sm btn-gold" id="btnAddManualTestimonial">+ Log Praise</button>
+ </div>
+ <div class="filter-bar" id="inboxFilterBar"></div>
+ <div id="manualTestimonialBox" class="item-row hidden" style="margin-top:12px;">
+ <div class="grid-2">
+ <div><label for="mtName">Listener Name</label><input type="text" id="mtName" placeholder="e.g. Aunty Leilani, Hilo" /></div>
+ <div><label for="mtText">Quote / Praise</label><input type="text" id="mtText" placeholder="What they said..." /></div>
+ </div>
+ <button type="button" class="btn btn-gold btn-sm" id="btnSaveTestimonial" style="margin-top:10px;">Save &amp; Feature on /watch</button>
+ </div>
+ </div>
+ <div id="inboxList"></div>
+ </section>
 
-        <div class="card">
-          <h3>Saved Members &amp; Subscribers</h3>
-          <div id="membersList" class="metric-rows"></div>
-        </div>
-      </section>
+ <!-- ROOM 7: SALES, SPONSORSHIPS & PROMOS -->
+ <section class="hq-room hidden" id="room-sales">
+ <div class="grid-4" id="salesStats"></div>
+ <div class="grid-2">
+ <div class="card">
+ <h3 id="promoFormHeading">🏷️ Promo Codes (100% Profit-Floor Protected)</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Every code obeys your minimum Profit-Floor prices automatically. Tap ✏️ Edit on any code below to adjust it.</p>
+ <div class="grid-3">
+ <div><label for="promoCodeInput">Code</label><input type="text" id="promoCodeInput" placeholder="ALOHA20" /></div>
+ <div><label for="promoKindSelect">Type</label><select id="promoKindSelect"><option value="percent">% Percent Off</option><option value="amount">$ Dollars Off</option></select></div>
+ <div><label for="promoValInput">Value</label><input type="number" id="promoValInput" value="20" min="1" /></div>
+ </div>
+ <div class="row" style="margin-top:12px;">
+ <button type="button" class="btn btn-gold btn-sm" id="btnCreatePromo">Save Profit-Safe Promo Code</button>
+ <button type="button" class="btn btn-sm hidden" id="btnCancelPromoEdit">Clear</button>
+ </div>
+ <div id="promoCodesList" style="margin-top:14px;"></div>
+ </div>
+ <div class="card">
+ <h3>🏆 Best-Sellers, Sponsorships &amp; Booth Sale Logger</h3>
+ <div id="bestSellersList"></div>
+ <hr style="border:none;border-top:1.5px solid var(--border-soft);margin:14px 0;" />
+ <label>Log In-Person Farmers Market / Booth Sale (Adds to Revenue &amp; HI GET)</label>
+ <div class="row">
+ <input type="text" id="manualSaleTitle" placeholder="Item (e.g. Last Gardener + Story Pass)" style="flex:2;min-width:170px;" />
+ <input type="number" id="manualSaleAmt" placeholder="12.99" step="0.01" style="flex:1;min-width:95px;" />
+ <button type="button" class="btn btn-gold btn-sm" id="btnLogManualSale">Log Sale</button>
+ </div>
+ </div>
+ </div>
+ <div class="card"><h3>🧾 Recent Store Orders, Family Sponsorships &amp; Soil Fund Ledger</h3><div id="ordersList"></div></div>
+ </section>
 
-      <!-- 5. BRAIN & SETTINGS -->
-      <section class="view" id="tab-brain">
-        <h2>AI Brain &amp; Guardrails</h2>
+ <!-- ROOM 8: MARKETING, /WATCH & BOOTH QR -->
+ <section class="hq-room hidden" id="room-marketing">
+ <div class="grid-2">
+ <div class="card">
+ <h3>🌺 Booth Mode: Printable QR Free Story Pass</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Create a Magic Gift Link &amp; printable QR sheet for Makuʻu / Hilo markets, classrooms, or book signings. Waits for the high-res QR image to load 100% before printing.</p>
+ <div class="grid-2">
+ <div><label for="mpTitle">Event / Booth Headline</label><input type="text" id="mpTitle" value="Aloha from Dr. Dirt! Scan for a Free Storybook" /></div>
+ <div><label for="mpCode">Pass Code</label><input type="text" id="mpCode" placeholder="MAKUU-FREE" /></div>
+ </div>
+ <div class="grid-3">
+ <div><label for="mpBookSelect">Free Book Unlocked</label><select id="mpBookSelect"></select></div>
+ <div><label for="mpCredits">Bonus Voice Credits</label><input type="number" id="mpCredits" value="30" min="0" /></div>
+ <div><label for="mpMaxUses">Max Scans</label><input type="number" id="mpMaxUses" value="300" min="1" /></div>
+ </div>
+ <button type="button" class="btn btn-gold btn-sm" id="btnCreateMagicPass" style="margin-top:12px;">✨ Generate QR Story Pass</button>
+ <div id="magicPassesList" style="margin-top:14px;"></div>
+ </div>
 
-        <div class="card">
-          <h3>Connected Pipes</h3>
-          <div id="statusBadges" class="badge-grid"></div>
-        </div>
+ <div class="card" id="commercialFormCard">
+ <div class="row" style="justify-content:space-between;">
+ <h3 id="comFormHeading">🎬 /watch Commercials Manager</h3>
+ <a class="btn btn-sm" href="/watch" target="_blank" rel="noopener">Open /watch &rarr;</a>
+ </div>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Upload an MP4 from your phone into R2 or paste a video URL, and tap ✏️ Edit anytime to update titles or captions.</p>
+ <input type="hidden" id="comEditId" value="" />
+ <label for="comTitle">Commercial Title</label><input type="text" id="comTitle" placeholder="e.g. Bedtime Stories in Grandpa's Voice (20s)" />
+ <label for="comCaption">Short Caption</label><input type="text" id="comCaption" placeholder="Saved books replay free forever at alongwithyou.app" />
+ <div class="grid-2">
+ <div><label for="comVideoFile">Upload Video File (R2)</label><input type="file" id="comVideoFile" accept="video/*" /></div>
+ <div><label for="comVideoUrl">Or Direct Video URL</label><input type="url" id="comVideoUrl" placeholder="https://..." /></div>
+ </div>
+ <div class="row" style="margin-top:12px;">
+ <button type="button" class="btn btn-gold btn-sm" id="btnUploadCommercial">Publish to /watch</button>
+ <button type="button" class="btn btn-sm hidden" id="btnCancelComEdit">Cancel Edit</button>
+ </div>
+ <div id="commercialsList" style="margin-top:14px;"></div>
+ </div>
+ </div>
 
-        <div class="card">
-          <h3>Hard Spend Guardrails &amp; App URL</h3>
-          <label class="field-lbl">Main withYou App URL
-            <input type="text" id="setAppUrl" class="text-input" />
-          </label>
-          <div class="row-gap">
-            <label class="field-lbl flex-1">Max Daily Ad Cap ($)
-              <input type="number" id="setDailyCap" class="text-input" min="1" />
-            </label>
-            <label class="field-lbl flex-1">Max Monthly Cap ($)
-              <input type="number" id="setMonthlyCap" class="text-input" min="5" />
-            </label>
-          </div>
-          <label class="check-row mb"><input type="checkbox" id="setAutoTextAds" checked /> Automatically text me for YES/NO verification on Ad Spend</label>
-          <button class="btn btn-green full-width" id="saveSettingsBtn">Save Guardrails</button>
-        </div>
+ <div class="grid-2">
+ <div class="card">
+ <h3>🤖 AI Commercial &amp; Social Post Builder (+ SMS Approval)</h3>
+ <div class="grid-2">
+ <div><label for="adAudience">Target Audience</label><select id="adAudience"><option>Parents &amp; Grandparents (Bedtime Stories in Their Voice)</option><option>Military &amp; Deployed Families (50% Off + Familiar Voice)</option><option>Daily Commuters &amp; Seniors (Calm Voice GPS &amp; Companion)</option><option>Gardeners &amp; Teachers (Dr. Dirt Living-Soil Storybooks)</option></select></div>
+ <div><label for="adPlatform">Platform</label><select id="adPlatform"><option>TikTok / Reels / YouTube Shorts (20 sec)</option><option>Facebook Family &amp; Community Post</option><option>Instagram Story / Bio Hook</option></select></div>
+ </div>
+ <div class="grid-2">
+ <div><label for="adAngle">Angle / Hook Focus</label><input type="text" id="adAngle" value="Real emotional connection + $0 free book replays" /></div>
+ <div><label for="adRefSlug">Tracking ?ref= Tag</label><input type="text" id="adRefSlug" value="reels" /></div>
+ </div>
+ <div class="row" style="margin-top:12px;">
+ <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="adSendSms" style="width:20px;height:20px;min-height:20px;" /> Text Draft to My Phone</label>
+ <button type="button" class="btn btn-gold btn-sm" id="btnGenerateAd">✨ Generate Ad Script &amp; Caption</button>
+ </div>
+ <div id="adsList" style="margin-top:14px;"></div>
+ </div>
 
-        <div class="card">
-          <h3>Edit-to-Learn Memory</h3>
-          <p class="muted small-mb">Rules HQ learned from your edits and rejections. Every future draft follows these automatically.</p>
-          <div id="rulesList" class="stack"></div>
-        </div>
-      </section>
-    </main>
-  </div>
+ <div class="card">
+ <h3>🔗 Trackable ?ref= Links &amp; Member Broadcast</h3>
+ <div class="grid-3">
+ <div><label for="lnkSlug">Campaign Tag</label><input type="text" id="lnkSlug" placeholder="tiktok-bio" /></div>
+ <div><label for="lnkDoor">Landing Door</label><select id="lnkDoor"><option value="">All Three Doors</option><option value="books">Bookshelf</option><option value="drive">Drive</option><option value="companion">Companion</option></select></div>
+ <div style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-gold btn-sm" id="btnCreateSmartLink" style="width:100%;">Create Link</button></div>
+ </div>
+ <div id="smartLinksList" style="margin-top:12px;"></div>
+ <hr style="border:none;border-top:1.5px solid var(--border-soft);margin:16px 0;" />
+ <h3>✉️ Member Update / New-Book Broadcast</h3>
+ <label for="nlSubject">Subject</label><input type="text" id="nlSubject" placeholder="New Dr. Dirt Storybook Now Live!" />
+ <label for="nlBody">Message</label><textarea id="nlBody" placeholder="Write a warm note to your members..."></textarea>
+ <div class="row" style="margin-top:10px;">
+ <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="nlBanner" checked style="width:20px;height:20px;min-height:20px;" /> Also show as in-app banner</label>
+ <button type="button" class="btn btn-gold btn-sm" id="btnSaveNewsletter">Prepare Broadcast &amp; Copy BCC</button>
+ </div>
+ </div>
+ </div>
+ </section>
 
-  <!-- EDIT MODAL -->
-  <div id="editModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>✏️ Edit &amp; Approve (Teaches HQ)</h3>
-        <button class="close-btn" id="closeEditModal">&times;</button>
-      </div>
-      <input type="text" id="editTitleInput" class="text-input mb" />
-      <textarea id="editBodyInput" class="text-input mb" rows="6"></textarea>
-      <button class="btn btn-green full-width" id="confirmEditBtn">Save Edit, Approve &amp; Learn</button>
-    </div>
-  </div>
+ <!-- ROOM 9: FINANCES & HAWAIʻI TAXES -->
+ <section class="hq-room hidden" id="room-finances">
+ <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+ <div>
+ <h2>🌺 Finances, Hawaiʻi County GET &amp; IRS Schedule C</h2>
+ <p style="font-size:0.9rem;color:var(--text-sub);margin:0;">Natural Healing for Plants and People LLC • True Net Profit + Big Island GET (G-45 / G-49) + Schedule C Exports</p>
+ </div>
+ <div class="row">
+ <button type="button" class="btn btn-gold btn-sm" id="btnExportGetCsv">⬇️ Hawaiʻi GET CSV</button>
+ <button type="button" class="btn btn-gold btn-sm" id="btnExportSchedCCsv">⬇️ IRS Schedule C CSV</button>
+ </div>
+ </div>
+ <div class="grid-4" id="financeStats"></div>
+ <div class="grid-2">
+ <div class="card">
+ <h3>🌺 Hawaiʻi General Excise Tax (GET) Set-Aside Tracker</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Hawaiʻi County retail rate is 4.5% (4.0% state + 0.5% county surcharge; 4.712% max pass-through). Set aside the amount below for Form G-45 &amp; annual G-49.</p>
+ <div class="row">
+ <div style="flex:1;"><label for="finGetRate">GET Rate (%)</label><input type="number" id="finGetRate" step="0.001" value="4.5" /></div>
+ <div style="flex:1;"><label for="finFilingFreq">Filing Frequency</label><select id="finFilingFreq"><option value="semiannual">Semiannual (G-45)</option><option value="quarterly">Quarterly (G-45)</option><option value="monthly">Monthly (G-45)</option></select></div>
+ <div style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-sm btn-gold" id="btnSaveTaxSettings">Save Rate</button></div>
+ </div>
+ <div id="getScheduleList" style="margin-top:14px;"></div>
+ </div>
+ <div class="card">
+ <h3>🧾 10-Second IRS Schedule C Expense Logger</h3>
+ <div class="grid-2">
+ <div><label for="expDate">Date</label><input type="date" id="expDate" /></div>
+ <div><label for="expAmt">Amount ($ USD)</label><input type="number" id="expAmt" step="0.01" placeholder="22.00" /></div>
+ </div>
+ <div class="grid-2">
+ <div><label for="expVendor">Vendor</label><input type="text" id="expVendor" placeholder="e.g. ElevenLabs, Cloudflare, Meta Ads" /></div>
+ <div><label for="expCat">IRS Schedule C Category</label><select id="expCat"><option>Advertising (Line 8)</option><option selected>Software &amp; Cloud APIs (Line 27a)</option><option>Merchant Processing Fees (Line 10)</option><option>Office &amp; Market Booth Supplies (Line 18 / 22)</option><option>Taxes &amp; Licenses (Line 23)</option><option>Contract Services / Design (Line 11)</option><option>Other Business Expense (Line 27a)</option></select></div>
+ </div>
+ <label for="expNote">Note / Receipt Memo</label><input type="text" id="expNote" placeholder="Monthly voice synthesis plan..." />
+ <button type="button" class="btn btn-gold btn-sm" id="btnAddExpense" style="margin-top:12px;">+ Log Deductible Expense</button>
+ <div id="schedCSummary" style="margin-top:14px;"></div>
+ </div>
+ </div>
+ <div class="card"><h3>📒 Logged Business Expenses</h3><div id="expensesList"></div></div>
+ </section>
+ </main>
+ </div>
 
-  <div id="toast" class="toast hidden"></div>
-  <script src="app.js"></script>
+ <div id="printableFlyerArea" class="hidden"></div>
+ <div id="toast" class="toast hidden"></div>
+ <audio id="hqPreviewAudio" preload="none"></audio>
+
+ <script>
+ if (!Object.entries) {
+ Object.entries = function (obj) {
+ var ownProps = Object.keys(obj || {}), i = ownProps.length, resArray = new Array(i);
+ while (i--) resArray[i] = [ownProps[i], obj[ownProps[i]]];
+ return resArray;
+ };
+ }
+ if (!Object.values) {
+ Object.values = function (obj) {
+ return Object.keys(obj || {}).map(function (k) { return obj[k]; });
+ };
+ }
+ if (window.NodeList && !NodeList.prototype.forEach) {
+ NodeList.prototype.forEach = Array.prototype.forEach;
+ }
+ if (window.Element && !Element.prototype.matches) {
+ Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+ }
+ if (window.Element && !Element.prototype.closest) {
+ Element.prototype.closest = function (s) {
+ var el = this;
+ while (el && el.nodeType === 1) { if (el.matches(s)) return el; el = el.parentElement || el.parentNode; }
+ return null;
+ };
+ }
+
+ function safeStorageGet(k) {
+ try { return (window.localStorage && window.localStorage.getItem(k)) || ""; } catch (_) { return ""; }
+ }
+ function safeStorageSet(k, v) {
+ try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (_) {}
+ }
+
+ let HQ_TOKEN = safeStorageGet("wy_hq_token");
+ let ACTIVE_ROOM = "overview";
+ let INBOX_FILTER = "all";
+ let pendingCoverDataUrl = "";
+
+ let STATE = {
+ walletGuard: {},
+ books: { allBooks: [], customBooks: [], builtinBooks: [], appBanner: null },
+ voiceRoles: { voices: [] },
+ customers: [], inbox: [], sales: { orders: [], bestSellers: [] },
+ storePrices: {}, discountCodes: [], magicPasses: [],
+ finances: { currentMonth: {}, ytd: {}, getSchedule: [], scheduleCTotals: {}, expenses: [] },
+ commercials: [], campaigns: { ads: [], links: [], newsletters: [] },
+ links: [], checklist: [], radar: { nowPlaying: [], passersby: [] }, packagesCatalog: {}
+ };
+
+ /* Daylight / Night Forest High-Visibility Theme Toggle */
+ function applyThemeMode(isDaylight) {
+ document.body.classList.toggle("daylight-mode", Boolean(isDaylight));
+ const btn = document.getElementById("btnToggleDaylight");
+ if (btn) btn.textContent = isDaylight ? "🌙 Forest Night" : "☀️ Daylight";
+ safeStorageSet("wy_hq_daylight", isDaylight ? "1" : "0");
+ }
+ applyThemeMode(safeStorageGet("wy_hq_daylight") === "1");
+ document.getElementById("btnToggleDaylight").addEventListener("click", function () {
+ applyThemeMode(!document.body.classList.contains("daylight-mode"));
+ });
+
+ function esc(s) {
+ return String(s == null ? "" : s)
+ .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+ .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+ }
+ function toast(msg) {
+ const el = document.getElementById("toast");
+ el.textContent = msg; el.classList.remove("hidden");
+ clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.add("hidden"); }, 3200);
+ }
+ function fmtTime(ts) {
+ if (!ts) return "—";
+ try { return new Date(Number(ts)).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+ catch (_) { return "—"; }
+ }
+ async function api(path, opts) {
+ opts = opts || {};
+ const headers = Object.assign({}, opts.headers || {});
+ if (HQ_TOKEN) headers["Authorization"] = "Bearer " + HQ_TOKEN;
+ if (opts.json !== undefined) { headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(opts.json); }
+ const res = await fetch(path, Object.assign({}, opts, { headers: headers }));
+ if (res.status === 401) { showLogin(); throw new Error("Please unlock HQ"); }
+ return res;
+ }
+ function showLogin() {
+ document.getElementById("hqApp").classList.add("hidden");
+ document.getElementById("loginScreen").classList.remove("hidden");
+ }
+ function showApp() {
+ document.getElementById("loginScreen").classList.add("hidden");
+ document.getElementById("hqApp").classList.remove("hidden");
+ }
+
+ document.getElementById("loginForm").addEventListener("submit", async function (e) {
+ e.preventDefault();
+ const pw = document.getElementById("hqPassInput").value.trim();
+ const errEl = document.getElementById("loginErr"); errEl.textContent = "";
+ try {
+ const res = await fetch("/api/hq/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ password: pw }) });
+ const data = await res.json().catch(function () { return {}; });
+ if (!res.ok) { errEl.textContent = data.error || "Incorrect password"; return; }
+ HQ_TOKEN = data.token || pw; safeStorageSet("wy_hq_token", HQ_TOKEN);
+ showApp(); await bootAll();
+ } catch (err) { errEl.textContent = err.message; }
+ });
+
+ function switchRoom(room, inboxFilterOverride) {
+ ACTIVE_ROOM = room;
+ if (inboxFilterOverride) INBOX_FILTER = inboxFilterOverride;
+ let activeTitle = "🛡️ Overview & Command Dock";
+ document.querySelectorAll(".tab-pill").forEach(function (b) {
+ const isAct = b.dataset.room === room;
+ b.classList.toggle("active", isAct);
+ if (isAct && b.dataset.label) activeTitle = b.querySelector(".tp-ico").textContent + " " + b.dataset.label;
+ });
+ document.querySelectorAll(".hq-room").forEach(function (sec) {
+ sec.classList.toggle("hidden", sec.id !== "room-" + room);
+ });
+ const bar = document.getElementById("activeRoomBar");
+ document.getElementById("activeRoomLabel").textContent = activeTitle;
+ bar.classList.toggle("hidden", room === "overview");
+ if (room === "inbox") renderInbox();
+ if (room === "packages" && !Object.keys(STATE.packagesCatalog).length) loadPackagesStudio();
+ if (room === "radar") refreshRadar();
+ }
+ document.getElementById("hqTabs").addEventListener("click", function (e) {
+ const btn = e.target.closest("[data-room]"); if (btn) switchRoom(btn.dataset.room);
+ });
+ document.getElementById("btnBackToOverview").addEventListener("click", function () { switchRoom("overview"); });
+
+ async function loadHeartbeat() {
+ try {
+ const res = await api("/api/hq/heartbeat"); const data = await res.json();
+ document.getElementById("heartbeatStrip").innerHTML = Object.values(data.checks || {}).map(function (c) {
+ return '<span class="hb-pill ' + (c.ok ? "ok" : "bad") + '" title="' + esc(c.detail) + '"><span class="hb-dot"></span> ' + esc(c.label) + ': ' + esc(c.detail) + '</span>';
+ }).join("");
+ } catch (_) {}
+ }
+
+ async function bootAll() {
+ try {
+ const res = await api("/api/hq/bootstrap"); const data = await res.json();
+ showApp(); STATE = Object.assign({}, STATE, data);
+ renderOverview(); renderRadar(); renderCustomers(); renderBooksRoom();
+ renderInbox(); renderSales(); renderMarketing(); renderFinances(); loadHeartbeat();
+ } catch (_) { showLogin(); }
+ }
+
+ /* Classify Inbox Messages cleanly across all 3 Floating Creator Boxes */
+ function classifyInboxItem(m) {
+ const k = String(m.kind || "").toLowerCase();
+ const txt = String(m.text || "");
+ if (k === "soil_fund" || /Soil\s*&\s*Free\s*Books\s*Fund/i.test(txt)) {
+ return { group: "soil_fund", badge: "🌱 SOIL & BOOKS GIFT", pillCls: "soil", rowCls: "is-soil" };
+ }
+ if (k === "sponsorship" || /Family\s*Sponsorship/i.test(txt)) {
+ return { group: "sponsorship", badge: "🤝 FAMILY SPONSORSHIP", pillCls: "", rowCls: "is-sponsor" };
+ }
+ if (k === "family_in_need" || /Sponsored\s*Access\s*Request/i.test(txt)) {
+ return { group: "family_in_need", badge: "🙏 FREE ACCESS REQUEST", pillCls: "sky", rowCls: "is-need" };
+ }
+ if (k === "complaint" || k === "bug") {
+ return { group: "issues", badge: "🛠️ " + k.toUpperCase(), pillCls: "red", rowCls: "" };
+ }
+ return { group: "questions", badge: k === "praise" ? "💛 KIND WORD / PRAISE" : "💬 QUESTION / NOTE", pillCls: "green", rowCls: "" };
+ }
+
+ function renderOverview() {
+ const fin = STATE.finances || {}; const mon = fin.currentMonth || {};
+ const inbox = STATE.inbox || [];
+ const unread = inbox.filter(function (m) { return m.status === "unread"; });
+ const unreadSponsors = unread.filter(function (m) { const g = classifyInboxItem(m).group; return g === "sponsorship" || g === "soil_fund"; }).length;
+ const unreadRequests = unread.filter(function (m) { return classifyInboxItem(m).group === "family_in_need"; }).length;
+ const wg = STATE.walletGuard || {};
+
+ const alertEl = document.getElementById("overviewAlertStrip");
+ if (unread.length > 0) {
+ const parts = [];
+ if (unreadSponsors) parts.push("<strong>" + unreadSponsors + " new Sponsor / Soil Gift" + (unreadSponsors > 1 ? "s" : "") + "</strong>");
+ if (unreadRequests) parts.push("<strong>" + unreadRequests + " Free Access Request" + (unreadRequests > 1 ? "s" : "") + " waiting</strong>");
+ const otherCnt = unread.length - unreadSponsors - unreadRequests;
+ if (otherCnt > 0) parts.push("<strong>" + otherCnt + " new Question/Note" + (otherCnt > 1 ? "s" : "") + "</strong>");
+ alertEl.innerHTML = '<div>🔔 You have ' + parts.join(" • ") + ' in your HQ Inbox!</div>' +
+ '<div class="row">' +
+ (unreadRequests ? '<button type="button" class="btn btn-sm btn-gold" data-alert-inbox="family_in_need">🙏 View Requests</button>' : '') +
+ (unreadSponsors ? '<button type="button" class="btn btn-sm btn-green" data-alert-inbox="sponsorship">💛 View Sponsors</button>' : '') +
+ '<button type="button" class="btn btn-sm" data-alert-inbox="unread">Open Unread (' + unread.length + ') &rarr;</button></div>';
+ alertEl.classList.remove("hidden");
+ } else {
+ alertEl.classList.add("hidden");
+ }
+
+ document.getElementById("overviewStats").innerHTML =
+ '<div class="stat-card"><div class="stat-lbl">Month True Net Profit</div><div class="stat-val">$' + Number(mon.trueNetProfitUsd || 0).toFixed(2) + '</div><div class="stat-sub">Gross $' + Number(mon.grossUsd || 0).toFixed(2) + ' • HI GET $' + Number(mon.hawaiiGetSetAsideUsd || 0).toFixed(2) + '</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Today API Spend</div><div class="stat-val">$' + Number(wg.todaySpendUsd || 0).toFixed(3) + '</div><div class="stat-sub">Limit $' + Number(wg.dailyCapUsd || 8).toFixed(2) + ' (' + (wg.pctUsed || 0) + '% used)</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Members &amp; Passersby</div><div class="stat-val">' + (STATE.customers || []).length + '</div><div class="stat-sub">' + ((STATE.radar && STATE.radar.passersby) ? STATE.radar.passersby.length : 0) + ' recent passersby</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Inbox, Gifts &amp; Shelf</div><div class="stat-val">' + unread.length + ' Unread</div><div class="stat-sub">' + ((STATE.books && STATE.books.allBooks) ? STATE.books.allBooks.length : 0) + ' live shelf books</div></div>';
+
+ const badge = document.getElementById("wgStatusBadge");
+ badge.textContent = wg.tripped ? "TRIPPED ($0 Safe Mode)" : (wg.enabled !== false ? "Armed & Healthy" : "Paused");
+ badge.className = "pill-tag " + (wg.tripped ? "red" : "green");
+ document.getElementById("wgDailyCap").value = wg.dailyCapUsd != null ? wg.dailyCapUsd : 8.00;
+ document.getElementById("wgPhone").value = wg.smsAlertPhone || "";
+ document.getElementById("wgEnabled").checked = wg.enabled !== false;
+ document.getElementById("wgManualTrip").checked = Boolean(wg.manualTrip);
+ document.getElementById("wgSpendSummary").textContent = "Today: $" + Number(wg.todaySpendUsd || 0).toFixed(4) + " spent";
+
+ const ban = (STATE.books && STATE.books.appBanner) ? STATE.books.appBanner : {};
+ document.getElementById("appBannerText").value = ban.text || "";
+ document.getElementById("appBannerEnabled").checked = Boolean(ban.enabled);
+ if (ban.ctaTarget) document.getElementById("appBannerTarget").value = ban.ctaTarget;
+
+ const groups = {};
+ (STATE.links || []).forEach(function (l) { const g = l.group || "Links"; groups[g] = groups[g] || []; groups[g].push(l); });
+ document.getElementById("dockContainer").innerHTML = Object.entries(groups).map(function (pair) {
+ const g = pair[0], list = pair[1];
+ return '<div style="margin-top:14px;">' +
+ '<div style="font-size:0.84rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-bright);margin-bottom:8px;font-weight:900;">' + esc(g) + '</div>' +
+ '<div class="dock-grid">' + list.map(function (l) {
+ return '<div class="dock-link">' +
+ '<a href="' + esc(l.url) + '" target="_blank" rel="noopener" style="display:flex;gap:10px;text-decoration:none;color:inherit;flex:1;">' +
+ '<span class="dock-ico">' + esc(l.icon || "🔗") + '</span>' +
+ '<span class="dock-txt"><strong>' + esc(l.title) + '</strong><small>' + esc(l.note || l.url) + '</small></span></a>' +
+ '<div class="row" style="gap:4px;flex-shrink:0;">' +
+ '<button type="button" class="btn btn-sm" data-edit-link="' + esc(l.id) + '" title="Edit Link" style="padding:5px 8px;">✏️</button>' +
+ (l.isCustom ? '<button type="button" class="btn btn-sm btn-red" data-del-link="' + esc(l.id) + '" title="Remove" style="padding:5px 8px;">×</button>' : '') +
+ '</div></div>';
+ }).join("") + '</div></div>';
+ }).join("");
+
+ document.getElementById("checklistContainer").innerHTML = (STATE.checklist || []).map(function (c) {
+ return '<div class="item-row row" style="justify-content:space-between;">' +
+ '<label style="display:flex;align-items:flex-start;gap:12px;margin:0;flex:1;cursor:pointer;color:var(--text-main);font-weight:600;">' +
+ '<input type="checkbox" data-chk-id="' + esc(c.id) + '" ' + (c.done ? "checked" : "") + ' style="width:22px;height:22px;min-height:22px;margin-top:2px;flex-shrink:0;" />' +
+ '<span><strong style="font-size:0.96rem;color:' + (c.done ? "var(--green-ok)" : "var(--gold-bright)") + ';text-decoration:' + (c.done ? "line-through" : "none") + ';">Step ' + c.step + ': ' + esc(c.title) + '</strong>' +
+ '<span style="display:block;font-size:0.86rem;color:var(--text-sub);margin-top:3px;">' + esc(c.detail) + '</span></span></label>' +
+ (c.url.startsWith("#") ? '<button type="button" class="btn btn-sm" data-jump-room="' + esc(c.url.slice(1)) + '">Open Room</button>' : '<a class="btn btn-sm" href="' + esc(c.url) + '" target="_blank" rel="noopener">Open &rarr;</a>') +
+ '</div>';
+ }).join("");
+ }
+
+ document.getElementById("overviewAlertStrip").addEventListener("click", function (e) {
+ const b = e.target.closest("[data-alert-inbox]");
+ if (b) switchRoom("inbox", b.dataset.alertInbox);
+ });
+
+ document.getElementById("btnSaveWalletGuard").addEventListener("click", async function () {
+ const res = await api("/api/hq/wallet-guard", { method: "POST", json: {
+ enabled: document.getElementById("wgEnabled").checked,
+ manualTrip: document.getElementById("wgManualTrip").checked,
+ dailyCapUsd: Number(document.getElementById("wgDailyCap").value || 8),
+ smsAlertPhone: document.getElementById("wgPhone").value.trim()
+ } });
+ STATE.walletGuard = (await res.json()).walletGuard; renderOverview(); toast("Wallet Guard saved!");
+ });
+
+ document.getElementById("btnSaveBanner").addEventListener("click", async function () {
+ const appBanner = {
+ enabled: document.getElementById("appBannerEnabled").checked,
+ text: document.getElementById("appBannerText").value.trim(),
+ ctaTarget: document.getElementById("appBannerTarget").value,
+ ctaLabel: "Open", updatedAt: Date.now()
+ };
+ await api("/api/hq/books", { method: "POST", json: { action: "save_banner_and_voices", appBanner: appBanner } });
+ STATE.books.appBanner = appBanner; toast("Live app banner updated!");
+ });
+
+ function clearLinkEditor() {
+ document.getElementById("editLinkId").value = "";
+ document.getElementById("newLinkTitle").value = "";
+ document.getElementById("newLinkUrl").value = "";
+ document.getElementById("newLinkIcon").value = "🔗";
+ document.getElementById("newLinkGroup").value = "My Custom Links";
+ document.getElementById("newLinkNote").value = "";
+ document.getElementById("btnSaveNewLink").textContent = "Pin to Command Dock";
+ document.getElementById("btnCancelEditLink").classList.add("hidden");
+ }
+ document.getElementById("btnToggleAddLink").addEventListener("click", function () {
+ clearLinkEditor();
+ document.getElementById("addLinkBox").classList.toggle("hidden");
+ });
+ document.getElementById("btnCancelEditLink").addEventListener("click", function () {
+ clearLinkEditor();
+ document.getElementById("addLinkBox").classList.add("hidden");
+ });
+ document.getElementById("btnSaveNewLink").addEventListener("click", async function () {
+ const editId = document.getElementById("editLinkId").value.trim();
+ const res = await api("/api/hq/dock-checklist", { method: "POST", json: {
+ action: editId ? "edit_link" : "add_link",
+ id: editId || undefined,
+ title: document.getElementById("newLinkTitle").value.trim(),
+ url: document.getElementById("newLinkUrl").value.trim(),
+ icon: document.getElementById("newLinkIcon").value.trim(),
+ group: document.getElementById("newLinkGroup").value.trim(),
+ note: document.getElementById("newLinkNote").value.trim()
+ } });
+ const data = await res.json(); if (!res.ok) return toast(data.error || "Error saving link");
+ STATE.links = data.links; clearLinkEditor(); document.getElementById("addLinkBox").classList.add("hidden");
+ renderOverview(); toast(editId ? "Shortcut updated!" : "Pinned to Command Dock!");
+ });
+ document.getElementById("dockContainer").addEventListener("click", async function (e) {
+ const ed = e.target.closest("[data-edit-link]");
+ if (ed) {
+ const found = (STATE.links || []).find(function (x) { return x.id === ed.dataset.editLink; });
+ if (!found) return;
+ document.getElementById("editLinkId").value = found.id;
+ document.getElementById("newLinkTitle").value = found.title || "";
+ document.getElementById("newLinkUrl").value = found.url || "";
+ document.getElementById("newLinkIcon").value = found.icon || "🔗";
+ document.getElementById("newLinkGroup").value = found.group || "My Custom Links";
+ document.getElementById("newLinkNote").value = found.note || "";
+ document.getElementById("btnSaveNewLink").textContent = "Save Shortcut Changes";
+ document.getElementById("btnCancelEditLink").classList.remove("hidden");
+ document.getElementById("addLinkBox").classList.remove("hidden");
+ document.getElementById("addLinkBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+ return;
+ }
+ const del = e.target.closest("[data-del-link]"); if (!del) return;
+ STATE.links = (await (await api("/api/hq/dock-checklist", { method: "POST", json: { action: "delete_link", id: del.dataset.delLink } })).json()).links;
+ renderOverview();
+ });
+
+ document.getElementById("checklistContainer").addEventListener("change", async function (e) {
+ const chk = e.target.closest("[data-chk-id]"); if (!chk) return;
+ STATE.checklist = (await (await api("/api/hq/dock-checklist", { method: "POST", json: { action: "toggle_check", id: chk.dataset.chkId, done: chk.checked } })).json()).checklist;
+ renderOverview();
+ });
+ document.getElementById("checklistContainer").addEventListener("click", function (e) {
+ const j = e.target.closest("[data-jump-room]"); if (j) switchRoom(j.dataset.jumpRoom);
+ });
+
+ async function downloadMasterBackup() {
+ const res = await api("/api/hq/master-backup"); const blob = await res.blob();
+ const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+ a.download = "withYou_Master_Business_Backup_" + new Date().toISOString().slice(0, 10) + ".json";
+ a.click(); toast("Master backup downloaded!");
+ }
+ document.getElementById("btnMasterBackup").addEventListener("click", downloadMasterBackup);
+ document.getElementById("btnDownloadBackup2").addEventListener("click", downloadMasterBackup);
+ document.getElementById("btnRefreshAll").addEventListener("click", function () { bootAll(); toast("Refreshed live data!"); });
+ document.getElementById("restoreBackupInput").addEventListener("change", async function (e) {
+ const f = e.target.files && e.target.files[0]; if (!f || !confirm("Restore backup records into WITHYOU_KV?")) return;
+ const backup = JSON.parse(await f.text());
+ const data = await (await api("/api/hq/master-backup", { method: "POST", json: { backup: backup } })).json();
+ toast("Restored " + (data.restoredKeys || 0) + " records!"); bootAll();
+ });
+
+ /* RADAR */
+ async function refreshRadar() { STATE.radar = await (await api("/api/hq/radar")).json(); renderRadar(); }
+ document.getElementById("btnRefreshRadar").addEventListener("click", refreshRadar);
+ function renderRadar() {
+ const r = STATE.radar || {}; const np = r.nowPlaying || []; const pb = r.passersby || []; const dm = r.dayMetrics || {};
+ const actCnt = Number(r.activeCount || 0);
+ const rBadge = document.getElementById("radarActiveBadge");
+ rBadge.textContent = String(actCnt); rBadge.classList.toggle("hidden", actCnt === 0);
+
+ const refs = Object.entries(dm.refs || {}).map(function (p) { return p[0] + ": " + p[1]; }).join(" • ") || "Direct visits";
+ const tabsObj = dm.tabs || {};
+ const totalDoors = Object.values(tabsObj).reduce(function (a, b) { return a + Number(b || 0); }, 0);
+ document.getElementById("radarStats").innerHTML =
+ '<div class="stat-card"><div class="stat-lbl">Active Listeners (15m)</div><div class="stat-val">' + actCnt + '</div><div class="stat-sub">' + np.length + ' recent play events</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Today Visits</div><div class="stat-val">' + (dm.guestVisits || pb.length || 0) + '</div><div class="stat-sub">' + esc(refs) + '</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">$0 Cached Plays</div><div class="stat-val">' + (dm.cachedPlays || 0) + '</div><div class="stat-sub">' + (dm.livePaidPlays || 0) + ' live synthesis plays</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Doors Opened Today</div><div class="stat-val">' + totalDoors + '</div><div class="stat-sub">Books ' + (tabsObj.books || 0) + ' • Drive ' + (tabsObj.drive || 0) + ' • Comp ' + (tabsObj.companion || 0) + '</div></div>';
+
+ document.getElementById("nowPlayingList").innerHTML = np.length ? np.map(function (x) {
+ return '<div class="item-row">' +
+ '<div class="row" style="justify-content:space-between;"><strong>' + esc(x.who || "Guest Listener") + '</strong><span class="pill-tag ' + (x.cached ? "green" : "") + '">' + (x.cached ? "$0 Cached" : "Live Voice") + '</span></div>' +
+ '<div style="font-size:0.95rem;color:var(--gold-bright);margin-top:5px;">' + esc(x.mode || "Books") + ': <strong>' + esc(x.title || x.detail || "Listening") + '</strong> ' + (x.page ? "(Page " + x.page + ")" : "") + '</div>' +
+ '<div style="font-size:0.84rem;color:var(--text-sub);margin-top:4px;">Voice: ' + esc(x.voice || "default") + ' • ' + esc(x.location || "Hawaiʻi / US") + ' • ' + fmtTime(x.at) + '</div></div>';
+ }).join("") : '<div class="item-row" style="color:var(--text-sub);">No active play events yet — plays appear live as soon as anyone opens a book, talks to Companion / Ask Dr. Dirt, or starts Drive.</div>';
+
+ document.getElementById("passersbyList").innerHTML = pb.length ? pb.map(function (p) {
+ return '<div class="item-row">' +
+ '<div class="row" style="justify-content:space-between;"><strong>' + esc(p.visitorLabel || ("Passerby " + String(p.guestId || "").slice(0, 6))) + '</strong><span class="pill-tag">' + esc(p.ref ? ("ref=" + p.ref) : "direct") + '</span></div>' +
+ '<div style="font-size:0.9rem;margin-top:5px;">📍 ' + esc(p.location || "Unknown Area") + ' • 📱 ' + esc(p.device || "Mobile") + '</div>' +
+ '<div style="font-size:0.88rem;color:var(--gold-bright);margin-top:4px;">Journey: ' + esc((p.actions || [p.door || "Landing"]).join(" → ")) + '</div>' +
+ '<div style="font-size:0.82rem;color:var(--text-sub);margin-top:3px;">Last seen: ' + fmtTime(p.lastSeenAt || p.at) + '</div></div>';
+ }).join("") : '<div class="item-row" style="color:var(--text-sub);">Passerby visits &amp; window-shopper trails appear here automatically as people visit alongwithyou.app.</div>';
+ }
+
+ /* CUSTOMERS */
+ function bookOptionsHtml() {
+ return '<option value="all-dr-dirt-11">🌱 Full Dr. Dirt 11-Book Collection</option>' +
+ '<option value="the-last-gardener">📖 The Last Gardener (Complete Book)</option>' +
+ '<option value="everything-bundle">👑 EVERYTHING Bundle (All Catalog Books)</option>' +
+ ((STATE.books && STATE.books.allBooks) ? STATE.books.allBooks : []).map(function (b) {
+ return '<option value="' + esc(b.id) + '">' + esc(b.title) + ' (' + esc(b.priceLabel || "Free") + ')</option>';
+ }).join("");
+ }
+ function renderCustomers() {
+ const opts = '<option value="">— Gift Any Book / Bundle —</option>' + bookOptionsHtml();
+ document.getElementById("pgBookSelect").innerHTML = opts;
+ const q = (document.getElementById("custSearchInput").value || "").trim().toLowerCase();
+ const list = (STATE.customers || []).filter(function (c) { return !q || c.email.toLowerCase().includes(q) || String(c.name || "").toLowerCase().includes(q); });
+ document.getElementById("customersList").innerHTML = list.length ? list.map(function (c) {
+ return '<div class="card" data-cust-card="' + esc(c.email) + '">' +
+ '<div class="row" style="justify-content:space-between;">' +
+ '<div><h3 style="margin:0;">' + esc(c.name) + ' <span style="font-size:0.9rem;color:var(--text-sub);font-family:sans-serif;">(' + esc(c.email) + ')</span></h3>' +
+ '<div style="font-size:0.86rem;color:var(--text-sub);margin-top:5px;">' +
+ 'Plan: <strong style="color:var(--gold-bright);">' + esc(c.activePlan) + '</strong> • Voice Credits: <strong style="color:var(--green-ok);">' + c.minutesBalance + '</strong> • ' +
+ 'Unlocked Books: <strong>' + (c.purchasedBooks || []).length + '</strong> • Trial Samples: ' + c.trialSamplesUsed + '/3 • AI Stories: ' + c.aiStoriesSavedCount + ' (+' + (c.extraAiStorySlots || 0) + ' bonus) • Phones: ' + (c.devices || []).length +
+ '</div></div>' +
+ '<div class="row">' + (c.isVip ? '<span class="pill-tag green">👑 VIP FREE</span>' : '') + (c.isMilitary ? '<span class="pill-tag">🎖️ 50% MILITARY</span>' : '') + '</div></div>' +
+ '<div class="row" style="margin-top:12px;">' +
+ '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="100">+100 Credits</button>' +
+ '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="300">+300 Credits</button>' +
+ '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="600">+600 Credits</button>' +
+ '<button type="button" class="btn btn-sm" data-cact="toggle_vip" data-val="' + (!c.isVip) + '">' + (c.isVip ? "Remove VIP" : "👑 Grant VIP Free") + '</button>' +
+ '<button type="button" class="btn btn-sm" data-cact="toggle_military" data-val="' + (!c.isMilitary) + '">' + (c.isMilitary ? "Remove Military" : "🎖️ Grant 50% Military") + '</button>' +
+ '<button type="button" class="btn btn-sm" data-cact="reset_quotas" data-val="all">🔄 Reset Samples/Phones</button></div>' +
+ '<div class="grid-2" style="margin-top:12px;">' +
+ '<div class="row"><select class="cust-gift-book" style="flex:1;">' + opts + '</select><button type="button" class="btn btn-sm btn-gold" data-cact="gift_book">🎁 Unlock Free</button></div>' +
+ '<div class="row"><select class="cust-plan-sel" style="flex:1;">' +
+ '<option value="free" ' + (c.activePlan === "free" ? "selected" : "") + '>Free Tier</option>' +
+ '<option value="plan-personal" ' + (c.activePlan === "plan-personal" || c.activePlan === "personal" ? "selected" : "") + '>Personal Monthly</option>' +
+ '<option value="plan-family" ' + (c.activePlan === "plan-family" || c.activePlan === "family" ? "selected" : "") + '>Family Monthly</option>' +
+ '<option value="plan-pro" ' + (c.activePlan === "plan-pro" || c.activePlan === "pro" ? "selected" : "") + '>Pro Studio</option>' +
+ '<option value="annual-family" ' + (c.activePlan === "annual-family" ? "selected" : "") + '>Family Annual Pass</option>' +
+ '</select><button type="button" class="btn btn-sm" data-cact="set_plan">Set Plan</button></div></div>' +
+ ((c.personalBooks && c.personalBooks.length) ? '<div style="margin-top:12px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">📕 Customer Uploaded / AI Books (' + c.personalBooks.length + '):</div><div class="row">' + c.personalBooks.map(function (pb) {
+ return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(pb.title) + ' (' + pb.pageCount + 'p)</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_book" data-bk="' + esc(pb.id) + '">🗑️ Delete</button></span>';
+ }).join("") + '</div></div>' : '') +
+ ((c.customVoices && c.customVoices.length) ? '<div style="margin-top:10px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">🎙️ Customer Cloned Voices:</div><div class="row">' + c.customVoices.map(function (cv) {
+ return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(cv.name) + '</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_voice" data-vid="' + esc(cv.id) + '">× Delete</button></span>';
+ }).join("") + '</div></div>' : '') +
+ '</div>';
+ }).join("") : '<div class="card" style="color:var(--text-sub);">No signed-up accounts match yet. Use "🎁 Gift by Email" above to pre-grant free books, credits, or Sponsored VIP to any email address before they even sign up!</div>';
+ }
+
+ document.getElementById("btnTogglePreGrant").addEventListener("click", function () { document.getElementById("preGrantBox").classList.toggle("hidden"); });
+ document.getElementById("btnSearchCust").addEventListener("click", renderCustomers);
+ document.getElementById("custSearchInput").addEventListener("input", renderCustomers);
+ document.getElementById("btnSendPreGrant").addEventListener("click", async function () {
+ const email = document.getElementById("pgEmail").value.trim(); if (!email) return toast("Enter recipient email");
+ const data = await (await api("/api/hq/customers", { method: "POST", json: {
+ action: "pre_grant_email", email: email,
+ credits: Number(document.getElementById("pgCredits").value || 0),
+ bookId: document.getElementById("pgBookSelect").value,
+ vip: document.getElementById("pgVip").checked,
+ note: document.getElementById("pgNote").value.trim()
+ } })).json();
+ toast(data.message || data.summary || "Gift saved!"); bootAll();
+ });
+ document.getElementById("customersList").addEventListener("click", async function (e) {
+ const btn = e.target.closest("[data-cact]"); if (!btn) return;
+ const card = btn.closest("[data-cust-card]"); const email = card.dataset.custCard; const action = btn.dataset.cact; const payload = { email: email, action: action };
+ if (action === "add_credits") payload.credits = Number(btn.dataset.val);
+ if (action === "toggle_vip") payload.isVip = btn.dataset.val === "true";
+ if (action === "toggle_military") payload.isMilitary = btn.dataset.val === "true";
+ if (action === "reset_quotas") payload.which = "all";
+ if (action === "gift_book") { payload.bookId = card.querySelector(".cust-gift-book").value; if (!payload.bookId) return toast("Pick a book or bundle first"); }
+ if (action === "set_plan") payload.plan = card.querySelector(".cust-plan-sel").value;
+ if (action === "delete_customer_book") { if (!confirm("Delete this uploaded book from the customer's shelf?")) return; payload.bookId = btn.dataset.bk; }
+ if (action === "delete_customer_voice") { if (!confirm("Delete this customer's cloned voice?")) return; payload.voiceId = btn.dataset.vid; }
+ const res = await api("/api/hq/customers", { method: "POST", json: payload }); const data = await res.json();
+ if (!res.ok) return toast(data.error || "Action failed");
+ toast(data.summary || "Customer updated!");
+ const idx = STATE.customers.findIndex(function (x) { return x.email === email; });
+ if (idx >= 0 && data.customer) STATE.customers[idx] = data.customer;
+ renderCustomers();
+ });
+
+ /* BOOKS & PRE-CACHER (With Direct Edit Button!) */
+ function isStrictDrDirtEligibleInHq(b) {
+ if (!b) return false;
+ const id = String(b.id || "");
+ if (id.startsWith("pd-")) return false;
+ if (id === "the-last-gardener" || id === "last-gardener-ch1" || id === "borrowed-cheer" || id === "when-winter-had-teeth") return true;
+ return String(b.category || "") === "dr-dirt";
+ }
+ function renderBooksRoom() {
+ const books = (STATE.books && STATE.books.allBooks) ? STATE.books.allBooks : [];
+ const drDirtBooksFirst = books.slice().sort(function (a, b) {
+ return (isStrictDrDirtEligibleInHq(b) ? 1 : 0) - (isStrictDrDirtEligibleInHq(a) ? 1 : 0);
+ });
+ document.getElementById("precacheBookSelect").innerHTML = drDirtBooksFirst.map(function (b) {
+ const vNote = isStrictDrDirtEligibleInHq(b) ? "Dr. Dirt" : "Luna Free AI";
+ return '<option value="' + esc(b.id) + '">' + esc(b.title) + ' (' + (b.pageCount || 1) + 'p • ' + vNote + ')</option>';
+ }).join("");
+
+ const roles = STATE.voiceRoles || {}; const voices = roles.voices || [];
+ const fallbackList = [
+ { id: roles.storyVoiceId || "50i83vXBQvRGmQC6IMJa", name: roles.storyVoiceName || "Dr. Dirt Kids Story Voice", category: "cloned" },
+ { id: roles.folkloreVoiceId || "zJf8oNQF8dQwF9REbJsC", name: roles.folkloreVoiceName || "Dr. Dirt Folklore & Poetry Voice", category: "cloned" },
+ { id: roles.gardenerVoiceId || "lDCUjTfpUp0juDMpli5K", name: roles.gardenerVoiceName || "Dr. Dirt — The Last Gardener Voice", category: "cloned" },
+ { id: roles.companionVoiceId || "UN4xGYenGyDpI2oPLeYX", name: roles.companionVoiceName || "Dr. Dirt — Companion & Drive Voice", category: "cloned" }
+ ];
+ const mergedVoices = voices.length ? voices : fallbackList;
+ const voiceOpts = mergedVoices.map(function (v) { return '<option value="' + esc(v.id) + '">' + esc(v.name) + ' (' + esc(v.category) + ')</option>'; }).join("");
+ ["roleStorySelect", "roleFolkloreSelect", "roleGardenerSelect", "roleCompanionSelect"].forEach(function (selId) {
+ document.getElementById(selId).innerHTML = voiceOpts;
+ });
+ if (roles.storyVoiceId) document.getElementById("roleStorySelect").value = roles.storyVoiceId;
+ if (roles.folkloreVoiceId) document.getElementById("roleFolkloreSelect").value = roles.folkloreVoiceId;
+ if (roles.gardenerVoiceId) document.getElementById("roleGardenerSelect").value = roles.gardenerVoiceId;
+ if (roles.companionVoiceId) document.getElementById("roleCompanionSelect").value = roles.companionVoiceId;
+ renderBooksList();
+ }
+
+ function renderBooksList() {
+ const q = (document.getElementById("bookFilterInput").value || "").trim().toLowerCase();
+ const books = ((STATE.books && STATE.books.allBooks) ? STATE.books.allBooks : []).filter(function (b) {
+ return !q || String(b.title || "").toLowerCase().includes(q) || String(b.category || "").toLowerCase().includes(q);
+ });
+ document.getElementById("booksCatalogList").innerHTML = books.map(function (b) {
+ const vBadge = isStrictDrDirtEligibleInHq(b) ? '<span class="pill-tag">🎙️ Dr. Dirt</span>' : '<span class="pill-tag">Luna Free AI</span>';
+ return '<div class="item-row row" style="justify-content:space-between;">' +
+ '<div style="flex:1;min-width:210px;"><strong>' + esc(b.icon || "📖") + ' ' + esc(b.title) + '</strong> ' +
+ '<span class="pill-tag">' + esc(b.category) + '</span> ' +
+ '<span class="pill-tag green">' + esc(b.priceLabel || "Free") + '</span> ' + vBadge + ' ' +
+ (b.hidden ? '<span class="pill-tag red">HIDDEN</span>' : '') +
+ '<div style="font-size:0.84rem;color:var(--text-sub);margin-top:4px;">' + esc(b.author || "") + ' • ' + (b.pageCount || 1) + ' pages • ' + (b.isBuiltin ? "Built-In Catalog" : "HQ Live Book") + '</div></div>' +
+ '<div class="row">' +
+ '<button type="button" class="btn btn-sm" data-bk-edit="' + esc(b.id) + '">✏️ Edit</button>' +
+ '<button type="button" class="btn btn-sm" data-bk-hide="' + esc(b.id) + '" data-cur="' + Boolean(b.hidden) + '">' + (b.hidden ? "Unhide" : "Hide") + '</button>' +
+ (!b.isBuiltin ? '<button type="button" class="btn btn-sm btn-red" data-bk-del="' + esc(b.id) + '">Delete</button>' : '') +
+ '</div></div>';
+ }).join("");
+ }
+
+ function resetBookForm() {
+ document.getElementById("bkEditId").value = "";
+ document.getElementById("bkEditIsBuiltin").value = "false";
+ document.getElementById("bkTitle").value = "";
+ document.getElementById("bkAuthor").value = "By Joshua Eisman (Dr. Dirt C.S.)";
+ document.getElementById("bkCategory").value = "dr-dirt";
+ document.getElementById("bkPrice").value = "2.99";
+ document.getElementById("bkVoice").value = "author";
+ document.getElementById("bkIcon").value = "🌱";
+ document.getElementById("bkSpine").value = "#1f4d34";
+ document.getElementById("bkDesc").value = "";
+ document.getElementById("bkPagesText").value = "";
+ document.getElementById("bkFreePickable").checked = false;
+ pendingCoverDataUrl = "";
+ document.getElementById("bookFormHeading").textContent = "📖 Add or Edit Any Shelf Book Live (No Code Deploy Needed)";
+ document.getElementById("btnPublishBook").textContent = "Publish Straight to withYou Shelf";
+ document.getElementById("btnCancelBookEdit").classList.add("hidden");
+ }
+
+ document.getElementById("bookFilterInput").addEventListener("input", renderBooksList);
+ document.getElementById("btnToggleNewBookForm").addEventListener("click", function () {
+ resetBookForm();
+ document.getElementById("newBookFormBox").classList.toggle("hidden");
+ });
+ document.getElementById("btnCancelBookEdit").addEventListener("click", function () {
+ resetBookForm();
+ document.getElementById("newBookFormBox").classList.add("hidden");
+ });
+ document.getElementById("bkCoverFile").addEventListener("change", function (e) {
+ const f = e.target.files && e.target.files[0]; if (!f) return;
+ const reader = new FileReader(); reader.onload = function () { pendingCoverDataUrl = reader.result; toast("Cover art ready!"); }; reader.readAsDataURL(f);
+ });
+
+ document.getElementById("btnPublishBook").addEventListener("click", async function () {
+ const editId = document.getElementById("bkEditId").value.trim();
+ const isBuiltin = document.getElementById("bkEditIsBuiltin").value === "true";
+ const title = document.getElementById("bkTitle").value.trim();
+ const rawText = document.getElementById("bkPagesText").value.trim();
+ const cat = document.getElementById("bkCategory").value;
+ const priceNum = Number(document.getElementById("bkPrice").value || 0);
+ if (!title || !rawText) return toast("Enter book title and story pages");
+ const pages = rawText.includes("---PAGE---")
+ ? rawText.split(/---PAGE---/i).map(function (s) { return s.trim(); }).filter(Boolean)
+ : (cat === "poetry" ? [rawText] : rawText.split(/\n\s*\n/).map(function (s) { return s.trim(); }).filter(Boolean));
+
+ let res;
+ if (editId && isBuiltin) {
+ const patch = {
+ title: title,
+ author: document.getElementById("bkAuthor").value.trim(),
+ category: cat,
+ price: priceNum,
+ priceLabel: priceNum <= 0 ? "Free" : ("$" + priceNum.toFixed(2)),
+ isFreeBook: priceNum <= 0,
+ isFreePickable: document.getElementById("bkFreePickable").checked,
+ defaultVoice: document.getElementById("bkVoice").value,
+ icon: document.getElementById("bkIcon").value.trim(),
+ spineColor: document.getElementById("bkSpine").value,
+ desc: document.getElementById("bkDesc").value.trim(),
+ pages: pages,
+ allPages: pages,
+ pageCount: pages.length
+ };
+ if (pendingCoverDataUrl) patch.coverImage = pendingCoverDataUrl;
+ res = await api("/api/hq/books", { method: "POST", json: { action: "override_builtin", bookId: editId, patch: patch } });
+ } else {
+ res = await api("/api/hq/books", { method: "POST", json: {
+ action: "save_custom",
+ book: {
+ id: editId || undefined, title: title,
+ author: document.getElementById("bkAuthor").value.trim(),
+ category: cat, price: priceNum,
+ defaultVoice: document.getElementById("bkVoice").value,
+ icon: document.getElementById("bkIcon").value.trim(),
+ spineColor: document.getElementById("bkSpine").value,
+ desc: document.getElementById("bkDesc").value.trim(),
+ isFreePickable: document.getElementById("bkFreePickable").checked,
+ coverImage: pendingCoverDataUrl || undefined,
+ pages: pages
+ }
+ } });
+ }
+ if (!res.ok) return toast("Could not save book");
+ toast('"' + title + '" saved live to withYou!');
+ resetBookForm(); document.getElementById("newBookFormBox").classList.add("hidden"); bootAll();
+ });
+
+ document.getElementById("booksCatalogList").addEventListener("click", async function (e) {
+ const editBtn = e.target.closest("[data-bk-edit]");
+ if (editBtn) {
+ const bk = ((STATE.books && STATE.books.allBooks) ? STATE.books.allBooks : []).find(function (x) { return x.id === editBtn.dataset.bkEdit; });
+ if (!bk) return;
+ document.getElementById("bkEditId").value = bk.id;
+ document.getElementById("bkEditIsBuiltin").value = bk.isBuiltin ? "true" : "false";
+ document.getElementById("bkTitle").value = bk.title || "";
+ document.getElementById("bkAuthor").value = bk.author || "";
+ document.getElementById("bkCategory").value = bk.category || "dr-dirt";
+ const parsedP = bk.isFreeBook || String(bk.priceLabel || "").toLowerCase() === "free" ? 0 : Number(String(bk.price != null ? bk.price : (bk.priceLabel || "2.99")).replace(/[^0-9.]/g, "") || 0);
+ document.getElementById("bkPrice").value = parsedP.toFixed(2);
+ document.getElementById("bkVoice").value = bk.defaultVoice || (isStrictDrDirtEligibleInHq(bk) ? "author" : "cf_luna");
+ document.getElementById("bkIcon").value = bk.icon || "📖";
+ document.getElementById("bkSpine").value = bk.spineColor || "#1f4d34";
+ document.getElementById("bkDesc").value = bk.desc || "";
+ document.getElementById("bkFreePickable").checked = Boolean(bk.isFreePickable);
+ const pgs = (Array.isArray(bk.pages) && bk.pages.length) ? bk.pages : ((Array.isArray(bk.allPages) && bk.allPages.length) ? bk.allPages : (bk.samplePages || []));
+ document.getElementById("bkPagesText").value = pgs.join("\n\n---PAGE---\n\n");
+ pendingCoverDataUrl = bk.coverImage || "";
+ document.getElementById("bookFormHeading").textContent = "✏️ Editing: " + bk.title;
+ document.getElementById("btnPublishBook").textContent = "Save Book Changes Live";
+ document.getElementById("btnCancelBookEdit").classList.remove("hidden");
+ document.getElementById("newBookFormBox").classList.remove("hidden");
+ document.getElementById("bookEditorCard").scrollIntoView({ behavior: "smooth", block: "start" });
+ return;
+ }
+ const hideBtn = e.target.closest("[data-bk-hide]");
+ if (hideBtn) {
+ const nextHidden = hideBtn.dataset.cur !== "true";
+ await api("/api/hq/books", { method: "POST", json: { action: "override_builtin", bookId: hideBtn.dataset.bkHide, patch: { hidden: nextHidden } } });
+ toast(nextHidden ? "Book hidden from shelf" : "Book visible on shelf"); bootAll();
+ }
+ const delBtn = e.target.closest("[data-bk-del]");
+ if (delBtn && confirm("Delete this HQ custom book?")) {
+ await api("/api/hq/books", { method: "POST", json: { action: "delete_custom", bookId: delBtn.dataset.bkDel } });
+ toast("Deleted book"); bootAll();
+ }
+ });
+
+ document.getElementById("btnSaveVoiceRoles").addEventListener("click", async function () {
+ await api("/api/hq/books", { method: "POST", json: { action: "save_banner_and_voices", voiceRoles: {
+ storyVoiceId: document.getElementById("roleStorySelect").value,
+ folkloreVoiceId: document.getElementById("roleFolkloreSelect").value,
+ gardenerVoiceId: document.getElementById("roleGardenerSelect").value,
+ companionVoiceId: document.getElementById("roleCompanionSelect").value
+ } } });
+ toast("All 4 Dr. Dirt Voice Roles saved live!");
+ });
+
+ async function playPreviewText(text, voice, stability, style, unaltered) {
+ const res = await api("/api/hq/tts-preview", { method: "POST", json: { text: text, voice: voice, stability: stability != null ? stability : 0.45, style: style != null ? style : 0.0, unaltered: Boolean(unaltered) } });
+ if ((res.headers.get("Content-Type") || "").includes("audio")) {
+ const blob = await res.blob(); const audio = document.getElementById("hqPreviewAudio");
+ audio.src = URL.createObjectURL(blob); audio.play();
+ } else {
+ const data = await res.json().catch(function () { return {}; });
+ if ("speechSynthesis" in window) window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+ toast(data.error || "Played browser fallback");
+ }
+ }
+ document.getElementById("btnPreviewFolklore").addEventListener("click", function () {
+ playPreviewText("We saw the pine off at its knees, in deadest week of year, we bolt its bleeding stump in steel while sap weeps pale and clear.", document.getElementById("roleFolkloreSelect").value || "folklore", 0.45, 0.0, true);
+ });
+ document.getElementById("btnPreviewGardener").addEventListener("click", function () {
+ playPreviewText("Most Sunday mornings, before the sun has fully cleared the trees, my wife and I set up three tables at a farmers market in rural Puna.", document.getElementById("roleGardenerSelect").value || "last_gardener", 0.44, 0.0, false);
+ });
+
+ document.getElementById("btnRunCacheAudit").addEventListener("click", async function () {
+ const box = document.getElementById("cacheAuditSummary"); box.textContent = "Auditing WITHYOU_AUDIO R2 vault...";
+ const d = await (await api("/api/hq/cache-audit")).json();
+ const cachedBooks = (d.bookChecks || []).filter(function (b) { return b.r2Cached; }).length;
+ box.innerHTML = '<div class="row" style="justify-content:space-between;"><strong>R2 Audio Files: ' + d.r2TotalObjects + '</strong><span class="pill-tag green">' + d.cacheHitPct + '% $0 Cache Hit Rate</span></div>' +
+ '<div style="font-size:0.86rem;color:var(--text-sub);margin-top:5px;">Priority Dr. Dirt books warm in R2: ' + cachedBooks + ' of ' + (d.bookChecks || []).length + '</div>';
+ });
+ document.getElementById("btnStartPrecache").addEventListener("click", async function () {
+ const bookId = document.getElementById("precacheBookSelect").value;
+ const voiceRole = document.getElementById("precacheVoiceRole").value;
+ const prog = document.getElementById("precacheProgress");
+ let startPage = 0, totalNewly = 0, totalTimings = 0;
+ prog.textContent = "Starting global $0 R2 HD + Word-Timing pre-cache...";
+ while (startPage !== null) {
+ const res = await api("/api/hq/precache-book", { method: "POST", json: { bookId: bookId, voiceRole: voiceRole, startPage: startPage, batchSize: 4 } });
+ const d = await res.json();
+ if (!res.ok) { prog.textContent = d.error || "Pre-cache error"; return; }
+ totalNewly += Number(d.newlyCached || 0);
+ totalTimings += Number(d.timingsCached || 0);
+ prog.textContent = 'Pre-caching "' + d.title + '": Page ' + d.processedPages + ' of ' + d.totalPages + ' (' + totalNewly + ' audio + ' + totalTimings + ' word-highlight maps saved)...';
+ startPage = d.done ? null : d.nextStartPage;
+ }
+ prog.textContent = '✅ Finished! "' + bookId + '" is locked into R2 for $0.00 global replays (' + totalNewly + ' new clips + word timings saved).';
+ toast("Book pre-cached in R2!");
+ });
+ document.getElementById("btnPurgeBookCache").addEventListener("click", async function () {
+ const bookId = document.getElementById("precacheBookSelect").value;
+ if (!confirm('Purge cached R2 audio clips for "' + bookId + '" so fresh audio generates cleanly?')) return;
+ const res = await api("/api/hq/purge-book-cache", { method: "POST", json: { bookId: bookId } });
+ const d = await res.json(); if (!res.ok) return toast(d.error || "Purge failed");
+ document.getElementById("precacheProgress").textContent = '🧹 Purged ' + d.deletedCount + ' R2 clips for "' + d.title + '".';
+ toast("Cleared " + d.deletedCount + " clips!");
+ });
+
+ /* 23-PACKAGE STUDIO (With Edit & Live Listen!) */
+ async function loadPackagesStudio() {
+ const d = await (await api("/api/hq/packages")).json();
+ STATE.packagesCatalog = d.catalog || {};
+ const sel = document.getElementById("pkgStudioSelect"); const curVal = sel.value;
+ sel.innerHTML = Object.keys(STATE.packagesCatalog).map(function (id) {
+ return '<option value="' + esc(id) + '">' + esc(id) + ' (' + (STATE.packagesCatalog[id].entries || []).length + ' lines)</option>';
+ }).join("");
+ if (curVal && STATE.packagesCatalog[curVal]) sel.value = curVal;
+ renderSelectedPackage();
+ }
+ function resetPkgEntryEditor() {
+ document.getElementById("pkgEditEntryId").value = "";
+ ["pkgNewText", "pkgNewSetup", "pkgNewPunch", "pkgNewHint"].forEach(function (id) { document.getElementById(id).value = ""; });
+ document.getElementById("pkgAddHeading").textContent = "➕ Add or Edit Spoken Line / Joke / Riddle";
+ document.getElementById("btnAddPkgEntry").textContent = "+ Save Entry to Live Package";
+ document.getElementById("btnCancelPkgEdit").classList.add("hidden");
+ }
+ function renderSelectedPackage() {
+ const pkgId = document.getElementById("pkgStudioSelect").value; const pkg = STATE.packagesCatalog[pkgId]; if (!pkg) return;
+ resetPkgEntryEditor();
+ document.getElementById("pkgRate").value = pkg.rate != null ? pkg.rate : 1.0;
+ document.getElementById("pkgStability").value = pkg.stability != null ? pkg.stability : 0.45;
+ document.getElementById("pkgMinLen").value = pkg.minLen != null ? pkg.minLen : 2;
+ document.getElementById("pkgCustomPrompt").value = pkg.customPrompt || "";
+ const isInteractive = ["clean-jokes", "dirty-jokes", "trivia-host"].includes(pkgId);
+ document.getElementById("pkgStandardAdd").classList.toggle("hidden", isInteractive);
+ document.getElementById("pkgInteractiveAdd").classList.toggle("hidden", !isInteractive);
+ const entries = pkg.entries || [];
+ document.getElementById("pkgEntriesHeader").textContent = "Spoken Entries in " + pkgId + " (" + entries.length + ")";
+ document.getElementById("pkgEntriesList").innerHTML = entries.map(function (e) {
+ const display = e.setup ? "<strong>Setup:</strong> " + esc(e.setup) + "<br><strong>Punchline:</strong> " + esc(e.punchline)
+ : (e.question ? "<strong>Question:</strong> " + esc(e.question) + "<br><strong>Answer:</strong> " + esc(e.answer) : esc(e.text));
+ const speakable = e.setup ? (e.setup + " ... " + e.punchline) : (e.question ? (e.question + " ... " + e.answer) : e.text);
+ return '<div class="item-row">' +
+ '<div style="font-size:0.94rem;line-height:1.5;">' + display + '</div>' +
+ '<div class="row" style="margin-top:10px;justify-content:space-between;">' +
+ '<span class="pill-tag">' + (e.isCustom ? "HQ Custom" : (e.isEdited ? "Edited" : "Built-In")) + '</span>' +
+ '<div class="row">' +
+ '<button type="button" class="btn btn-sm" data-pkg-play="' + esc(speakable) + '">▶ Listen</button>' +
+ '<button type="button" class="btn btn-sm" data-pkg-edit="' + esc(e.id) + '">✏️ Edit</button>' +
+ '<button type="button" class="btn btn-sm btn-red" data-pkg-del="' + esc(e.id) + '">🗑️ Delete</button>' +
+ '</div></div></div>';
+ }).join("");
+ }
+ document.getElementById("pkgStudioSelect").addEventListener("change", renderSelectedPackage);
+ document.getElementById("btnCancelPkgEdit").addEventListener("click", resetPkgEntryEditor);
+ document.getElementById("btnSavePkgSettings").addEventListener("click", async function () {
+ const pkgId = document.getElementById("pkgStudioSelect").value;
+ STATE.packagesCatalog = (await (await api("/api/hq/packages", { method: "POST", json: {
+ pkgId: pkgId, action: "update_settings",
+ rate: Number(document.getElementById("pkgRate").value),
+ stability: Number(document.getElementById("pkgStability").value),
+ minLen: Number(document.getElementById("pkgMinLen").value),
+ customPrompt: document.getElementById("pkgCustomPrompt").value.trim()
+ } })).json()).catalog;
+ renderSelectedPackage(); toast("Saved " + pkgId + " live!");
+ });
+ document.getElementById("btnResetPkgDefaults").addEventListener("click", async function () {
+ const pkgId = document.getElementById("pkgStudioSelect").value;
+ if (!confirm("Restore " + pkgId + " to built-in defaults?")) return;
+ STATE.packagesCatalog = (await (await api("/api/hq/packages", { method: "POST", json: { pkgId: pkgId, action: "restore_defaults" } })).json()).catalog;
+ renderSelectedPackage(); toast("Restored defaults!");
+ });
+ document.getElementById("btnPreviewNewEntry").addEventListener("click", function () {
+ const pkgId = document.getElementById("pkgStudioSelect").value;
+ const isInteractive = ["clean-jokes", "dirty-jokes", "trivia-host"].includes(pkgId);
+ const txt = isInteractive ? (document.getElementById("pkgNewSetup").value + " ... " + document.getElementById("pkgNewPunch").value) : document.getElementById("pkgNewText").value;
+ if (!txt.trim()) return toast("Write a phrase first");
+ playPreviewText(txt, document.getElementById("pkgPreviewVoice").value, Number(document.getElementById("pkgStability").value || 0.45), 0.0, false);
+ });
+ document.getElementById("btnAddPkgEntry").addEventListener("click", async function () {
+ const pkgId = document.getElementById("pkgStudioSelect").value;
+ const editEntryId = document.getElementById("pkgEditEntryId").value.trim();
+ const isInteractive = ["clean-jokes", "dirty-jokes", "trivia-host"].includes(pkgId);
+ const fields = {};
+ if (isInteractive) {
+ if (pkgId === "trivia-host") { fields.question = document.getElementById("pkgNewSetup").value.trim(); fields.answer = document.getElementById("pkgNewPunch").value.trim(); }
+ else { fields.setup = document.getElementById("pkgNewSetup").value.trim(); fields.punchline = document.getElementById("pkgNewPunch").value.trim(); }
+ fields.hint = document.getElementById("pkgNewHint").value.trim();
+ } else fields.text = document.getElementById("pkgNewText").value.trim();
+
+ const payload = editEntryId
+ ? { pkgId: pkgId, action: "edit_entry", entryId: editEntryId, patch: fields }
+ : Object.assign({ pkgId: pkgId, action: "add_entry" }, fields);
+ const res = await api("/api/hq/packages", { method: "POST", json: payload }); const d = await res.json();
+ if (!res.ok) return toast(d.error || "Error saving entry");
+ STATE.packagesCatalog = d.catalog; renderSelectedPackage(); toast(editEntryId ? "Updated spoken entry!" : "Added live to package!");
+ });
+ document.getElementById("pkgEntriesList").addEventListener("click", async function (e) {
+ const playBtn = e.target.closest("[data-pkg-play]");
+ if (playBtn) { playPreviewText(playBtn.dataset.pkgPlay, document.getElementById("pkgPreviewVoice").value, Number(document.getElementById("pkgStability").value || 0.45), 0.0, false); return; }
+ const editBtn = e.target.closest("[data-pkg-edit]");
+ if (editBtn) {
+ const pkgId = document.getElementById("pkgStudioSelect").value;
+ const entry = ((STATE.packagesCatalog[pkgId] && STATE.packagesCatalog[pkgId].entries) || []).find(function (x) { return x.id === editBtn.dataset.pkgEdit; });
+ if (!entry) return;
+ document.getElementById("pkgEditEntryId").value = entry.id;
+ document.getElementById("pkgNewText").value = entry.text || "";
+ document.getElementById("pkgNewSetup").value = entry.setup || entry.question || "";
+ document.getElementById("pkgNewPunch").value = entry.punchline || entry.answer || "";
+ document.getElementById("pkgNewHint").value = entry.hint || "";
+ document.getElementById("pkgAddHeading").textContent = "✏️ Editing Entry (" + entry.id + ")";
+ document.getElementById("btnAddPkgEntry").textContent = "Save Entry Changes";
+ document.getElementById("btnCancelPkgEdit").classList.remove("hidden");
+ document.getElementById("pkgEntryFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+ return;
+ }
+ const delBtn = e.target.closest("[data-pkg-del]");
+ if (delBtn) {
+ const pkgId = document.getElementById("pkgStudioSelect").value;
+ STATE.packagesCatalog = (await (await api("/api/hq/packages", { method: "POST", json: { pkgId: pkgId, action: "delete_entry", entryId: delBtn.dataset.pkgDel } })).json()).catalog;
+ renderSelectedPackage(); toast("Removed entry");
+ }
+ });
+
+ /* INBOX (With Filters for Sponsors, Soil & Book Fund, Free Access Requests + 1-Tap Fulfill!) */
+ function renderInbox() {
+ const all = STATE.inbox || [];
+ const unread = all.filter(function (m) { return m.status === "unread"; }).length;
+ const badge = document.getElementById("inboxUnreadBadge");
+ badge.textContent = String(unread); badge.classList.toggle("hidden", unread === 0);
+
+ const counts = { all: all.length, unread: unread, sponsorship: 0, soil_fund: 0, family_in_need: 0, questions: 0, issues: 0 };
+ all.forEach(function (m) { const g = classifyInboxItem(m).group; counts[g] = (counts[g] || 0) + 1; });
+
+ const filters = [
+ { id: "all", label: "All (" + counts.all + ")" },
+ { id: "unread", label: "🔔 Unread (" + counts.unread + ")" },
+ { id: "sponsorship", label: "🤝 Sponsors (" + counts.sponsorship + ")" },
+ { id: "soil_fund", label: "🌱 Soil & Books (" + counts.soil_fund + ")" },
+ { id: "family_in_need", label: "🙏 Free Access Requests (" + counts.family_in_need + ")" },
+ { id: "questions", label: "💬 Questions & Praise (" + counts.questions + ")" },
+ { id: "issues", label: "🛠️ Issues (" + counts.issues + ")" }
+ ];
+ document.getElementById("inboxFilterBar").innerHTML = filters.map(function (f) {
+ return '<button type="button" class="filter-chip ' + (INBOX_FILTER === f.id ? "active" : "") + '" data-inbox-filter="' + f.id + '">' + esc(f.label) + '</button>';
+ }).join("");
+
+ const filtered = all.filter(function (m) {
+ if (INBOX_FILTER === "all") return true;
+ if (INBOX_FILTER === "unread") return m.status === "unread";
+ return classifyInboxItem(m).group === INBOX_FILTER;
+ });
+
+ const giftOpts = '<option value="">— Optional Free Book Gift —</option>' + bookOptionsHtml();
+ document.getElementById("inboxList").innerHTML = filtered.length ? filtered.map(function (m) {
+ const cls = classifyInboxItem(m);
+ const isNeed = cls.group === "family_in_need";
+ return '<div class="card item-row ' + cls.rowCls + '" data-msg-id="' + esc(m.id) + '" data-msg-email="' + esc(m.fromEmail || "") + '">' +
+ '<div class="row" style="justify-content:space-between;">' +
+ '<div class="row"><strong>' + esc(m.fromName || "Visitor") + '</strong> ' +
+ (m.fromEmail ? '<span style="color:var(--text-sub);font-size:0.88rem;">(' + esc(m.fromEmail) + ')</span>' : '') +
+ '<span class="pill-tag ' + cls.pillCls + '">' + cls.badge + '</span>' +
+ (m.status === "unread" ? '<span class="pill-tag red">NEW</span>' : '') +
+ (m.featuredOnWatch ? '<span class="pill-tag green">★ On /watch</span>' : '') +
+ '</div><span style="font-size:0.82rem;color:var(--text-sub);">' + fmtTime(m.createdAt) + '</span></div>' +
+ '<p style="margin:12px 0;font-size:1rem;font-weight:600;">“' + esc(m.text) + '”</p>' +
+ '<div style="font-size:0.83rem;color:var(--text-sub);">Door: ' + esc((m.context && m.context.door) || "app") + ' • Book: ' + esc((m.context && m.context.book) || "—") + ' • Device: ' + esc((m.context && m.context.device) || "Mobile") + '</div>' +
+ ((m.replies && m.replies.length) ? m.replies.map(function (r) {
+ return '<div class="item-row" style="margin-top:10px;border-left:4px solid var(--gold);"><small style="color:var(--gold-bright);font-weight:800;">Your Reply (' + fmtTime(r.at) + '):</small><div style="font-size:0.9rem;margin-top:2px;">' + esc(r.text) + (r.vipGranted ? " (👑 Sponsored VIP Unlocked!)" : "") + (r.giftCredits ? " (+" + r.giftCredits + " Credits)" : "") + (r.giftBookId ? " (+Book: " + esc(r.giftBookId) + ")" : "") + '</div></div>';
+ }).join("") : '') +
+ '<div class="grid-3" style="margin-top:12px;">' +
+ '<input type="text" class="msg-reply-inp" placeholder="' + (isNeed ? "We're right here for you — unlocked your sponsored access!" : "Write warm reply or thank-you...") + '" />' +
+ '<select class="msg-gift-credits"><option value="0">No Credit Gift</option><option value="100">+100 Free Credits</option><option value="300">+300 Free Credits</option><option value="600">+600 Free Credits</option></select>' +
+ '<select class="msg-gift-book">' + giftOpts + '</select></div>' +
+ '<div class="row" style="margin-top:10px;">' +
+ '<button type="button" class="btn btn-gold btn-sm" data-mact="reply_and_gift">✉️ Send Reply &amp; Gift</button>' +
+ (isNeed && m.fromEmail ? '<button type="button" class="btn btn-green btn-sm" data-mact="grant_sponsored_vip">👑 1-Tap Grant Free Sponsored VIP</button>' : '') +
+ (m.status === "unread" ? '<button type="button" class="btn btn-sm" data-mact="mark_read">✓ Mark Read</button>' : '') +
+ '<button type="button" class="btn btn-sm" data-mact="toggle_watch_praise">' + (m.featuredOnWatch ? "Remove /watch" : "★ Feature on /watch") + '</button>' +
+ '<button type="button" class="btn btn-sm btn-red" data-mact="delete">Delete</button></div></div>';
+ }).join("") : '<div class="card" style="color:var(--text-sub);">No messages in this filter right now. All Questions, Sponsorship thank-yous, Free Access requests, and Soil &amp; Book gifts show up right here!</div>';
+ }
+
+ document.getElementById("inboxFilterBar").addEventListener("click", function (e) {
+ const chip = e.target.closest("[data-inbox-filter]");
+ if (chip) { INBOX_FILTER = chip.dataset.inboxFilter; renderInbox(); }
+ });
+ document.getElementById("btnAddManualTestimonial").addEventListener("click", function () { document.getElementById("manualTestimonialBox").classList.toggle("hidden"); });
+ document.getElementById("btnSaveTestimonial").addEventListener("click", async function () {
+ STATE.inbox = (await (await api("/api/hq/inbox", { method: "POST", json: { action: "add_manual", fromName: document.getElementById("mtName").value.trim(), text: document.getElementById("mtText").value.trim(), kind: "praise", featuredOnWatch: true } })).json()).items;
+ document.getElementById("manualTestimonialBox").classList.add("hidden"); renderInbox(); renderOverview(); toast("Featured on /watch!");
+ });
+ document.getElementById("inboxList").addEventListener("click", async function (e) {
+ const btn = e.target.closest("[data-mact]"); if (!btn) return;
+ const card = btn.closest("[data-msg-id]"); const act = btn.dataset.mact;
+ if (act === "mark_read") {
+ STATE.inbox = (await (await api("/api/hq/inbox", { method: "POST", json: { id: card.dataset.msgId, action: "set_status", status: "resolved" } })).json()).items;
+ renderInbox(); renderOverview(); return;
+ }
+ if (act === "grant_sponsored_vip") {
+ const replyInp = card.querySelector(".msg-reply-inp");
+ const warmNote = (replyInp && replyInp.value.trim()) || "We're right here for you — your free sponsored withYou VIP access and 300 bonus Voice Credits are unlocked!";
+ STATE.inbox = (await (await api("/api/hq/inbox", { method: "POST", json: {
+ id: card.dataset.msgId, action: "reply_and_gift",
+ replyText: warmNote, giftCredits: 300, grantSponsoredVip: true
+ } })).json()).items;
+ renderInbox(); renderOverview(); toast("👑 Sponsored VIP unlocked & warm reply sent!");
+ return;
+ }
+ const payload = { id: card.dataset.msgId, action: act };
+ if (act === "reply_and_gift") {
+ payload.replyText = card.querySelector(".msg-reply-inp").value.trim();
+ payload.giftCredits = Number(card.querySelector(".msg-gift-credits").value || 0);
+ payload.giftBookId = card.querySelector(".msg-gift-book").value;
+ }
+ STATE.inbox = (await (await api("/api/hq/inbox", { method: "POST", json: payload })).json()).items;
+ renderInbox(); renderOverview(); toast("Inbox updated!");
+ });
+
+ /* SALES, SPONSORSHIPS & PROMOS (With Promo Edit!) */
+ function renderSales() {
+ const s = STATE.sales || {};
+ const orders = s.orders || [];
+ let sponsorTotal = 0, soilTotal = 0;
+ orders.forEach(function (o) {
+ if (!(o.fulfilled || o.paid)) return;
+ const amt = Number(o.totalUsd != null ? o.totalUsd : (o.amountUsd || 0));
+ if (o.source === "soil_fund" || /Soil/i.test(o.title || "")) soilTotal += amt;
+ else if (o.source === "sponsorship" || /Sponsorship/i.test(o.title || "")) sponsorTotal += amt;
+ });
+
+ document.getElementById("salesStats").innerHTML =
+ '<div class="stat-card"><div class="stat-lbl">Total Gross Receipts</div><div class="stat-val">$' + Number(s.grossRevenue || 0).toFixed(2) + '</div><div class="stat-sub">' + (s.completedSales || 0) + ' completed orders/gifts</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Family Sponsorships</div><div class="stat-val">$' + sponsorTotal.toFixed(2) + '</div><div class="stat-sub">0% Profit Matching Fund</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Soil &amp; Books Fund</div><div class="stat-val">$' + soilTotal.toFixed(2) + '</div><div class="stat-sub">Dr. Dirt Free Readings &amp; Books</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Checkout Conversion</div><div class="stat-val">' + (s.conversionPct || 0) + '%</div><div class="stat-sub">' + (s.startedCheckouts || 0) + ' started • Fees $' + Number(s.squareFees || 0).toFixed(2) + '</div></div>';
+
+ document.getElementById("promoCodesList").innerHTML = (STATE.discountCodes || []).map(function (c) {
+ const valNum = c.type === "amount" ? (c.amountOff || c.value) : (c.percentOff || c.value);
+ return '<div class="item-row row" style="justify-content:space-between;">' +
+ '<div><strong>' + esc(c.code) + '</strong> — ' + (c.type === "amount" ? ("$" + valNum + " off") : (valNum + "% off")) + ' <span class="pill-tag green">Profit-Floor Safe</span></div>' +
+ '<div class="row">' +
+ '<button type="button" class="btn btn-sm" data-edit-promo="' + esc(c.code) + '" data-pkind="' + esc(c.type || "percent") + '" data-pval="' + esc(valNum) + '">✏️ Edit</button>' +
+ '<button type="button" class="btn btn-sm btn-red" data-del-promo="' + esc(c.code) + '">Delete</button></div></div>';
+ }).join("") || '<div style="font-size:0.88rem;color:var(--text-sub);">No promo codes active yet.</div>';
+
+ document.getElementById("bestSellersList").innerHTML = (s.bestSellers || []).map(function (b) {
+ return '<div class="item-row row" style="justify-content:space-between;"><span>' + esc(b.title) + '</span><span class="pill-tag">' + b.count + 'x</span></div>';
+ }).join("") || '<div style="font-size:0.88rem;color:var(--text-sub);">Completed Square orders, Family Sponsorships, Soil Fund gifts &amp; booth sales rank here automatically.</div>';
+
+ document.getElementById("ordersList").innerHTML = orders.slice(0, 50).map(function (o) {
+ const isSoil = o.source === "soil_fund" || /Soil/i.test(o.title || "");
+ const isSpons = !isSoil && (o.source === "sponsorship" || /Sponsorship/i.test(o.title || ""));
+ const rowCls = isSoil ? "is-soil" : (isSpons ? "is-sponsor" : "");
+ const label = ((o.items || []).map(function (i) { return i.title || i.id; }).join(", ")) || o.title || "Order";
+ return '<div class="item-row row ' + rowCls + '" style="justify-content:space-between;">' +
+ '<div><strong>$' + Number(o.totalUsd != null ? o.totalUsd : (o.amountUsd || 0)).toFixed(2) + '</strong> — ' + esc(label) +
+ '<div style="font-size:0.83rem;color:var(--text-sub);margin-top:3px;">' + esc(o.email || "Supporter / Guest") + ' • ' + fmtTime(o.fulfilledAt || o.createdAt) + '</div></div>' +
+ '<span class="pill-tag ' + ((o.fulfilled || o.paid) ? (isSoil ? "soil" : "green") : "red") + '">' + ((o.fulfilled || o.paid) ? (isSoil ? "🌱 SOIL GIFT" : (isSpons ? "🤝 SPONSOR" : "PAID")) : "ABANDONED") + '</span></div>';
+ }).join("") || '<div style="font-size:0.88rem;color:var(--text-sub);">No checkout sessions logged yet.</div>';
+ }
+
+ document.getElementById("btnCreatePromo").addEventListener("click", async function () {
+ const res = await api("/api/hq/sales", { method: "POST", json: {
+ action: "create_promo",
+ code: document.getElementById("promoCodeInput").value,
+ kind: document.getElementById("promoKindSelect").value,
+ value: Number(document.getElementById("promoValInput").value || 15)
+ } });
+ const d = await res.json(); if (!res.ok) return toast(d.error || "Error");
+ STATE.discountCodes = d.discountCodes;
+ document.getElementById("promoFormHeading").textContent = "🏷️ Promo Codes (100% Profit-Floor Protected)";
+ document.getElementById("btnCancelPromoEdit").classList.add("hidden");
+ renderSales(); toast("Profit-safe promo code saved!");
+ });
+ document.getElementById("btnCancelPromoEdit").addEventListener("click", function () {
+ document.getElementById("promoCodeInput").value = "";
+ document.getElementById("promoFormHeading").textContent = "🏷️ Promo Codes (100% Profit-Floor Protected)";
+ document.getElementById("btnCancelPromoEdit").classList.add("hidden");
+ });
+ document.getElementById("promoCodesList").addEventListener("click", async function (e) {
+ const ed = e.target.closest("[data-edit-promo]");
+ if (ed) {
+ document.getElementById("promoCodeInput").value = ed.dataset.editPromo;
+ document.getElementById("promoKindSelect").value = ed.dataset.pkind === "amount" ? "amount" : "percent";
+ document.getElementById("promoValInput").value = ed.dataset.pval || 15;
+ document.getElementById("promoFormHeading").textContent = "✏️ Editing Promo: " + ed.dataset.editPromo;
+ document.getElementById("btnCancelPromoEdit").classList.remove("hidden");
+ return;
+ }
+ const b = e.target.closest("[data-del-promo]"); if (!b) return;
+ STATE.discountCodes = (await (await api("/api/hq/sales", { method: "POST", json: { action: "delete_promo", code: b.dataset.delPromo } })).json()).discountCodes;
+ renderSales();
+ });
+ document.getElementById("btnLogManualSale").addEventListener("click", async function () {
+ const title = document.getElementById("manualSaleTitle").value.trim() || "Booth Sale";
+ const amountUsd = Number(document.getElementById("manualSaleAmt").value || 0);
+ if (!(amountUsd > 0)) return toast("Enter sale amount");
+ await api("/api/hq/sales", { method: "POST", json: { action: "log_manual_sale", title: title, amountUsd: amountUsd } });
+ document.getElementById("manualSaleAmt").value = ""; toast("Sale logged to Revenue & HI GET!"); bootAll();
+ });
+
+ /* MARKETING, /WATCH EDIT & QR PRINT IMAGE-WAIT FIX */
+ function renderMarketing() {
+ document.getElementById("mpBookSelect").innerHTML = ((STATE.books && STATE.books.allBooks) ? STATE.books.allBooks : []).map(function (b) {
+ return '<option value="' + esc(b.id) + '" ' + (b.id === "nosy-rooster" ? "selected" : "") + '>' + esc(b.title) + '</option>';
+ }).join("");
+ document.getElementById("magicPassesList").innerHTML = (STATE.magicPasses || []).map(function (p) {
+ const qrImg = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=" + encodeURIComponent(p.shortHqUrl || p.shareUrl);
+ return '<div class="item-row"><div class="row" style="justify-content:space-between;"><strong>' + esc(p.title) + ' (' + esc(p.code) + ')</strong><span class="pill-tag green">' + (p.scans || 0) + ' Scans • ' + (p.redemptions || 0) + ' Unlocked</span></div>' +
+ '<div style="font-size:0.85rem;color:var(--text-sub);margin-top:4px;">Unlocks: ' + esc(p.bookId) + (p.creditsGranted ? (" + " + p.creditsGranted + " credits") : "") + '</div>' +
+ '<div class="row" style="margin-top:10px;"><button type="button" class="btn btn-sm" data-copy-txt="' + esc(p.shareUrl) + '">📋 Copy Link</button>' +
+ '<button type="button" class="btn btn-sm btn-gold" data-print-flyer="' + esc(p.code) + '" data-qr="' + esc(qrImg) + '" data-title="' + esc(p.title) + '" data-url="' + esc(p.shareUrl) + '">🖨️ Print Booth QR Flyer</button>' +
+ '<button type="button" class="btn btn-sm btn-red" data-del-pass="' + esc(p.code) + '">Delete</button></div></div>';
+ }).join("") || '<div style="font-size:0.88rem;color:var(--text-sub);">No QR Story Passes created yet.</div>';
+
+ document.getElementById("commercialsList").innerHTML = (STATE.commercials || []).map(function (c) {
+ return '<div class="item-row row" style="justify-content:space-between;">' +
+ '<div style="flex:1;min-width:190px;"><strong>🎬 ' + esc(c.title) + '</strong><div style="font-size:0.84rem;color:var(--text-sub);margin-top:3px;">' + esc(c.caption || "") + '</div></div>' +
+ '<div class="row"><button type="button" class="btn btn-sm" data-edit-com="' + esc(c.id) + '">✏️ Edit</button><button type="button" class="btn btn-sm btn-red" data-del-com="' + esc(c.id) + '">Delete</button></div></div>';
+ }).join("") || '<div style="font-size:0.88rem;color:var(--text-sub);">No commercials uploaded to /watch yet.</div>';
+
+ document.getElementById("adsList").innerHTML = ((STATE.campaigns && STATE.campaigns.ads) ? STATE.campaigns.ads : []).slice(0, 12).map(function (a) {
+ return '<div class="item-row"><div class="row" style="justify-content:space-between;"><strong>' + esc(a.platform) + '</strong><span class="pill-tag ' + (a.status === "approved" ? "green" : "") + '">' + esc(a.status) + '</span></div>' +
+ '<div style="font-size:0.94rem;color:var(--gold-bright);margin-top:6px;font-weight:800;">HOOK: ' + esc(a.hook) + '</div>' +
+ '<div style="font-size:0.88rem;margin-top:5px;white-space:pre-wrap;">' + esc(a.script) + '</div>' +
+ '<div style="font-size:0.84rem;color:var(--text-sub);margin-top:5px;">Caption: ' + esc(a.caption) + ' ' + esc(a.hashtags || "") + '</div>' +
+ '<div class="row" style="margin-top:10px;"><button type="button" class="btn btn-sm btn-green" data-ad-approve="' + esc(a.id) + '">✓ Approve</button><button type="button" class="btn btn-sm" data-copy-txt="' + esc((a.caption || "") + " " + (a.hashtags || "")) + '">📋 Copy Caption</button></div></div>';
+ }).join("");
+
+ document.getElementById("smartLinksList").innerHTML = ((STATE.campaigns && STATE.campaigns.links) ? STATE.campaigns.links : []).map(function (l) {
+ return '<div class="item-row row" style="justify-content:space-between;"><div><strong>?ref=' + esc(l.slug) + '</strong> (' + esc(l.door) + ')<div style="font-size:0.83rem;color:var(--text-sub);">' + esc(l.url) + '</div></div><button type="button" class="btn btn-sm" data-copy-txt="' + esc(l.url) + '">📋 Copy</button></div>';
+ }).join("");
+ }
+
+ function resetCommercialEditor() {
+ document.getElementById("comEditId").value = "";
+ document.getElementById("comTitle").value = "";
+ document.getElementById("comCaption").value = "";
+ document.getElementById("comVideoUrl").value = "";
+ document.getElementById("comFormHeading").textContent = "🎬 /watch Commercials Manager";
+ document.getElementById("btnUploadCommercial").textContent = "Publish to /watch";
+ document.getElementById("btnCancelComEdit").classList.add("hidden");
+ }
+ document.getElementById("btnCancelComEdit").addEventListener("click", resetCommercialEditor);
+
+ document.getElementById("btnCreateMagicPass").addEventListener("click", async function () {
+ STATE.magicPasses = (await (await api("/api/hq/sales", { method: "POST", json: {
+ action: "create_magic_pass",
+ title: document.getElementById("mpTitle").value.trim(),
+ code: document.getElementById("mpCode").value.trim() || undefined,
+ bookId: document.getElementById("mpBookSelect").value,
+ creditsGranted: Number(document.getElementById("mpCredits").value || 0),
+ maxUses: Number(document.getElementById("mpMaxUses").value || 250),
+ boothMode: true
+ } })).json()).magicPasses;
+ renderMarketing(); toast("Booth QR Story Pass ready!");
+ });
+
+ document.getElementById("btnUploadCommercial").addEventListener("click", async function () {
+ const editId = document.getElementById("comEditId").value.trim();
+ const file = document.getElementById("comVideoFile").files && document.getElementById("comVideoFile").files[0];
+ const title = document.getElementById("comTitle").value.trim() || "withYou Commercial";
+ const caption = document.getElementById("comCaption").value.trim();
+ const urlVal = document.getElementById("comVideoUrl").value.trim();
+ if (editId && !file) {
+ STATE.commercials = (await (await api("/api/hq/marketing", { method: "POST", json: { action: "edit_commercial", id: editId, title: title, caption: caption, videoUrl: urlVal || undefined } })).json()).commercials;
+ resetCommercialEditor(); renderMarketing(); toast("Commercial updated!");
+ return;
+ }
+ if (file) {
+ toast("Uploading video to R2..."); const fd = new FormData(); fd.append("video", file); fd.append("title", title); fd.append("caption", caption);
+ const res = await api("/api/hq/marketing", { method: "POST", body: fd }); const d = await res.json();
+ if (!res.ok) return toast(d.error || "Upload failed"); STATE.commercials = d.commercials;
+ } else if (urlVal) {
+ STATE.commercials = (await (await api("/api/hq/marketing", { method: "POST", json: { action: "add_commercial_url", title: title, caption: caption, videoUrl: urlVal } })).json()).commercials;
+ } else return toast("Choose a video file or paste a URL");
+ resetCommercialEditor(); renderMarketing(); toast("Published to /watch!");
+ });
+
+ document.getElementById("btnGenerateAd").addEventListener("click", async function () {
+ toast("Writing commercial script with Gemini...");
+ const res = await api("/api/hq/marketing", { method: "POST", json: {
+ action: "generate_ad",
+ audience: document.getElementById("adAudience").value,
+ platform: document.getElementById("adPlatform").value,
+ angle: document.getElementById("adAngle").value,
+ refSlug: document.getElementById("adRefSlug").value,
+ sendSms: document.getElementById("adSendSms").checked
+ } });
+ const d = await res.json(); if (!res.ok) return toast(d.error || "Ad builder error");
+ STATE.campaigns = d.campaigns; renderMarketing(); toast((d.smsResult && d.smsResult.sent) ? "Ad created & texted to your phone!" : "Ad draft ready!");
+ });
+
+ document.getElementById("btnCreateSmartLink").addEventListener("click", async function () {
+ STATE.campaigns = (await (await api("/api/hq/marketing", { method: "POST", json: { action: "create_smart_link", slug: document.getElementById("lnkSlug").value.trim(), door: document.getElementById("lnkDoor").value } })).json()).campaigns;
+ renderMarketing(); toast("Smart tracking link created!");
+ });
+
+ document.getElementById("btnSaveNewsletter").addEventListener("click", async function () {
+ const d = await (await api("/api/hq/marketing", { method: "POST", json: { action: "save_newsletter", subject: document.getElementById("nlSubject").value.trim(), body: document.getElementById("nlBody").value.trim(), deliverInAppBanner: document.getElementById("nlBanner").checked } })).json();
+ STATE.campaigns = d.campaigns;
+ if (d.newsletter && d.newsletter.recipientBcc && navigator.clipboard) navigator.clipboard.writeText(d.newsletter.recipientBcc).catch(function () {});
+ toast("Broadcast saved (" + ((d.newsletter && d.newsletter.recipientCount) || 0) + " member emails copied)!");
+ });
+
+ document.getElementById("room-marketing").addEventListener("click", async function (e) {
+ const cp = e.target.closest("[data-copy-txt]"); if (cp) { if (navigator.clipboard) navigator.clipboard.writeText(cp.dataset.copyTxt); toast("Copied to clipboard!"); return; }
+ const edCom = e.target.closest("[data-edit-com]");
+ if (edCom) {
+ const found = (STATE.commercials || []).find(function (x) { return x.id === edCom.dataset.editCom; });
+ if (!found) return;
+ document.getElementById("comEditId").value = found.id;
+ document.getElementById("comTitle").value = found.title || "";
+ document.getElementById("comCaption").value = found.caption || "";
+ document.getElementById("comVideoUrl").value = (found.videoUrl && !found.videoUrl.startsWith("/media/")) ? found.videoUrl : "";
+ document.getElementById("comFormHeading").textContent = "✏️ Editing: " + found.title;
+ document.getElementById("btnUploadCommercial").textContent = "Save Commercial Changes";
+ document.getElementById("btnCancelComEdit").classList.remove("hidden");
+ document.getElementById("commercialFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+ return;
+ }
+ const delPass = e.target.closest("[data-del-pass]"); if (delPass) { STATE.magicPasses = (await (await api("/api/hq/sales", { method: "POST", json: { action: "delete_magic_pass", code: delPass.dataset.delPass } })).json()).magicPasses; renderMarketing(); return; }
+ const delCom = e.target.closest("[data-del-com]"); if (delCom) { STATE.commercials = (await (await api("/api/hq/marketing", { method: "POST", json: { action: "delete_commercial", id: delCom.dataset.delCom } })).json()).commercials; renderMarketing(); return; }
+ const appAd = e.target.closest("[data-ad-approve]"); if (appAd) { STATE.campaigns = (await (await api("/api/hq/marketing", { method: "POST", json: { action: "update_ad_status", id: appAd.dataset.adApprove, status: "approved" } })).json()).campaigns; renderMarketing(); toast("Ad approved!"); return; }
+ const pr = e.target.closest("[data-print-flyer]");
+ if (pr) {
+ toast("Loading crisp QR code for print...");
+ const area = document.getElementById("printableFlyerArea"); area.classList.remove("hidden");
+ area.innerHTML = '<div style="border:4px solid #134e2a;border-radius:24px;padding:36px;max-width:640px;margin:0 auto;font-family:Georgia,serif;">' +
+ '<div style="font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#134e2a;font-weight:bold;">Dr. Dirt &amp; withYou • Hawaiʻi</div>' +
+ '<h1 style="color:#134e2a;font-size:34px;margin:14px 0;">' + esc(pr.dataset.title) + '</h1>' +
+ '<p style="font-size:18px;color:#222;margin-bottom:24px;">Point your phone camera at the QR code below to open your free illustrated Dr. Dirt storybook read aloud at <strong>alongwithyou.app</strong>!</p>' +
+ '<img id="flyerQrImgEl" src="' + esc(pr.dataset.qr) + '" alt="QR Code" style="width:260px;height:260px;border:2px solid #d6ab50;padding:10px;border-radius:16px;" />' +
+ '<p style="font-size:16px;margin-top:18px;font-family:sans-serif;color:#111;">Pass Code: <strong>' + esc(pr.dataset.printFlyer) + '</strong></p>' +
+ '<p style="font-size:13px;color:#444;font-family:sans-serif;">' + esc(pr.dataset.url) + '</p></div>';
+ const qrEl = document.getElementById("flyerQrImgEl");
+ let printed = false;
+ const triggerPrintOnce = function () {
+ if (printed) return;
+ printed = true;
+ window.print();
+ setTimeout(function () { area.classList.add("hidden"); }, 900);
+ };
+ if (qrEl && qrEl.complete && qrEl.naturalWidth > 0) {
+ setTimeout(triggerPrintOnce, 120);
+ } else if (qrEl) {
+ qrEl.onload = function () { setTimeout(triggerPrintOnce, 120); };
+ qrEl.onerror = function () { setTimeout(triggerPrintOnce, 120); };
+ setTimeout(triggerPrintOnce, 2400);
+ } else {
+ setTimeout(triggerPrintOnce, 300);
+ }
+ }
+ });
+
+ /* FINANCES & HAWAIʻI TAXES */
+ function renderFinances() {
+ const f = STATE.finances || {}; const m = f.currentMonth || {}; const y = f.ytd || {};
+ document.getElementById("expDate").value = new Date().toISOString().slice(0, 10);
+ document.getElementById("finGetRate").value = (f.settings && f.settings.getRatePct != null) ? f.settings.getRatePct : 4.5;
+ if (f.settings && f.settings.filingFrequency) document.getElementById("finFilingFreq").value = f.settings.filingFrequency;
+ document.getElementById("financeStats").innerHTML =
+ '<div class="stat-card"><div class="stat-lbl">YTD Gross Receipts</div><div class="stat-val">$' + Number(y.grossUsd || 0).toFixed(2) + '</div><div class="stat-sub">Month: $' + Number(m.grossUsd || 0).toFixed(2) + '</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">Hawaiʻi GET Set-Aside</div><div class="stat-val">$' + Number(y.hawaiiGetSetAsideUsd || 0).toFixed(2) + '</div><div class="stat-sub">Month G-45: $' + Number(m.hawaiiGetSetAsideUsd || 0).toFixed(2) + '</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">YTD Deductible Costs</div><div class="stat-val">$' + (Number(y.squareFeesUsd || 0) + Number(y.apiCostUsd || 0) + Number(y.loggedExpensesUsd || 0)).toFixed(2) + '</div><div class="stat-sub">Fees $' + Number(y.squareFeesUsd || 0).toFixed(2) + ' • API $' + Number(y.apiCostUsd || 0).toFixed(2) + '</div></div>' +
+ '<div class="stat-card"><div class="stat-lbl">YTD True Net Profit</div><div class="stat-val">$' + Number(y.trueNetProfitUsd || 0).toFixed(2) + '</div><div class="stat-sub">After Fees, API, Expenses &amp; GET</div></div>';
+
+ document.getElementById("getScheduleList").innerHTML = (f.getSchedule || []).map(function (r) {
+ return '<div class="item-row row" style="justify-content:space-between;"><div><strong>' + esc(r.month) + '</strong> (' + r.orderCount + ' sales) • Gross $' + Number(r.grossUsd).toFixed(2) + '</div><span class="pill-tag">HI GET Set-Aside: $' + Number(r.estimatedGetUsd).toFixed(2) + '</span></div>';
+ }).join("") || '<div style="font-size:0.88rem;color:var(--text-sub);">Monthly Hawaiʻi GET rows populate automatically as sales come in.</div>';
+
+ document.getElementById("schedCSummary").innerHTML = Object.entries(f.scheduleCTotals || {}).map(function (pair) {
+ return '<div class="item-row row" style="justify-content:space-between;padding:9px 12px;"><span style="font-size:0.88rem;">' + esc(pair[0]) + '</span><strong>$' + Number(pair[1]).toFixed(2) + '</strong></div>';
+ }).join("");
+
+ document.getElementById("expensesList").innerHTML = (f.expenses || []).map(function (e) {
+ return '<div class="item-row row" style="justify-content:space-between;"><div><strong>$' + Number(e.amountUsd).toFixed(2) + ' — ' + esc(e.vendor) + '</strong> <span class="pill-tag">' + esc(e.category) + '</span><div style="font-size:0.84rem;color:var(--text-sub);margin-top:3px;">' + esc(e.date) + (e.note ? (" • " + esc(e.note)) : "") + '</div></div><button type="button" class="btn btn-sm btn-red" data-del-exp="' + esc(e.id) + '">Delete</button></div>';
+ }).join("") || '<div style="font-size:0.88rem;color:var(--text-sub);">No manual expenses logged yet.</div>';
+ }
+
+ document.getElementById("btnSaveTaxSettings").addEventListener("click", async function () {
+ STATE.finances = (await (await api("/api/hq/finances", { method: "POST", json: { action: "update_tax_settings", getRatePct: Number(document.getElementById("finGetRate").value || 4.5), filingFrequency: document.getElementById("finFilingFreq").value } })).json()).finances;
+ renderFinances(); toast("Hawaiʻi GET settings saved!");
+ });
+ document.getElementById("btnAddExpense").addEventListener("click", async function () {
+ const res = await api("/api/hq/finances", { method: "POST", json: { action: "add_expense", date: document.getElementById("expDate").value, amountUsd: Number(document.getElementById("expAmt").value || 0), vendor: document.getElementById("expVendor").value.trim(), category: document.getElementById("expCat").value, note: document.getElementById("expNote").value.trim() } });
+ const d = await res.json(); if (!res.ok) return toast(d.error || "Enter valid amount");
+ STATE.finances = d.finances;
+ ["expAmt", "expVendor", "expNote"].forEach(function (id) { document.getElementById(id).value = ""; });
+ renderFinances(); renderOverview(); toast("Deductible expense logged!");
+ });
+ document.getElementById("expensesList").addEventListener("click", async function (e) {
+ const del = e.target.closest("[data-del-exp]"); if (!del) return;
+ STATE.finances = (await (await api("/api/hq/finances", { method: "POST", json: { action: "delete_expense", id: del.dataset.delExp } })).json()).finances;
+ renderFinances();
+ });
+
+ function downloadCsv(filename, rows) {
+ const csv = rows.map(function (r) { return r.map(function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+ const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+ a.download = filename; a.click();
+ }
+ document.getElementById("btnExportGetCsv").addEventListener("click", function () {
+ const f = STATE.finances || {};
+ const rate = (f.settings && f.settings.getRatePct) || 4.5;
+ const rows = [["Month (HST)", "Order Count", "Gross Receipts (USD)", "Square Fees (USD)", "Estimated Hawaii GET (" + rate + "%)"]];
+ (f.getSchedule || []).forEach(function (r) { rows.push([r.month, r.orderCount, Number(r.grossUsd).toFixed(2), Number(r.squareFeesUsd).toFixed(2), Number(r.estimatedGetUsd).toFixed(2)]); });
+ downloadCsv("withYou_Hawaii_GET_G45_G49_" + new Date().toISOString().slice(0, 10) + ".csv", rows);
+ });
+ document.getElementById("btnExportSchedCCsv").addEventListener("click", function () {
+ const f = STATE.finances || {};
+ const rows = [["Date", "Vendor", "IRS Schedule C Category", "Amount (USD)", "Memo"]];
+ (f.expenses || []).forEach(function (e) { rows.push([e.date, e.vendor, e.category, Number(e.amountUsd).toFixed(2), e.note || ""]); });
+ rows.push(["YTD Auto", "Square Processing", "Merchant Processing Fees (Line 10)", Number((f.ytd && f.ytd.squareFeesUsd) || 0).toFixed(2), "Auto-calculated from paid orders"]);
+ rows.push(["YTD Auto", "ElevenLabs / Gemini", "Software & Cloud APIs (Line 27a)", Number((f.ytd && f.ytd.apiCostUsd) || 0).toFixed(2), "Metered AI & Voice usage"]);
+ rows.push(["YTD Auto", "State of Hawaii", "Taxes & Licenses — Hawaii GET (Line 23)", Number((f.ytd && f.ytd.hawaiiGetSetAsideUsd) || 0).toFixed(2), "Estimated Hawaii GET set-aside"]);
+ downloadCsv("withYou_IRS_Schedule_C_" + new Date().toISOString().slice(0, 10) + ".csv", rows);
+ });
+
+ bootAll();
+ </script>
 </body>
 </html>

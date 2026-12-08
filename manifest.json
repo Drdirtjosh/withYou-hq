@@ -1,0 +1,22 @@
+{
+  "name": "withYou HQ — Master Command Center",
+  "short_name": "withYou HQ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07130d",
+  "theme_color": "#0c2217",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23134e2a' stroke='%23ffd470' stroke-width='9'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-family='Georgia,serif' font-size='78' font-weight='bold' fill='%23fffdf7'%3EwY%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23134e2a' stroke='%23ffd470' stroke-width='22'/%3E%3Ctext x='256' y='326' text-anchor='middle' font-family='Georgia,serif' font-size='210' font-weight='bold' fill='%23fffdf7'%3EwY%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
