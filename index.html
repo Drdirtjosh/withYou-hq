@@ -1030,7 +1030,8 @@
  if (k === "family_in_need" || /Sponsored\s*Access\s*Request/i.test(txt)) {
  return { group: "family_in_need", badge: "🙏 FREE ACCESS REQUEST", pillCls: "sky", rowCls: "is-need" };
  }
- if (k === "complaint" || k === "bug") {
+ if (k === "pronunciation" || /Pronunciation\s*Fix/i.test(txt)) { return { group: "pronunciation", badge: "🗣️ PRONUNCIATION FIX", pillCls: "sky", rowCls: "" }; }
+    if (k === "complaint" || k === "bug") {
  return { group: "issues", badge: "🛠️ " + k.toUpperCase(), pillCls: "red", rowCls: "" };
  }
  return { group: "questions", badge: k === "praise" ? "💛 KIND WORD / PRAISE" : "💬 QUESTION / NOTE", pillCls: "green", rowCls: "" };
@@ -1702,7 +1703,7 @@
  const badge = document.getElementById("inboxUnreadBadge");
  badge.textContent = String(unread); badge.classList.toggle("hidden", unread === 0);
 
- const counts = { all: all.length, unread: unread, sponsorship: 0, soil_fund: 0, family_in_need: 0, questions: 0, issues: 0 };
+ const counts = { all: all.length, unread: unread, sponsorship: 0, soil_fund: 0, family_in_need: 0, pronunciation: 0, questions: 0, issues: 0 };
  all.forEach(function (m) { const g = classifyInboxItem(m).group; counts[g] = (counts[g] || 0) + 1; });
 
  const filters = [
@@ -1711,6 +1712,7 @@
  { id: "sponsorship", label: "🤝 Sponsors (" + counts.sponsorship + ")" },
  { id: "soil_fund", label: "🌱 Soil & Books (" + counts.soil_fund + ")" },
  { id: "family_in_need", label: "🙏 Free Access Requests (" + counts.family_in_need + ")" },
+      { id: "pronunciation", label: "🗣️ Pronunciations (" + counts.pronunciation + ")" },
  { id: "questions", label: "💬 Questions & Praise (" + counts.questions + ")" },
  { id: "issues", label: "🛠️ Issues (" + counts.issues + ")" }
  ];
@@ -1728,6 +1730,10 @@
  document.getElementById("inboxList").innerHTML = filtered.length ? filtered.map(function (m) {
  const cls = classifyInboxItem(m);
  const isNeed = cls.group === "family_in_need";
+      const isPron = cls.group === "pronunciation";
+      const pronMatch = isPron ? String(m.text || "").match(/"([^"]+)"\s*(?:→|->)\s*"([^"]+)"/) : null;
+      const pWord = m.approvedWord || (pronMatch ? pronMatch[1] : "");
+      const pPhon = m.approvedPhonetic || (pronMatch ? pronMatch[2] : "");
  return '<div class="card item-row ' + cls.rowCls + '" data-msg-id="' + esc(m.id) + '" data-msg-email="' + esc(m.fromEmail || "") + '">' +
  '<div class="row" style="justify-content:space-between;">' +
  '<div class="row"><strong>' + esc(m.fromName || "Visitor") + '</strong> ' +
@@ -1741,7 +1747,7 @@
  ((m.replies && m.replies.length) ? m.replies.map(function (r) {
  return '<div class="item-row" style="margin-top:10px;border-left:4px solid var(--gold);"><small style="color:var(--gold-bright);font-weight:800;">Your Reply (' + fmtTime(r.at) + '):</small><div style="font-size:0.9rem;margin-top:2px;">' + esc(r.text) + (r.vipGranted ? " (👑 Sponsored VIP Unlocked!)" : "") + (r.giftCredits ? " (+" + r.giftCredits + " Credits)" : "") + (r.giftBookId ? " (+Book: " + esc(r.giftBookId) + ")" : "") + '</div></div>';
  }).join("") : '') +
- '<div class="grid-3" style="margin-top:12px;">' +
+ (isPron ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap;"><input type="text" class="pron-word-inp" value="' + esc(pWord) + '" placeholder="Street / Town" style="flex:1;min-width:130px;" /><input type="text" class="pron-phon-inp" value="' + esc(pPhon) + '" placeholder="Spell how it sounds..." style="flex:1;min-width:140px;" /><button type="button" class="btn btn-green btn-sm" data-mact="approve_pronunciation">' + (m.pronApproved ? "✓ Live Nationally (Update)" : "✅ 1-Tap Approve Pronunciation Live") + '</button></div>' : '') + '<div class="grid-3" style="margin-top:12px;">' +
  '<input type="text" class="msg-reply-inp" placeholder="' + (isNeed ? "We're right here for you — unlocked your sponsored access!" : "Write warm reply or thank-you...") + '" />' +
  '<select class="msg-gift-credits"><option value="0">No Credit Gift</option><option value="100">+100 Free Credits</option><option value="300">+300 Free Credits</option><option value="600">+600 Free Credits</option></select>' +
  '<select class="msg-gift-book">' + giftOpts + '</select></div>' +
@@ -1766,7 +1772,17 @@
  document.getElementById("inboxList").addEventListener("click", async function (e) {
  const btn = e.target.closest("[data-mact]"); if (!btn) return;
  const card = btn.closest("[data-msg-id]"); const act = btn.dataset.mact;
- if (act === "mark_read") {
+ if (act === "approve_pronunciation") {
+      const wEl = card.querySelector(".pron-word-inp");
+      const pEl = card.querySelector(".pron-phon-inp");
+      const wVal = (wEl && wEl.value.trim()) || "";
+      const pVal = (pEl && pEl.value.trim()) || "";
+      const resP = await (await api("/api/hq/inbox", { method: "POST", json: { id: card.dataset.msgId, action: "approve_pronunciation", word: wVal, phonetic: pVal } })).json();
+      if (resP.items) { STATE.inbox = resP.items; renderInbox(); renderOverview(); toast("✅ Pronunciation live for all drivers!"); }
+      else toast(resP.error || "Enter both word and phonetic spelling.");
+      return;
+    }
+    if (act === "mark_read") {
  STATE.inbox = (await (await api("/api/hq/inbox", { method: "POST", json: { id: card.dataset.msgId, action: "set_status", status: "resolved" } })).json()).items;
  renderInbox(); renderOverview(); return;
  }
