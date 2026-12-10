@@ -1,4 +1,4 @@
-// === WITHYOU-HQ | v22-DRIVE-PRONUNCIATIONS-SYNC | DEC 8, 2026 ===
+// === WITHYOU-HQ | v23-VOICE-CREDITS-GIFTING-SYNC | DEC 9, 2026 ===
 /**
  * withYou HQ — Master Command Center & Public Commercials Showcase (_worker.js)
  * Repo: Drdirtjosh/withYou-hq | Live: https://withyou-hq.pages.dev | Showcase: /watch
@@ -69,15 +69,26 @@ const SERVER_STORE_PRICES = {
  "plan-personal": { title: "Personal Voice Plan", price: 9.99, militaryPrice: 4.99, minPrice: 3.99, minutesGranted: 300 },
  "plan-family": { title: "Family Voice Plan", price: 14.99, militaryPrice: 7.49, minPrice: 5.99, minutesGranted: 600 },
  "plan-pro": { title: "Pro Studio Plan", price: 24.99, militaryPrice: 12.49, minPrice: 9.99, minutesGranted: 1200 },
- "annual-personal": { title: "Personal Annual Pass (300 cr/mo drip)", price: 79.00, militaryPrice: 49.00, minPrice: 39.00, minutesGranted: 300, annualPlan: "personal", monthlyDrip: 300 },
- "annual-family": { title: "Family Annual Pass (600 cr/mo drip)", price: 99.00, militaryPrice: 64.00, minPrice: 54.00, minutesGranted: 600, annualPlan: "family", monthlyDrip: 600 },
- "annual-pro": { title: "Pro Annual Pass (1,200 cr/mo drip)", price: 199.00, militaryPrice: 119.00, minPrice: 99.00, minutesGranted: 1200, annualPlan: "pro", monthlyDrip: 1200 },
- "keepsake-gift-pass": { title: "Keepsake Gift Book Pass (1 Full Book + Audio Export)", price: 4.99, militaryPrice: 2.99, minPrice: 2.49, minutesGranted: 50 },
+ "annual-personal": { title: "Personal Annual Pass (300 Voice Credits/mo drip)", price: 79.00, militaryPrice: 49.00, minPrice: 39.00, minutesGranted: 300, annualPlan: "personal", monthlyDrip: 300 },
+ "annual-family": { title: "Family Annual Pass (600 Voice Credits/mo drip)", price: 99.00, militaryPrice: 64.00, minPrice: 54.00, minutesGranted: 600, annualPlan: "family", monthlyDrip: 600 },
+ "annual-pro": { title: "Pro Annual Pass (1,200 Voice Credits/mo drip)", price: 199.00, militaryPrice: 119.00, minPrice: 99.00, minutesGranted: 1200, annualPlan: "pro", monthlyDrip: 1200 },
+ "keepsake-gift-pass": { title: "Gift Book Pass (1 Full Book + Audio Export)", price: 4.99, militaryPrice: 2.99, minPrice: 2.49, minutesGranted: 50 },
  "extra-voice-slot": { title: "+1 Forever Cloned Voice Slot", price: 4.99, militaryPrice: 2.99, minPrice: 2.49, minutesGranted: 0 },
- "extra-download-pack": { title: "+5 Keepsake Downloads Pack", price: 3.99, militaryPrice: 1.99, minPrice: 1.79, minutesGranted: 0 },
+ "extra-download-pack": { title: "+5 Story Downloads Pack", price: 3.99, militaryPrice: 1.99, minPrice: 1.79, minutesGranted: 0 },
  "mins-60": { title: "+600 Extra Voice Credits", price: 8.99, militaryPrice: 4.99, minPrice: 4.49, minutesGranted: 600 },
  "mins-180": { title: "+1,800 Extra Voice Credits", price: 22.99, militaryPrice: 11.99, minPrice: 10.99, minutesGranted: 1800 },
  "mins-500": { title: "+5,000 Extra Voice Credits", price: 54.99, militaryPrice: 29.99, minPrice: 27.99, minutesGranted: 5000 },
+ "memory-book-pass": { title: "Guided Life Voice Memory Book Pass (25 Chapters + 20 Orb Videos)", price: 34.99, militaryPrice: 17.49, minPrice: 11.99, minutesGranted: 0, creditsCost: 2400, keysCost: 2400, bookId: "memory-book-pass" },
+ "memory-book-addon": { title: "+15 Memory Book Chapters & +15 Family Video Drops", price: 4.99, militaryPrice: 2.49, minPrice: 1.99, minutesGranted: 0, creditsCost: 350, keysCost: 350, bookId: "memory-book-addon" },
+ "kids-book-pass": { title: "Illustrated Kids Book or Comic Pass (12 Checked AI Images)", price: 4.99, militaryPrice: 2.49, minPrice: 1.99, minutesGranted: 0, creditsCost: 350, keysCost: 350, bookId: "kids-book-pass" },
+ "kids-twin-coloring-pass": { title: "Twin Color + Matching Coloring Edition Pass (24 Checked AI Images)", price: 6.99, militaryPrice: 3.49, minPrice: 2.79, minutesGranted: 0, creditsCost: 480, keysCost: 480, bookId: "kids-twin-coloring-pass" },
+ "kids-drawn-pass": { title: "Kid-Drawn / Prompt / Upload-Art Book Pass", price: 1.99, militaryPrice: 1.29, minPrice: 1.19, minutesGranted: 0, creditsCost: 120, keysCost: 120, bookId: "kids-drawn-pass" },
+ "kids-image-pack-25": { title: "+25 Extra Checked Kids AI Images Pack", price: 2.99, militaryPrice: 1.49, minPrice: 1.29, minutesGranted: 0, creditsCost: 220, keysCost: 220, bookId: "kids-image-pack-25" },
+ "family-creator-bundle": { title: "Family Creator Bundle (1 Memory Book + 3 Kids/Comic Passes)", price: 42.99, militaryPrice: 21.49, minPrice: 15.99, minutesGranted: 0, creditsCost: 2950, keysCost: 2950, bookId: "family-creator-bundle" },
+ "memory-book-gift": { title: "Guided Life Memory Book Gift Pass (MEM-XXXXXX)", price: 34.99, militaryPrice: 17.49, minPrice: 11.99, minutesGranted: 0, creditsCost: 2400, keysCost: 2400, isGiftPass: "memory-book-pass" },
+ "family-creator-bundle-gift": { title: "Family Creator Bundle Gift Pass (FAM-XXXXXX)", price: 42.99, militaryPrice: 21.49, minPrice: 15.99, minutesGranted: 0, creditsCost: 2950, keysCost: 2950, isGiftPass: "family-creator-bundle" },
+ "kids-book-gift": { title: "Illustrated Kids Book or Comic Gift Pass (KID-XXXXXX)", price: 4.99, militaryPrice: 2.49, minPrice: 1.99, minutesGranted: 0, creditsCost: 350, keysCost: 350, isGiftPass: "kids-book-pass" },
+ "kids-twin-coloring-gift": { title: "Twin Color + Matching Coloring Gift Pass (CLR-XXXXXX)", price: 6.99, militaryPrice: 3.49, minPrice: 2.79, minutesGranted: 0, creditsCost: 480, keysCost: 480, isGiftPass: "kids-twin-coloring-pass" },
  "extra-ai-stories": { title: "+10 AI Storyteller Book Slots", price: 2.99, militaryPrice: 1.49, minPrice: 1.29, minutesGranted: 0, aiStorySlotsGranted: 10 },
  "book-dr-dirt": { title: "Dr. Dirt 11-Book Collection", price: 9.99, militaryPrice: 4.99, minPrice: 3.49, minutesGranted: 0, bookId: "book-dr-dirt" },
  "book-last-gardener": { title: "The Last Gardener", price: 12.99, militaryPrice: 6.49, minPrice: 4.99, minutesGranted: 0, bookId: "the-last-gardener" },
@@ -472,7 +483,7 @@ const DEFAULT_LAUNCH_CHECKLIST = [
  { id: "chk-2", step: 2, title: "Confirm Official Custom Domain alongwithyou.app", detail: "Open alongwithyou.app on iPhone Safari, verify SSL lock, Three Front Doors, and Add to Home Screen icon.", url: "https://alongwithyou.app", done: false },
  { id: "chk-3", step: 3, title: "Pre-Cache Dr. Dirt Books + Word Timings at $0 in R2", detail: "Use HQ Books & $0 Room -> 1-Tap Pre-Cache Book so Dr. Dirt stories, The Last Gardener, Borrowed Cheer & When Winter Had Teeth play with live word highlighting at $0.00 across all phones.", url: "#books", done: false },
  { id: "chk-4", step: 4, title: "Turn On Wallet Guard Circuit Breaker", detail: "Set your daily API spend ceiling (e.g. $8/day) inside HQ so a bot or viral traffic spike can never create a surprise bill.", url: "#overview", done: false },
- { id: "chk-5", step: 5, title: "Verify Square Checkout, Sponsorship & $2.99 Book Links", detail: "Confirm Square Payment Links / SQUARE_ACCESS_TOKEN for Monthly Plans, Annual Drip Passes ($79/$99/$199), Credit Packs, Sponsorships, and $2.99 Single Books.", url: "https://squareup.com/dashboard", done: false },
+ { id: "chk-5", step: 5, title: "Verify Square Checkout, Sponsorship & $2.99 Book Links", detail: "Confirm Square Payment Links / SQUARE_ACCESS_TOKEN for Monthly Plans, Annual Drip Passes ($79/$99/$199), Voice Credit Packs, Memory & Kids Passes, Sponsorships, and $2.99 Single Books.", url: "https://squareup.com/dashboard", done: false },
  { id: "chk-6", step: 6, title: "Make Drdirtjosh/withYou-hq Private on GitHub", detail: "In GitHub -> withYou-hq -> Settings -> Danger Zone -> Change visibility to Private (Cloudflare Pages keeps deploying automatically).", url: "https://github.com/Drdirtjosh/withYou-hq/settings", done: false },
  { id: "chk-7", step: 7, title: "Upload First Commercial & Feature 2 Reviews on /watch", detail: "Add your 15-30s commercial in HQ Ads & QR -> Commercials so withyou-hq.pages.dev/watch is ready for social bios.", url: "https://withyou-hq.pages.dev/watch", done: false },
  { id: "chk-8", step: 8, title: "Print Hawaiʻi Farmers Market / School QR Story Pass", detail: "Open HQ Ads & QR -> Booth QR Story Pass, print your 1-Free-Story QR flyer for Makuʻu / Hilo market booth, and test 1 scan.", url: "#marketing", done: false },
@@ -1608,6 +1619,10 @@ async function listAllCustomers(env, search = "") {
  isMilitary: Boolean(rec.isMilitary),
  activePlan: p.activePlan || "free",
  minutesBalance: Number(p.minutesBalance || 0),
+ memoryBookPasses: Number(p.memoryBookPasses || 0),
+ kidsBookPasses: Number(p.kidsBookPasses || 0) + Number(p.kidsIllusPasses || 0),
+ kidsTwinColoringPasses: Number(p.kidsTwinColoringPasses || 0) + Number(p.kidsTwinPasses || 0),
+ bonusKidsImageCredits: Math.max(Number(p.bonusKidsImageCredits || 0), Number(p.kidsAiImageAllowance || 0)),
  purchasedBooks: Array.isArray(p.purchasedBooks) ? p.purchasedBooks : [],
  selectedFreeBooks: Array.isArray(p.selectedFreeBooks) ? p.selectedFreeBooks : [],
  trialSamplesUsed: Number(p.trialSamplesUsed || 0),
@@ -1631,16 +1646,81 @@ async function listAllCustomers(env, search = "") {
  return customers;
 }
 
-function expandGiftedBookIds(bookId, curSet) {
+function resolveHqGiftPassPrefix(passType) {
+ if (passType === "memory-book-pass") return "MEM";
+ if (passType === "family-creator-bundle") return "FAM";
+ if (passType === "kids-twin-coloring-pass") return "CLR";
+ if (passType === "kids-book-pass" || passType === "kids-drawn-pass" || passType === "kids-image-pack-25") return "KID";
+ return "ALOHA";
+}
+
+function describeHqPassLabel(bookId) {
+ const map = {
+ "memory-book-pass": "Guided Life Voice Memory Book Pass ($34.99 value)",
+ "family-creator-bundle": "Family Creator Bundle — 1 Memory Book + 3 Kids/Comic Passes ($42.99 value)",
+ "kids-book-pass": "Illustrated Kids Book or Comic Pass ($4.99 value, +12 AI Images)",
+ "kids-twin-coloring-pass": "Twin Color + Matching Coloring Pass ($6.99 value, +24 AI Images)",
+ "kids-drawn-pass": "Kid-Drawn / Prompt / Upload-Art Book Pass ($1.99 value)",
+ "kids-image-pack-25": "+25 Extra Checked Kids AI Images Pack ($2.99 value)",
+ "memory-book-addon": "+15 Extra Memory Book Chapters & +15 Video Drops ($4.99 value)",
+ "all-dr-dirt-11": "Full Dr. Dirt 11-Book Collection",
+ "everything-bundle": "EVERYTHING Bundle (All Catalog Books + Memory & Kids Passes)"
+ };
+ return map[bookId] || `book/pass '${bookId}'`;
+}
+
+function expandGiftedBookIds(bookId, curSet, profile = null) {
  if (!bookId) return;
- if (bookId === "all-dr-dirt-11" || bookId === "book-dr-dirt") {
+ if (bookId === "memory-book-pass") {
+ curSet.add("memory-book-pass");
+ if (profile) profile.memoryBookPasses = Number(profile.memoryBookPasses || 0) + 1;
+ } else if (bookId === "memory-book-addon") {
+ curSet.add("memory-book-addon");
+ if (profile) profile.memoryBookAddonPacks = Number(profile.memoryBookAddonPacks || 0) + 1;
+ } else if (bookId === "kids-book-pass") {
+ curSet.add("kids-book-pass");
+ if (profile) {
+ profile.kidsBookPasses = Number(profile.kidsBookPasses || 0) + 1;
+ profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 12;
+ }
+ } else if (bookId === "kids-twin-coloring-pass") {
+ curSet.add("kids-twin-coloring-pass");
+ if (profile) {
+ profile.kidsTwinColoringPasses = Number(profile.kidsTwinColoringPasses || 0) + 1;
+ profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 24;
+ }
+ } else if (bookId === "kids-drawn-pass") {
+ curSet.add("kids-drawn-pass");
+ if (profile) profile.kidsDrawnBookPasses = Number(profile.kidsDrawnBookPasses || 0) + 1;
+ } else if (bookId === "kids-image-pack-25") {
+ if (profile) profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 25;
+ } else if (bookId === "family-creator-bundle") {
+ curSet.add("memory-book-pass");
+ curSet.add("kids-book-pass");
+ curSet.add("family-creator-bundle");
+ if (profile) {
+ profile.memoryBookPasses = Number(profile.memoryBookPasses || 0) + 1;
+ profile.kidsBookPasses = Number(profile.kidsBookPasses || 0) + 3;
+ profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 36;
+ }
+ } else if (bookId === "all-dr-dirt-11" || bookId === "book-dr-dirt") {
  curSet.add("book-dr-dirt");
  DR_DIRT_11_BOOK_IDS.forEach(id => curSet.add(id));
  } else if (bookId === "everything-bundle") {
  curSet.add("book-dr-dirt");
  curSet.add("the-last-gardener");
  curSet.add("when-winter-had-teeth");
+ curSet.add("memory-book-pass");
+ curSet.add("kids-book-pass");
+ curSet.add("kids-twin-coloring-pass");
+ curSet.add("family-creator-bundle");
  BUILTIN_BOOKS_CATALOG.forEach(b => curSet.add(b.id));
+ if (profile) {
+ profile.memoryBookPasses = Math.max(1, Number(profile.memoryBookPasses || 0));
+ profile.kidsBookPasses = Math.max(3, Number(profile.kidsBookPasses || 0));
+ profile.kidsTwinColoringPasses = Math.max(1, Number(profile.kidsTwinColoringPasses || 0));
+ profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 36;
+ }
  } else {
  curSet.add(bookId);
  }
@@ -1699,7 +1779,7 @@ async function handleCustomerAction(request, env) {
  if (body.vip) userRecord.isVip = true;
  if (body.bookId) {
  const cur = new Set(Array.isArray(p.purchasedBooks) ? p.purchasedBooks : []);
- expandGiftedBookIds(String(body.bookId).trim(), cur);
+ expandGiftedBookIds(String(body.bookId).trim(), cur, p);
  p.purchasedBooks = Array.from(cur);
  }
  logSummary = `${body.vip ? "Granted VIP + " : ""}${delta >= 0 ? "Added" : "Adjusted"} ${delta} Voice Credits (New balance: ${p.minutesBalance})`;
@@ -1712,10 +1792,9 @@ async function handleCustomerAction(request, env) {
  } else if (action === "gift_book") {
  const bookId = String(body.bookId || "").trim();
  const cur = new Set(Array.isArray(p.purchasedBooks) ? p.purchasedBooks : []);
- expandGiftedBookIds(bookId, cur);
+ expandGiftedBookIds(bookId, cur, p);
  p.purchasedBooks = Array.from(cur);
- logSummary = bookId === "all-dr-dirt-11" ? "Gifted full Dr. Dirt 11-Book Collection free"
- : (bookId === "everything-bundle" ? "Unlocked every catalog book on shelf" : `Gifted book '${bookId}' free`);
+ logSummary = `Gifted ${describeHqPassLabel(bookId)} free`;
  if (body.customerMessage) userRecord.hqMessages.unshift({ id: randomHex(6), text: String(body.customerMessage).trim(), bookGift: bookId, createdAt: Date.now(), unread: true });
  } else if (action === "remove_purchased_book") {
  const bookId = String(body.bookId || "").trim();
@@ -1854,7 +1933,7 @@ async function handleInboxAction(request, env) {
  }
  if (giftBookId) {
  const set = new Set(Array.isArray(u.profile.purchasedBooks) ? u.profile.purchasedBooks : []);
- expandGiftedBookIds(giftBookId, set);
+ expandGiftedBookIds(giftBookId, set, u.profile);
  u.profile.purchasedBooks = Array.from(set);
  }
  u.hqMessages = Array.isArray(u.hqMessages) ? u.hqMessages : [];
@@ -2041,15 +2120,22 @@ async function handleSalesAndPromos(request, env) {
  }
  if (action === "create_magic_pass") {
  const passes = await getKvJson(env, HQ_MAGIC_PASSES_KEY, []);
- const code = String(body.code || ("ALOHA-" + randomHex(3).toUpperCase())).trim().toUpperCase().replace(/[^A-Z0-9\-_]/g, "");
+ const chosenBookId = String(body.bookId || "nosy-rooster").trim();
+ const autoPrefix = resolveHqGiftPassPrefix(chosenBookId);
+ const isV23PersonalPass = ["MEM", "FAM", "CLR", "KID"].includes(autoPrefix);
+ const code = String(body.code || (autoPrefix + "-" + randomHex(3).toUpperCase())).trim().toUpperCase().replace(/[^A-Z0-9\-_]/g, "");
  const refSlug = String(body.ref || code.toLowerCase()).toLowerCase().replace(/[^a-z0-9\-_]/g, "");
  const prevPass = (Array.isArray(passes) ? passes : []).find(p => p && p.code === code) || null;
+ const defaultTitle = isV23PersonalPass ? ("withYou Gift Pass — " + describeHqPassLabel(chosenBookId)) : "Hawaiʻi Farmers Market Free Story Pass";
  const entry = {
  code,
- title: String(body.title || "Hawaiʻi Farmers Market Free Story Pass").trim(),
- bookId: String(body.bookId || "nosy-rooster").trim(),
+ title: String(body.title || defaultTitle).trim(),
+ bookId: chosenBookId,
  creditsGranted: Math.max(0, Number(body.creditsGranted || 0)),
- maxUses: Math.max(1, Number(body.maxUses || 250)),
+ maxUses: Math.max(1, Number(body.maxUses || (isV23PersonalPass ? 1 : 250))),
+ recipientName: String(body.recipientName != null ? body.recipientName : ((prevPass && prevPass.recipientName) || "")).trim().slice(0, 60),
+ senderName: String(body.senderName != null ? body.senderName : ((prevPass && prevPass.senderName) || "")).trim().slice(0, 60),
+ giftNote: String(body.giftNote != null ? body.giftNote : ((prevPass && prevPass.giftNote) || "")).trim().slice(0, 500),
  scans: Number((prevPass && prevPass.scans) || 0),
  redemptions: Number((prevPass && prevPass.redemptions) || 0),
  paidConversions: Number((prevPass && prevPass.paidConversions) || 0),
@@ -2057,6 +2143,7 @@ async function handleSalesAndPromos(request, env) {
  shareUrl: `${PUBLIC_APP_URL}/?gift=${encodeURIComponent(code)}&ref=${encodeURIComponent(refSlug)}`,
  shortHqUrl: `${HQ_PUBLIC_URL}/g/${encodeURIComponent(code)}`,
  boothMode: Boolean(body.boothMode),
+ giftedByHq: true,
  createdAt: (prevPass && prevPass.createdAt) || Date.now()
  };
  const next = [entry].concat(Array.isArray(passes) ? passes.filter(p => p && p.code !== code) : []);

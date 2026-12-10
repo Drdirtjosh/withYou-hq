@@ -3,14 +3,14 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
- <title>withYou HQ — Master Command Center (v22)</title>
+ <title>withYou HQ — Master Command Center (v23)</title>
  <meta name="theme-color" content="#0c2217" />
  <meta name="apple-mobile-web-app-capable" content="yes" />
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
  <meta name="apple-mobile-web-app-title" content="withYou HQ" />
  <link rel="manifest" href="manifest.json" />
  <style>
- /* === WITHYOU HQ v22 — HIGH-VISIBILITY & THUMB-FRIENDLY COMMAND CENTER === */
+ /* === WITHYOU HQ v23 — VOICE CREDITS, 4 GIFT PASSES, PRONUNCIATIONS & HIGH-VISIBILITY COMMAND CENTER === */
  :root {
  --bg-deep: #07130d;
  --bg-grad-top: #123120;
@@ -540,7 +540,7 @@
  <div class="row" style="justify-content:space-between;">
  <div>
  <h2>👑 Customer Concierge ("God-Mode")</h2>
- <p style="font-size:0.9rem;color:var(--text-sub);margin:0;">Gift any book or Voice Credits free, grant Sponsored VIP or 50% Military, reset free samples/phones, or clean a broken upload.</p>
+ <p style="font-size:0.9rem;color:var(--text-sub);margin:0;">Gift any book, Guided Memory Book Pass, Kids Storybook/Comic Pass, or Voice Credits for $0, grant Sponsored VIP or 50% Military, or reset phones.</p>
  </div>
  <button type="button" class="btn btn-gold btn-sm" id="btnTogglePreGrant">🎁 Gift by Email (Before Signup)</button>
  </div>
@@ -549,7 +549,7 @@
  <div class="grid-3">
  <div><label for="pgEmail">Recipient Email</label><input type="email" id="pgEmail" placeholder="family@email.com" /></div>
  <div><label for="pgCredits">Bonus Voice Credits</label><input type="number" id="pgCredits" value="300" min="0" /></div>
- <div><label for="pgBookSelect">Free Book / Bundle</label><select id="pgBookSelect"><option value="">— Optional Book —</option></select></div>
+ <div><label for="pgBookSelect">Free Book or v23 Pass</label><select id="pgBookSelect"><option value="">— Optional Book or Pass —</option></select></div>
  </div>
  <div class="row" style="margin-top:12px;">
  <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="pgVip" style="width:20px;height:20px;min-height:20px;" /> Grant Full VIP Free Unlimited Access</label>
@@ -573,7 +573,7 @@
  <h3>💚 Global $0 R2 Audio + Word-Highlight Pre-Cacher</h3>
  <button type="button" class="btn btn-sm btn-gold" id="btnRunCacheAudit">Check R2 Cache</button>
  </div>
- <p style="font-size:0.88rem;color:var(--text-sub);">Pre-records Dr. Dirt books, <em>The Last Gardener</em>, <em>Borrowed Cheer</em> &amp; <em>When Winter Had Teeth</em> in Dr. Dirt's voice (plus word-by-word highlight timings!) into R2 so every listener plays at $0.00 forever. Non-Dr.-Dirt classics automatically use free Luna AI.</p>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Pre-caches Dr. Dirt books, <em>The Last Gardener</em>, <em>Borrowed Cheer</em> &amp; <em>When Winter Had Teeth</em> in Dr. Dirt's voice (plus word-by-word highlight timings!) into R2 so every listener plays at $0.00 forever. Non-Dr.-Dirt classics automatically use free Luna AI.</p>
  <div id="cacheAuditSummary" class="item-row">Tap "Check R2 Cache" to inspect live R2 audio files &amp; $0 hit rate.</div>
  <label for="precacheBookSelect">Pick Book to Pre-Cache (or Purge Old Audio)</label>
  <div class="row">
@@ -745,18 +745,23 @@
  <section class="hq-room hidden" id="room-marketing">
  <div class="grid-2">
  <div class="card">
- <h3>🌺 Booth Mode: Printable QR Free Story Pass</h3>
- <p style="font-size:0.88rem;color:var(--text-sub);">Create a Magic Gift Link &amp; printable QR sheet for Makuʻu / Hilo markets, classrooms, or book signings. Waits for the high-res QR image to load 100% before printing.</p>
+ <h3>🌺 Booth QR Story Pass &amp; $0 Gift Pass Generator</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Mint a $0 Guided Memory Book Pass (<code>MEM-</code>), Family Creator Bundle (<code>FAM-</code>), Kids Book/Comic Pass (<code>KID-</code>), Twin Coloring Pass (<code>CLR-</code>), or Farmers Market Booth QR Story Pass.</p>
  <div class="grid-2">
- <div><label for="mpTitle">Event / Booth Headline</label><input type="text" id="mpTitle" value="Aloha from Dr. Dirt! Scan for a Free Storybook" /></div>
- <div><label for="mpCode">Pass Code</label><input type="text" id="mpCode" placeholder="MAKUU-FREE" /></div>
+ <div><label for="mpTitle">Pass / Booth Headline</label><input type="text" id="mpTitle" value="Aloha from Dr. Dirt! Scan to Open Your Gift Pass" /></div>
+ <div><label for="mpCode">Custom Code (Blank = Auto MEM/FAM/KID/CLR)</label><input type="text" id="mpCode" placeholder="Auto (or MAKUU-FREE)" /></div>
  </div>
  <div class="grid-3">
- <div><label for="mpBookSelect">Free Book Unlocked</label><select id="mpBookSelect"></select></div>
- <div><label for="mpCredits">Bonus Voice Credits</label><input type="number" id="mpCredits" value="30" min="0" /></div>
- <div><label for="mpMaxUses">Max Scans</label><input type="number" id="mpMaxUses" value="300" min="1" /></div>
+ <div><label for="mpBookSelect">Book or v23 Pass Unlocked</label><select id="mpBookSelect"></select></div>
+ <div><label for="mpCredits">Bonus Voice Credits</label><input type="number" id="mpCredits" value="0" min="0" /></div>
+ <div><label for="mpMaxUses">Max Redemptions (1 for Gift)</label><input type="number" id="mpMaxUses" value="1" min="1" /></div>
  </div>
- <button type="button" class="btn btn-gold btn-sm" id="btnCreateMagicPass" style="margin-top:12px;">✨ Generate QR Story Pass</button>
+ <div class="grid-3">
+ <div><label for="mpRecipient">Recipient Name (Optional)</label><input type="text" id="mpRecipient" placeholder="e.g. Grandma Judi" /></div>
+ <div><label for="mpSender">From Name (Optional)</label><input type="text" id="mpSender" placeholder="e.g. Josh &amp; Family" /></div>
+ <div><label for="mpGiftNote">Personal Gift Note (Optional)</label><input type="text" id="mpGiftNote" placeholder="Shown on 1-tap gift unlock..." /></div>
+ </div>
+ <button type="button" class="btn btn-gold btn-sm" id="btnCreateMagicPass" style="margin-top:12px;">✨ Mint $0 Gift / Booth QR Pass</button>
  <div id="magicPassesList" style="margin-top:14px;"></div>
  </div>
 
@@ -1253,15 +1258,26 @@
 
  /* CUSTOMERS */
  function bookOptionsHtml() {
- return '<option value="all-dr-dirt-11">🌱 Full Dr. Dirt 11-Book Collection</option>' +
- '<option value="the-last-gardener">📖 The Last Gardener (Complete Book)</option>' +
- '<option value="everything-bundle">👑 EVERYTHING Bundle (All Catalog Books)</option>' +
+ return '<optgroup label="✨ v23 Memory Book, Kids Art Desk &amp; Family Passes">' +
+ '<option value="memory-book-pass">📖 Guided Life Voice Memory Book Pass ($34.99 Value)</option>' +
+ '<option value="family-creator-bundle">🎁 Family Creator Bundle — 1 Memory + 3 Kids Passes ($42.99 Value)</option>' +
+ '<option value="kids-book-pass">🎨 Illustrated Kids Book or Comic Pass ($4.99 • +12 Images)</option>' +
+ '<option value="kids-twin-coloring-pass">🖍️ Twin Color + Matching Coloring Pass ($6.99 • +24 Images)</option>' +
+ '<option value="kids-drawn-pass">✏️ Kid-Drawn / Prompt / Upload-Art Book Pass ($1.99)</option>' +
+ '<option value="kids-image-pack-25">🖼️ +25 Checked Kids AI Images Pack ($2.99)</option>' +
+ '<option value="memory-book-addon">➕ +15 Extra Memory Chapters &amp; +15 Orb Videos ($4.99)</option>' +
+ '</optgroup>' +
+ '<optgroup label="🌱 Store Bundles &amp; Shelf Books">' +
+ '<option value="all-dr-dirt-11">🌱 Full Dr. Dirt 11-Book Collection ($9.99)</option>' +
+ '<option value="the-last-gardener">📖 The Last Gardener (Complete Book • $12.99)</option>' +
+ '<option value="everything-bundle">👑 EVERYTHING Bundle (All Books + Memory &amp; Kids Passes)</option>' +
  ((STATE.books && STATE.books.allBooks) ? STATE.books.allBooks : []).map(function (b) {
  return '<option value="' + esc(b.id) + '">' + esc(b.title) + ' (' + esc(b.priceLabel || "Free") + ')</option>';
- }).join("");
+ }).join("") +
+ '</optgroup>';
  }
  function renderCustomers() {
- const opts = '<option value="">— Gift Any Book / Bundle —</option>' + bookOptionsHtml();
+ const opts = '<option value="">— Gift Any v23 Pass, Book or Bundle ($0) —</option>' + bookOptionsHtml();
  document.getElementById("pgBookSelect").innerHTML = opts;
  const q = (document.getElementById("custSearchInput").value || "").trim().toLowerCase();
  const list = (STATE.customers || []).filter(function (c) { return !q || c.email.toLowerCase().includes(q) || String(c.name || "").toLowerCase().includes(q); });
@@ -1271,13 +1287,14 @@
  '<div><h3 style="margin:0;">' + esc(c.name) + ' <span style="font-size:0.9rem;color:var(--text-sub);font-family:sans-serif;">(' + esc(c.email) + ')</span></h3>' +
  '<div style="font-size:0.86rem;color:var(--text-sub);margin-top:5px;">' +
  'Plan: <strong style="color:var(--gold-bright);">' + esc(c.activePlan) + '</strong> • Voice Credits: <strong style="color:var(--green-ok);">' + c.minutesBalance + '</strong> • ' +
+ 'Memory Passes: <strong>' + (c.memoryBookPasses || 0) + '</strong> • Kids/Coloring Passes: <strong>' + ((c.kidsBookPasses || 0) + (c.kidsTwinColoringPasses || 0)) + '</strong> (🎨 ' + (c.bonusKidsImageCredits || 0) + ' imgs) • ' +
  'Unlocked Books: <strong>' + (c.purchasedBooks || []).length + '</strong> • Trial Samples: ' + c.trialSamplesUsed + '/3 • AI Stories: ' + c.aiStoriesSavedCount + ' (+' + (c.extraAiStorySlots || 0) + ' bonus) • Phones: ' + (c.devices || []).length +
  '</div></div>' +
  '<div class="row">' + (c.isVip ? '<span class="pill-tag green">👑 VIP FREE</span>' : '') + (c.isMilitary ? '<span class="pill-tag">🎖️ 50% MILITARY</span>' : '') + '</div></div>' +
  '<div class="row" style="margin-top:12px;">' +
- '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="100">+100 Credits</button>' +
- '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="300">+300 Credits</button>' +
- '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="600">+600 Credits</button>' +
+ '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="100">+100 Voice Credits</button>' +
+ '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="300">+300 Voice Credits</button>' +
+ '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="600">+600 Voice Credits</button>' +
  '<button type="button" class="btn btn-sm" data-cact="toggle_vip" data-val="' + (!c.isVip) + '">' + (c.isVip ? "Remove VIP" : "👑 Grant VIP Free") + '</button>' +
  '<button type="button" class="btn btn-sm" data-cact="toggle_military" data-val="' + (!c.isMilitary) + '">' + (c.isMilitary ? "Remove Military" : "🎖️ Grant 50% Military") + '</button>' +
  '<button type="button" class="btn btn-sm" data-cact="reset_quotas" data-val="all">🔄 Reset Samples/Phones</button></div>' +
@@ -1297,7 +1314,7 @@
  return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(cv.name) + '</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_voice" data-vid="' + esc(cv.id) + '">× Delete</button></span>';
  }).join("") + '</div></div>' : '') +
  '</div>';
- }).join("") : '<div class="card" style="color:var(--text-sub);">No signed-up accounts match yet. Use "🎁 Gift by Email" above to pre-grant free books, credits, or Sponsored VIP to any email address before they even sign up!</div>';
+ }).join("") : '<div class="card" style="color:var(--text-sub);">No signed-up accounts match yet. Use "🎁 Gift by Email" above to pre-grant free v23 Passes, books, Voice Credits, or Sponsored VIP to any email address before they even sign up!</div>';
  }
 
  document.getElementById("btnTogglePreGrant").addEventListener("click", function () { document.getElementById("preGrantBox").classList.toggle("hidden"); });
@@ -1726,7 +1743,7 @@
  return classifyInboxItem(m).group === INBOX_FILTER;
  });
 
- const giftOpts = '<option value="">— Optional Free Book Gift —</option>' + bookOptionsHtml();
+ const giftOpts = '<option value="">— Optional Free v23 Pass or Book Gift —</option>' + bookOptionsHtml();
  document.getElementById("inboxList").innerHTML = filtered.length ? filtered.map(function (m) {
  const cls = classifyInboxItem(m);
  const isNeed = cls.group === "family_in_need";
@@ -1745,11 +1762,11 @@
  '<p style="margin:12px 0;font-size:1rem;font-weight:600;">“' + esc(m.text) + '”</p>' +
  '<div style="font-size:0.83rem;color:var(--text-sub);">Door: ' + esc((m.context && m.context.door) || "app") + ' • Book: ' + esc((m.context && m.context.book) || "—") + ' • Device: ' + esc((m.context && m.context.device) || "Mobile") + '</div>' +
  ((m.replies && m.replies.length) ? m.replies.map(function (r) {
- return '<div class="item-row" style="margin-top:10px;border-left:4px solid var(--gold);"><small style="color:var(--gold-bright);font-weight:800;">Your Reply (' + fmtTime(r.at) + '):</small><div style="font-size:0.9rem;margin-top:2px;">' + esc(r.text) + (r.vipGranted ? " (👑 Sponsored VIP Unlocked!)" : "") + (r.giftCredits ? " (+" + r.giftCredits + " Credits)" : "") + (r.giftBookId ? " (+Book: " + esc(r.giftBookId) + ")" : "") + '</div></div>';
+ return '<div class="item-row" style="margin-top:10px;border-left:4px solid var(--gold);"><small style="color:var(--gold-bright);font-weight:800;">Your Reply (' + fmtTime(r.at) + '):</small><div style="font-size:0.9rem;margin-top:2px;">' + esc(r.text) + (r.vipGranted ? " (👑 Sponsored VIP Unlocked!)" : "") + (r.giftCredits ? " (+" + r.giftCredits + " Voice Credits)" : "") + (r.giftBookId ? " (+Book: " + esc(r.giftBookId) + ")" : "") + '</div></div>';
  }).join("") : '') +
  (isPron ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap;"><input type="text" class="pron-word-inp" value="' + esc(pWord) + '" placeholder="Street / Town" style="flex:1;min-width:130px;" /><input type="text" class="pron-phon-inp" value="' + esc(pPhon) + '" placeholder="Spell how it sounds..." style="flex:1;min-width:140px;" /><button type="button" class="btn btn-green btn-sm" data-mact="approve_pronunciation">' + (m.pronApproved ? "✓ Live Nationally (Update)" : "✅ 1-Tap Approve Pronunciation Live") + '</button></div>' : '') + '<div class="grid-3" style="margin-top:12px;">' +
  '<input type="text" class="msg-reply-inp" placeholder="' + (isNeed ? "We're right here for you — unlocked your sponsored access!" : "Write warm reply or thank-you...") + '" />' +
- '<select class="msg-gift-credits"><option value="0">No Credit Gift</option><option value="100">+100 Free Credits</option><option value="300">+300 Free Credits</option><option value="600">+600 Free Credits</option></select>' +
+ '<select class="msg-gift-credits"><option value="0">No Voice Credits Gift</option><option value="100">+100 Free Voice Credits</option><option value="300">+300 Free Voice Credits</option><option value="600">+600 Free Voice Credits</option></select>' +
  '<select class="msg-gift-book">' + giftOpts + '</select></div>' +
  '<div class="row" style="margin-top:10px;">' +
  '<button type="button" class="btn btn-gold btn-sm" data-mact="reply_and_gift">✉️ Send Reply &amp; Gift</button>' +
@@ -1891,13 +1908,13 @@
 
  /* MARKETING, /WATCH EDIT & QR PRINT IMAGE-WAIT FIX */
  function renderMarketing() {
- document.getElementById("mpBookSelect").innerHTML = ((STATE.books && STATE.books.allBooks) ? STATE.books.allBooks : []).map(function (b) {
- return '<option value="' + esc(b.id) + '" ' + (b.id === "nosy-rooster" ? "selected" : "") + '>' + esc(b.title) + '</option>';
- }).join("");
+ document.getElementById("mpBookSelect").innerHTML = bookOptionsHtml();
  document.getElementById("magicPassesList").innerHTML = (STATE.magicPasses || []).map(function (p) {
  const qrImg = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=" + encodeURIComponent(p.shortHqUrl || p.shareUrl);
- return '<div class="item-row"><div class="row" style="justify-content:space-between;"><strong>' + esc(p.title) + ' (' + esc(p.code) + ')</strong><span class="pill-tag green">' + (p.scans || 0) + ' Scans • ' + (p.redemptions || 0) + ' Unlocked</span></div>' +
- '<div style="font-size:0.85rem;color:var(--text-sub);margin-top:4px;">Unlocks: ' + esc(p.bookId) + (p.creditsGranted ? (" + " + p.creditsGranted + " credits") : "") + '</div>' +
+ const whoLine = (p.recipientName || p.senderName) ? (' • For: ' + esc(p.recipientName || "Recipient") + (p.senderName ? (' (From ' + esc(p.senderName) + ')') : '')) : '';
+ return '<div class="item-row"><div class="row" style="justify-content:space-between;"><strong>' + esc(p.title) + ' (<code>' + esc(p.code) + '</code>)</strong><span class="pill-tag green">' + (p.scans || 0) + ' Scans • ' + (p.redemptions || 0) + '/' + (p.maxUses || 1) + ' Unlocked</span></div>' +
+ '<div style="font-size:0.85rem;color:var(--text-sub);margin-top:4px;">Unlocks: <strong>' + esc(p.bookId) + '</strong>' + (p.creditsGranted ? (" + " + p.creditsGranted + " Voice Credits") : "") + whoLine + '</div>' +
+ (p.giftNote ? '<div style="font-size:0.83rem;color:var(--gold-bright);margin-top:3px;">“' + esc(p.giftNote) + '”</div>' : '') +
  '<div class="row" style="margin-top:10px;"><button type="button" class="btn btn-sm" data-copy-txt="' + esc(p.shareUrl) + '">📋 Copy Link</button>' +
  '<button type="button" class="btn btn-sm btn-gold" data-print-flyer="' + esc(p.code) + '" data-qr="' + esc(qrImg) + '" data-title="' + esc(p.title) + '" data-url="' + esc(p.shareUrl) + '">🖨️ Print Booth QR Flyer</button>' +
  '<button type="button" class="btn btn-sm btn-red" data-del-pass="' + esc(p.code) + '">Delete</button></div></div>';
@@ -1940,10 +1957,14 @@
  code: document.getElementById("mpCode").value.trim() || undefined,
  bookId: document.getElementById("mpBookSelect").value,
  creditsGranted: Number(document.getElementById("mpCredits").value || 0),
- maxUses: Number(document.getElementById("mpMaxUses").value || 250),
- boothMode: true
+ maxUses: Number(document.getElementById("mpMaxUses").value || 1),
+ recipientName: document.getElementById("mpRecipient").value.trim(),
+ senderName: document.getElementById("mpSender").value.trim(),
+ giftNote: document.getElementById("mpGiftNote").value.trim(),
+ boothMode: Number(document.getElementById("mpMaxUses").value || 1) > 1
  } })).json()).magicPasses;
- renderMarketing(); toast("Booth QR Story Pass ready!");
+ ["mpCode", "mpRecipient", "mpSender", "mpGiftNote"].forEach(function (id) { document.getElementById(id).value = ""; });
+ renderMarketing(); toast("Gift / Booth QR Pass minted!");
  });
 
  document.getElementById("btnUploadCommercial").addEventListener("click", async function () {
