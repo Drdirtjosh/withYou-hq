@@ -3,14 +3,14 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
- <title>withYou HQ — Master Command Center (v23)</title>
+ <title>withYou HQ — Master Command Center (v24)</title>
  <meta name="theme-color" content="#0c2217" />
  <meta name="apple-mobile-web-app-capable" content="yes" />
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
  <meta name="apple-mobile-web-app-title" content="withYou HQ" />
  <link rel="manifest" href="manifest.json" />
  <style>
- /* === WITHYOU HQ v23 — VOICE CREDITS, 4 GIFT PASSES, PRONUNCIATIONS & HIGH-VISIBILITY COMMAND CENTER === */
+ /* === WITHYOU HQ v24 — VOICE CREDITS, 4 GIFT PASSES, PRONUNCIATIONS & HIGH-VISIBILITY COMMAND CENTER === */
  :root {
  --bg-deep: #07130d;
  --bg-grad-top: #123120;
@@ -549,7 +549,7 @@
  <div class="grid-3">
  <div><label for="pgEmail">Recipient Email</label><input type="email" id="pgEmail" placeholder="family@email.com" /></div>
  <div><label for="pgCredits">Bonus Voice Credits</label><input type="number" id="pgCredits" value="300" min="0" /></div>
- <div><label for="pgBookSelect">Free Book or v23 Pass</label><select id="pgBookSelect"><option value="">— Optional Book or Pass —</option></select></div>
+ <div><label for="pgBookSelect">Free Book or v24 Pass</label><select id="pgBookSelect"><option value="">— Optional Book or Pass —</option></select></div>
  </div>
  <div class="row" style="margin-top:12px;">
  <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="pgVip" style="width:20px;height:20px;min-height:20px;" /> Grant Full VIP Free Unlimited Access</label>
@@ -573,7 +573,7 @@
  <h3>💚 Global $0 R2 Audio + Word-Highlight Pre-Cacher</h3>
  <button type="button" class="btn btn-sm btn-gold" id="btnRunCacheAudit">Check R2 Cache</button>
  </div>
- <p style="font-size:0.88rem;color:var(--text-sub);">Pre-caches Dr. Dirt books, <em>The Last Gardener</em>, <em>Borrowed Cheer</em> &amp; <em>When Winter Had Teeth</em> in Dr. Dirt's voice (plus word-by-word highlight timings!) into R2 so every listener plays at $0.00 forever. Non-Dr.-Dirt classics automatically use free Luna AI.</p>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Pre-caches Dr. Dirt books, <em>The Last Gardener</em>, <em>Borrowed Cheer</em>, <em>The Raven</em> &amp; <em>When Winter Had Teeth</em> in Dr. Dirt's voice (plus word-by-word highlight timings!) into R2 so every listener plays at $0.00 forever. Other public-domain classics automatically use free Luna AI.</p>
  <div id="cacheAuditSummary" class="item-row">Tap "Check R2 Cache" to inspect live R2 audio files &amp; $0 hit rate.</div>
  <label for="precacheBookSelect">Pick Book to Pre-Cache (or Purge Old Audio)</label>
  <div class="row">
@@ -581,7 +581,7 @@
  <select id="precacheVoiceRole" style="width:auto;">
  <option value="auto">Auto Strict Book Voice</option>
  <option value="author">Dr. Dirt (Kids Stories)</option>
- <option value="folklore">Dr. Dirt (Folklore &amp; Borrowed Cheer)</option>
+ <option value="folklore">Dr. Dirt (Folklore, Borrowed Cheer &amp; The Raven)</option>
  <option value="last_gardener">Dr. Dirt (The Last Gardener)</option>
  </select>
  </div>
@@ -594,10 +594,10 @@
 
  <div class="card">
  <h3>🎙️ 11Studio Built-In 4-Voice Roles (All Labeled "Dr. Dirt" In-App)</h3>
- <p style="font-size:0.88rem;color:var(--text-sub);">Strictly locked to Dr. Dirt's books, <em>The Last Gardener</em>, <em>Borrowed Cheer</em>, <em>When Winter Had Teeth</em>, Ask Dr. Dirt, and paid Live doors.</p>
+ <p style="font-size:0.88rem;color:var(--text-sub);">Strictly locked to Dr. Dirt's books, <em>The Last Gardener</em>, <em>Borrowed Cheer</em>, <em>The Raven</em>, <em>When Winter Had Teeth</em>, Ask Dr. Dirt, and paid Live doors.</p>
  <div class="grid-2">
  <div><label for="roleStorySelect">1. Dr. Dirt — Kids Storybooks</label><select id="roleStorySelect"></select></div>
- <div><label for="roleFolkloreSelect">2. Dr. Dirt — Folklore (Winter Teeth &amp; Borrowed Cheer)</label><select id="roleFolkloreSelect"></select></div>
+ <div><label for="roleFolkloreSelect">2. Dr. Dirt — Folklore (Winter Teeth, Borrowed Cheer &amp; The Raven)</label><select id="roleFolkloreSelect"></select></div>
  <div><label for="roleGardenerSelect">3. Dr. Dirt — The Last Gardener</label><select id="roleGardenerSelect"></select></div>
  <div><label for="roleCompanionSelect">4. Dr. Dirt — Ask Dr. Dirt, Companion &amp; Drive</label><select id="roleCompanionSelect"></select></div>
  </div>
@@ -752,7 +752,7 @@
  <div><label for="mpCode">Custom Code (Blank = Auto MEM/FAM/KID/CLR)</label><input type="text" id="mpCode" placeholder="Auto (or MAKUU-FREE)" /></div>
  </div>
  <div class="grid-3">
- <div><label for="mpBookSelect">Book or v23 Pass Unlocked</label><select id="mpBookSelect"></select></div>
+ <div><label for="mpBookSelect">Book or v24 Pass Unlocked</label><select id="mpBookSelect"></select></div>
  <div><label for="mpCredits">Bonus Voice Credits</label><input type="number" id="mpCredits" value="0" min="0" /></div>
  <div><label for="mpMaxUses">Max Redemptions (1 for Gift)</label><input type="number" id="mpMaxUses" value="1" min="1" /></div>
  </div>
@@ -1258,7 +1258,7 @@
 
  /* CUSTOMERS */
  function bookOptionsHtml() {
- return '<optgroup label="✨ v23 Memory Book, Kids Art Desk &amp; Family Passes">' +
+ return '<optgroup label="✨ v24 Memory Book, Kids Art Desk &amp; Family Passes">' +
  '<option value="memory-book-pass">📖 Guided Life Voice Memory Book Pass ($34.99 Value)</option>' +
  '<option value="family-creator-bundle">🎁 Family Creator Bundle — 1 Memory + 3 Kids Passes ($42.99 Value)</option>' +
  '<option value="kids-book-pass">🎨 Illustrated Kids Book or Comic Pass ($4.99 • +12 Images)</option>' +
@@ -1277,7 +1277,7 @@
  '</optgroup>';
  }
  function renderCustomers() {
- const opts = '<option value="">— Gift Any v23 Pass, Book or Bundle ($0) —</option>' + bookOptionsHtml();
+ const opts = '<option value="">— Gift Any v24 Pass, Book or Bundle ($0) —</option>' + bookOptionsHtml();
  document.getElementById("pgBookSelect").innerHTML = opts;
  const q = (document.getElementById("custSearchInput").value || "").trim().toLowerCase();
  const list = (STATE.customers || []).filter(function (c) { return !q || c.email.toLowerCase().includes(q) || String(c.name || "").toLowerCase().includes(q); });
@@ -1286,7 +1286,7 @@
  '<div class="row" style="justify-content:space-between;">' +
  '<div><h3 style="margin:0;">' + esc(c.name) + ' <span style="font-size:0.9rem;color:var(--text-sub);font-family:sans-serif;">(' + esc(c.email) + ')</span></h3>' +
  '<div style="font-size:0.86rem;color:var(--text-sub);margin-top:5px;">' +
- 'Plan: <strong style="color:var(--gold-bright);">' + esc(c.activePlan) + '</strong> • Voice Credits: <strong style="color:var(--green-ok);">' + c.minutesBalance + '</strong> • ' +
+ 'Plan: <strong style="color:var(--gold-bright);">' + esc(c.activePlanLabel || c.activePlan) + '</strong> • Voice Credits: <strong style="color:var(--green-ok);">' + c.minutesBalance + '</strong> • ' +
  'Memory Passes: <strong>' + (c.memoryBookPasses || 0) + '</strong> • Kids/Coloring Passes: <strong>' + ((c.kidsBookPasses || 0) + (c.kidsTwinColoringPasses || 0)) + '</strong> (🎨 ' + (c.bonusKidsImageCredits || 0) + ' imgs) • ' +
  'Unlocked Books: <strong>' + (c.purchasedBooks || []).length + '</strong> • Trial Samples: ' + c.trialSamplesUsed + '/3 • AI Stories: ' + c.aiStoriesSavedCount + ' (+' + (c.extraAiStorySlots || 0) + ' bonus) • Phones: ' + (c.devices || []).length +
  '</div></div>' +
@@ -1301,11 +1301,13 @@
  '<div class="grid-2" style="margin-top:12px;">' +
  '<div class="row"><select class="cust-gift-book" style="flex:1;">' + opts + '</select><button type="button" class="btn btn-sm btn-gold" data-cact="gift_book">🎁 Unlock Free</button></div>' +
  '<div class="row"><select class="cust-plan-sel" style="flex:1;">' +
- '<option value="free" ' + (c.activePlan === "free" ? "selected" : "") + '>Free Tier</option>' +
- '<option value="plan-personal" ' + (c.activePlan === "plan-personal" || c.activePlan === "personal" ? "selected" : "") + '>Personal Monthly</option>' +
- '<option value="plan-family" ' + (c.activePlan === "plan-family" || c.activePlan === "family" ? "selected" : "") + '>Family Monthly</option>' +
- '<option value="plan-pro" ' + (c.activePlan === "plan-pro" || c.activePlan === "pro" ? "selected" : "") + '>Pro Studio</option>' +
- '<option value="annual-family" ' + (c.activePlan === "annual-family" ? "selected" : "") + '>Family Annual Pass</option>' +
+ '<option value="free" ' + ((c.planSelectorValue || c.activePlan) === "free" ? "selected" : "") + '>Free Tier</option>' +
+ '<option value="plan-personal" ' + ((c.planSelectorValue === "plan-personal") || (!c.planSelectorValue && (c.activePlan === "plan-personal" || c.activePlan === "personal")) ? "selected" : "") + '>Personal Monthly (300/mo)</option>' +
+ '<option value="plan-family" ' + ((c.planSelectorValue === "plan-family") || (!c.planSelectorValue && (c.activePlan === "plan-family" || c.activePlan === "family")) ? "selected" : "") + '>Family Monthly (600/mo)</option>' +
+ '<option value="plan-pro" ' + ((c.planSelectorValue === "plan-pro") || (!c.planSelectorValue && (c.activePlan === "plan-pro" || c.activePlan === "pro")) ? "selected" : "") + '>Pro Studio Monthly (1,200/mo)</option>' +
+ '<option value="annual-personal" ' + ((c.planSelectorValue === "annual-personal" || c.activePlan === "annual-personal") ? "selected" : "") + '>Personal Annual Pass (300/mo drip)</option>' +
+ '<option value="annual-family" ' + ((c.planSelectorValue === "annual-family" || c.activePlan === "annual-family") ? "selected" : "") + '>Family Annual Pass (600/mo drip)</option>' +
+ '<option value="annual-pro" ' + ((c.planSelectorValue === "annual-pro" || c.activePlan === "annual-pro") ? "selected" : "") + '>Pro Annual Pass (1,200/mo drip)</option>' +
  '</select><button type="button" class="btn btn-sm" data-cact="set_plan">Set Plan</button></div></div>' +
  ((c.personalBooks && c.personalBooks.length) ? '<div style="margin-top:12px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">📕 Customer Uploaded / AI Books (' + c.personalBooks.length + '):</div><div class="row">' + c.personalBooks.map(function (pb) {
  return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(pb.title) + ' (' + pb.pageCount + 'p)</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_book" data-bk="' + esc(pb.id) + '">🗑️ Delete</button></span>';
@@ -1314,7 +1316,7 @@
  return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(cv.name) + '</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_voice" data-vid="' + esc(cv.id) + '">× Delete</button></span>';
  }).join("") + '</div></div>' : '') +
  '</div>';
- }).join("") : '<div class="card" style="color:var(--text-sub);">No signed-up accounts match yet. Use "🎁 Gift by Email" above to pre-grant free v23 Passes, books, Voice Credits, or Sponsored VIP to any email address before they even sign up!</div>';
+ }).join("") : '<div class="card" style="color:var(--text-sub);">No signed-up accounts match yet. Use "🎁 Gift by Email" above to pre-grant free v24 Passes, books, Voice Credits, or Sponsored VIP to any email address before they even sign up!</div>';
  }
 
  document.getElementById("btnTogglePreGrant").addEventListener("click", function () { document.getElementById("preGrantBox").classList.toggle("hidden"); });
@@ -1354,6 +1356,7 @@
  function isStrictDrDirtEligibleInHq(b) {
  if (!b) return false;
  const id = String(b.id || "");
+ if (id === "pd-the-raven") return true;
  if (id.startsWith("pd-")) return false;
  if (id === "the-last-gardener" || id === "last-gardener-ch1" || id === "borrowed-cheer" || id === "when-winter-had-teeth") return true;
  return String(b.category || "") === "dr-dirt";
@@ -1743,7 +1746,7 @@
  return classifyInboxItem(m).group === INBOX_FILTER;
  });
 
- const giftOpts = '<option value="">— Optional Free v23 Pass or Book Gift —</option>' + bookOptionsHtml();
+ const giftOpts = '<option value="">— Optional Free v24 Pass or Book Gift —</option>' + bookOptionsHtml();
  document.getElementById("inboxList").innerHTML = filtered.length ? filtered.map(function (m) {
  const cls = classifyInboxItem(m);
  const isNeed = cls.group === "family_in_need";
