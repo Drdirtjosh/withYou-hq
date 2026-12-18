@@ -9,8 +9,6 @@
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
  <meta name="apple-mobile-web-app-title" content="withYou HQ" />
  <link rel="manifest" href="manifest.json" />
- <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
- <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
  <style>
  /* === WITHYOU HQ v24 — VOICE CREDITS, 4 GIFT PASSES, PRONUNCIATIONS & HIGH-VISIBILITY COMMAND CENTER === */
  :root {
@@ -343,58 +341,7 @@
  color: #111 !important; padding: 36px; text-align: center;
  }
  }
- 
- .doors-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-  gap: 10px;
-  margin-top: 12px;
- }
- .door-switch-card {
-  background: rgba(10, 26, 17, 0.72);
-  border: 1.5px solid var(--border-soft);
-  border-radius: 14px;
-  padding: 11px 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  transition: border-color 0.15s ease, background 0.15s ease;
- }
- .door-switch-card.is-open {
-  border-color: rgba(74, 222, 128, 0.48);
- }
- .door-switch-card.is-closed {
-  border-color: rgba(250, 204, 21, 0.55);
-  background: rgba(34, 26, 10, 0.52);
- }
- .door-switch-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
- }
- .door-switch-title {
-  font-weight: 800;
-  font-size: 0.96rem;
-  color: var(--text-main);
- }
- .door-switch-sub {
-  font-size: 0.8rem;
-  color: var(--text-sub);
-  line-height: 1.32;
- }
- .door-note-inp {
-  width: 100%;
-  font-size: 0.82rem !important;
-  padding: 7px 10px !important;
-  min-height: 34px !important;
- }
- .pill-tag.gold {
-  background: rgba(245, 158, 11, 0.22);
-  color: #fde68a;
-  border: 1px solid rgba(245, 158, 11, 0.55);
- }
-</style>
+ </style>
 </head>
 <body>
  <!-- LOGIN SCREEN -->
@@ -531,31 +478,7 @@
  </div>
  </div>
 
- <div class="card" id="hqDoorsSwitchboardCard">
-  <div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px;">
-   <div>
-    <h3>🚪 App Doors &amp; Studios Switchboard (Instant Open / Close)</h3>
-    <p style="font-size:0.88rem;color:var(--text-sub);margin:4px 0 0;">Flip any door <strong>OPEN</strong> (live app + Store passes visible) or <strong>CLOSED (&rarr; Coming Soon)</strong> (routes taps, shelf spines, voice commands &amp; direct links to zero-scroll Coming Soon while keeping every customer&rsquo;s saved books &amp; passes 100% safe in WITHYOU_KV).</p>
-   </div>
-   <div class="row" style="gap:8px;flex-shrink:0;">
-    <span id="hqDoorsSummaryBadge" class="pill-tag green">8 / 8 Open</span>
-    <button type="button" class="btn btn-gold btn-sm" id="btnSaveDoorsSwitchboard">💾 Save Switchboard Live</button>
-   </div>
-  </div>
-  <div class="grid-2" style="margin-top:12px;">
-   <div>
-    <label for="hqKidsDeskUrlInput">kidsDesk Live App URL (Cross-App Handoff Target)</label>
-    <input type="url" id="hqKidsDeskUrlInput" placeholder="https://kidsdesk.pages.dev" value="https://kidsdesk.pages.dev" />
-   </div>
-   <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding-bottom:2px;">
-    <button type="button" class="btn btn-green btn-sm" id="btnOpenAllDoors">🟢 Open All 8</button>
-    <button type="button" class="btn btn-sm" id="btnCloseNewStudiosOnly">🟡 Close trueStory &amp; kidsDesk Only</button>
-   </div>
-  </div>
-  <div class="doors-grid" id="hqDoorsGrid"></div>
- </div>
-
-  <div class="card">
+ <div class="card">
  <div class="row" style="justify-content:space-between;margin-bottom:10px;">
  <div>
  <h3>🚀 Quick-Launch Command Dock ("Every Place I Go")</h3>
@@ -1090,115 +1013,6 @@
  } catch (_) {}
  }
 
- const HQ_DOOR_CATALOG = [
-  { key: "drive", icon: "🚗", label: "Drive", desc: "Turn-by-turn Directions, 3-Tier Tour Guide, Co-Pilot & Small Talk." },
-  { key: "books", icon: "📚", label: "Library", desc: "withYou Bookshelf, My Books, Originals, Classics & Poetry Reader." },
-  { key: "companion", icon: "🟢", label: "Companion", desc: "Always-ready Voice Companion Orb & 23 interactive packages." },
-  { key: "voice_studio", icon: "🎙️", label: "Voice Studio", desc: "Zero-scroll Clone Making Center, Free Samples & Saved Voices." },
-  { key: "truestory", icon: "📖", label: "trueStory (Memory Book)", desc: "Guided Voice Memory Book Maker, ?story= / ?ask= family links & Store Passes." },
-  { key: "kidsdesk", icon: "🪵", label: "kidsDesk Workspace", desc: "Koa-wood kids learning desk, cross-app handoff & Store Kids Passes." },
-  { key: "kidsdesk_paid_books", icon: "🎨", label: "kidsDesk Paid Books ($4.99/$6.99)", desc: "Custom Character Storybooks, Comics & Coloring Books" },
-  { key: "kidsdesk_free_books", icon: "✨", label: "kidsDesk Free Create-a-Book ($0)", desc: "Free 48-Character Illustrated Books & Stories with Orbie" }
- ];
-
- function getDoorsState() {
-  const d = (STATE.doorsConfig && typeof STATE.doorsConfig === "object") ? STATE.doorsConfig : {};
-  const notes = (d.notes && typeof d.notes === "object") ? d.notes : {};
-  const out = { kidsDeskUrl: d.kidsDeskUrl || "https://kidsdesk.pages.dev", notes: {} };
-  HQ_DOOR_CATALOG.forEach(function (item) {
-   out[item.key] = typeof d[item.key] === "boolean" ? d[item.key] : true;
-   out.notes[item.key] = String(notes[item.key] || "");
-  });
-  return out;
- }
-
- function renderDoorsSwitchboard() {
-  const grid = document.getElementById("hqDoorsGrid");
-  if (!grid) return;
-  const cfg = getDoorsState();
-  const urlInp = document.getElementById("hqKidsDeskUrlInput");
-  if (urlInp && document.activeElement !== urlInp) urlInp.value = cfg.kidsDeskUrl;
-
-  let openCount = 0;
-  grid.innerHTML = HQ_DOOR_CATALOG.map(function (item) {
-   const isOpen = Boolean(cfg[item.key]);
-   if (isOpen) openCount++;
-   const noteVal = cfg.notes[item.key] || "";
-   return '<div class="door-switch-card ' + (isOpen ? "is-open" : "is-closed") + '" data-door-card="' + item.key + '">' +
-    '<div class="door-switch-head">' +
-     '<span class="door-switch-title">' + item.icon + ' ' + esc(item.label) + '</span>' +
-     '<button type="button" class="btn btn-sm ' + (isOpen ? "btn-green" : "btn-gold") + '" data-toggle-door="' + item.key + '" style="min-height:30px;padding:4px 10px;">' +
-      (isOpen ? "🟢 OPEN" : "🟡 CLOSED → Coming Soon") +
-     '</button>' +
-    '</div>' +
-    '<div class="door-switch-sub">' + esc(item.desc) + '</div>' +
-    '<input type="text" class="door-note-inp" data-door-note="' + item.key + '" value="' + esc(noteVal) + '" placeholder="Optional Coming Soon note when closed..." />' +
-   '</div>';
-  }).join("");
-
-  const badge = document.getElementById("hqDoorsSummaryBadge");
-  if (badge) {
-   badge.textContent = openCount + " / " + HQ_DOOR_CATALOG.length + " Open";
-   badge.className = "pill-tag " + (openCount === HQ_DOOR_CATALOG.length ? "green" : "gold");
-  }
- }
-
- function collectDoorsFromDom() {
-  const cfg = getDoorsState();
-  const urlInp = document.getElementById("hqKidsDeskUrlInput");
-  if (urlInp && urlInp.value.trim()) cfg.kidsDeskUrl = urlInp.value.trim();
-  document.querySelectorAll("[data-door-note]").forEach(function (inp) {
-   const k = inp.getAttribute("data-door-note");
-   if (k) cfg.notes[k] = inp.value.trim();
-  });
-  return cfg;
- }
-
- async function persistDoorsConfig(nextCfg, msg) {
-  try {
-   const res = await api("/api/hq/doors", { method: "POST", json: { doorsConfig: nextCfg } });
-   const data = await res.json();
-   if (!res.ok) throw new Error(data.error || "Could not save Switchboard");
-   STATE.doorsConfig = data.doorsConfig;
-   renderDoorsSwitchboard();
-   toast(msg || "Door Switchboard saved live to WITHYOU_KV!");
-  } catch (err) {
-   toast(err.message || "Switchboard save failed");
-  }
- }
-
- document.getElementById("hqDoorsGrid").addEventListener("click", function (e) {
-  const btn = e.target.closest("[data-toggle-door]");
-  if (!btn) return;
-  const k = btn.getAttribute("data-toggle-door");
-  const nextCfg = collectDoorsFromDom();
-  nextCfg[k] = !nextCfg[k];
-  STATE.doorsConfig = nextCfg;
-  renderDoorsSwitchboard();
-  persistDoorsConfig(nextCfg, k + (nextCfg[k] ? " is now OPEN live!" : " set to CLOSED (Coming Soon)!"));
- });
-
- document.getElementById("btnSaveDoorsSwitchboard").addEventListener("click", function () {
-  persistDoorsConfig(collectDoorsFromDom(), "Door Switchboard, URL & notes saved live!");
- });
-
- document.getElementById("btnOpenAllDoors").addEventListener("click", function () {
-  const nextCfg = collectDoorsFromDom();
-  HQ_DOOR_CATALOG.forEach(function (d) { nextCfg[d.key] = true; });
-  STATE.doorsConfig = nextCfg;
-  renderDoorsSwitchboard();
-  persistDoorsConfig(nextCfg, "All 8 Doors & Studios set to OPEN!");
- });
-
- document.getElementById("btnCloseNewStudiosOnly").addEventListener("click", function () {
-  const nextCfg = collectDoorsFromDom();
-  nextCfg.drive = true; nextCfg.books = true; nextCfg.companion = true; nextCfg.voice_studio = true;
-  nextCfg.truestory = false; nextCfg.kidsdesk = false; nextCfg.kidsdesk_paid_books = false; nextCfg.kidsdesk_free_books = false;
-  STATE.doorsConfig = nextCfg;
-  renderDoorsSwitchboard();
-  persistDoorsConfig(nextCfg, "trueStory & kidsDesk set to Coming Soon (core withYou open)!");
- });
-
  async function bootAll() {
  try {
  const res = await api("/api/hq/bootstrap"); const data = await res.json();
@@ -1211,17 +1025,7 @@
  /* Classify Inbox Messages cleanly across all 3 Floating Creator Boxes */
  function classifyInboxItem(m) {
  const k = String(m.kind || "").toLowerCase();
- const cat = String(m.category || "").toLowerCase();
  const txt = String(m.text || "");
- if (cat === "truestory_help" || k === "truestory_help" || k === "photo_help" || k === "tech_help" || /\[trueStory\s+(?:Photo|Tech)\s+Help\]/i.test(txt)) {
-  return { group: "truestory_help", badge: "📸 TRUESTORY PHOTO/TECH HELP", pillCls: "gold", rowCls: "is-need" };
- }
- if (cat === "parent_unlock" || k === "parent_unlock_request" || /\[Parent\s+Unlock\s+Request/i.test(txt)) {
-  return { group: "parent_unlock", badge: "🔓 KIDSDESK PARENT UNLOCK", pillCls: "gold", rowCls: "is-need" };
- }
- if (cat === "kidsdesk_wish" || k === "kidsdesk_wish" || k === "unfulfilled_wish" || /\[kidsDesk\s+Wish\]/i.test(txt)) {
-  return { group: "kidsdesk_wish", badge: "✨ KIDSDESK KID WISH", pillCls: "sky", rowCls: "" };
- }
  if (k === "soil_fund" || /Soil\s*&\s*Free\s*Books\s*Fund/i.test(txt)) {
  return { group: "soil_fund", badge: "🌱 SOIL & BOOKS GIFT", pillCls: "soil", rowCls: "is-soil" };
  }
@@ -1244,26 +1048,17 @@
  const unread = inbox.filter(function (m) { return m.status === "unread"; });
  const unreadSponsors = unread.filter(function (m) { const g = classifyInboxItem(m).group; return g === "sponsorship" || g === "soil_fund"; }).length;
  const unreadRequests = unread.filter(function (m) { return classifyInboxItem(m).group === "family_in_need"; }).length;
- const unreadTsHelp = unread.filter(function (m) { return classifyInboxItem(m).group === "truestory_help"; }).length;
- const unreadKdUnlocks = unread.filter(function (m) { return classifyInboxItem(m).group === "parent_unlock"; }).length;
- const unreadKdWishes = unread.filter(function (m) { return classifyInboxItem(m).group === "kidsdesk_wish"; }).length;
  const wg = STATE.walletGuard || {};
 
  const alertEl = document.getElementById("overviewAlertStrip");
  if (unread.length > 0) {
  const parts = [];
- if (unreadKdUnlocks) parts.push("<strong>" + unreadKdUnlocks + " kidsDesk Unlock Request" + (unreadKdUnlocks > 1 ? "s" : "") + "</strong>");
- if (unreadTsHelp) parts.push("<strong>" + unreadTsHelp + " trueStory Photo/Tech Help Alert" + (unreadTsHelp > 1 ? "s" : "") + "</strong>");
- if (unreadKdWishes) parts.push("<strong>" + unreadKdWishes + " kidsDesk Kid Wish" + (unreadKdWishes > 1 ? "es" : "") + "</strong>");
  if (unreadSponsors) parts.push("<strong>" + unreadSponsors + " new Sponsor / Soil Gift" + (unreadSponsors > 1 ? "s" : "") + "</strong>");
  if (unreadRequests) parts.push("<strong>" + unreadRequests + " Free Access Request" + (unreadRequests > 1 ? "s" : "") + " waiting</strong>");
- const otherCnt = unread.length - unreadSponsors - unreadRequests - unreadTsHelp - unreadKdWishes - unreadKdUnlocks;
+ const otherCnt = unread.length - unreadSponsors - unreadRequests;
  if (otherCnt > 0) parts.push("<strong>" + otherCnt + " new Question/Note" + (otherCnt > 1 ? "s" : "") + "</strong>");
  alertEl.innerHTML = '<div>🔔 You have ' + parts.join(" • ") + ' in your HQ Inbox!</div>' +
  '<div class="row">' +
- (unreadKdUnlocks ? '<button type="button" class="btn btn-sm btn-green" data-alert-inbox="parent_unlock">🔓 Kid Unlocks (' + unreadKdUnlocks + ')</button>' : '') +
- (unreadTsHelp ? '<button type="button" class="btn btn-sm btn-gold" data-alert-inbox="truestory_help">📸 trueStory Help (' + unreadTsHelp + ')</button>' : '') +
- (unreadKdWishes ? '<button type="button" class="btn btn-sm" data-alert-inbox="kidsdesk_wish">✨ Kid Wishes (' + unreadKdWishes + ')</button>' : '') +
  (unreadRequests ? '<button type="button" class="btn btn-sm btn-gold" data-alert-inbox="family_in_need">🙏 View Requests</button>' : '') +
  (unreadSponsors ? '<button type="button" class="btn btn-sm btn-green" data-alert-inbox="sponsorship">💛 View Sponsors</button>' : '') +
  '<button type="button" class="btn btn-sm" data-alert-inbox="unread">Open Unread (' + unread.length + ') &rarr;</button></div>';
@@ -1291,7 +1086,6 @@
  document.getElementById("appBannerText").value = ban.text || "";
  document.getElementById("appBannerEnabled").checked = Boolean(ban.enabled);
  if (ban.ctaTarget) document.getElementById("appBannerTarget").value = ban.ctaTarget;
- renderDoorsSwitchboard();
 
  const groups = {};
  (STATE.links || []).forEach(function (l) { const g = l.group || "Links"; groups[g] = groups[g] || []; groups[g].push(l); });
@@ -1444,7 +1238,7 @@
  '<div class="stat-card"><div class="stat-lbl">Active Listeners (15m)</div><div class="stat-val">' + actCnt + '</div><div class="stat-sub">' + np.length + ' recent play events</div></div>' +
  '<div class="stat-card"><div class="stat-lbl">Today Visits</div><div class="stat-val">' + (dm.guestVisits || pb.length || 0) + '</div><div class="stat-sub">' + esc(refs) + '</div></div>' +
  '<div class="stat-card"><div class="stat-lbl">$0 Cached Plays</div><div class="stat-val">' + (dm.cachedPlays || 0) + '</div><div class="stat-sub">' + (dm.livePaidPlays || 0) + ' live synthesis plays</div></div>' +
- '<div class="stat-card"><div class="stat-lbl">Doors Opened Today</div><div class="stat-val">' + totalDoors + '</div><div class="stat-sub">Books ' + (tabsObj.books || 0) + ' • Drive ' + (tabsObj.drive || 0) + ' • Comp ' + (tabsObj.companion || 0) + ' • trueStory ' + (tabsObj.truestory || 0) + ' • kidsDesk ' + (tabsObj.kidsdesk || 0) + '</div></div>';
+ '<div class="stat-card"><div class="stat-lbl">Doors Opened Today</div><div class="stat-val">' + totalDoors + '</div><div class="stat-sub">Books ' + (tabsObj.books || 0) + ' • Drive ' + (tabsObj.drive || 0) + ' • Comp ' + (tabsObj.companion || 0) + '</div></div>';
 
  document.getElementById("nowPlayingList").innerHTML = np.length ? np.map(function (x) {
  return '<div class="item-row">' +
@@ -1493,7 +1287,7 @@
  '<div><h3 style="margin:0;">' + esc(c.name) + ' <span style="font-size:0.9rem;color:var(--text-sub);font-family:sans-serif;">(' + esc(c.email) + ')</span></h3>' +
  '<div style="font-size:0.86rem;color:var(--text-sub);margin-top:5px;">' +
  'Plan: <strong style="color:var(--gold-bright);">' + esc(c.activePlanLabel || c.activePlan) + '</strong> • Voice Credits: <strong style="color:var(--green-ok);">' + c.minutesBalance + '</strong> • ' +
- 'Memory Passes: <strong>' + (c.memoryBookPasses || 0) + '</strong>' + (c.memoryBookAddonPacks ? ' (+' + c.memoryBookAddonPacks + ' ×15ch)' : '') + ' • Kids Passes: <strong>' + ((c.kidsBookPasses || 0) + (c.kidsTwinColoringPasses || 0) + (c.kidsDrawnBookPasses || 0)) + '</strong>' + (c.kidsDrawnBookPasses ? ' (' + c.kidsDrawnBookPasses + ' drawn)' : '') + ' (🎨 ' + (c.bonusKidsImageCredits || 0) + ' imgs) • ' +
+ 'Memory Passes: <strong>' + (c.memoryBookPasses || 0) + '</strong> • Kids/Coloring Passes: <strong>' + ((c.kidsBookPasses || 0) + (c.kidsTwinColoringPasses || 0)) + '</strong> (🎨 ' + (c.bonusKidsImageCredits || 0) + ' imgs) • ' +
  'Unlocked Books: <strong>' + (c.purchasedBooks || []).length + '</strong> • Trial Samples: ' + c.trialSamplesUsed + '/3 • AI Stories: ' + c.aiStoriesSavedCount + ' (+' + (c.extraAiStorySlots || 0) + ' bonus) • Phones: ' + (c.devices || []).length +
  '</div></div>' +
  '<div class="row">' + (c.isVip ? '<span class="pill-tag green">👑 VIP FREE</span>' : '') + (c.isMilitary ? '<span class="pill-tag">🎖️ 50% MILITARY</span>' : '') + '</div></div>' +
@@ -1515,21 +1309,6 @@
  '<option value="annual-family" ' + ((c.planSelectorValue === "annual-family" || c.activePlan === "annual-family") ? "selected" : "") + '>Family Annual Pass (600/mo drip)</option>' +
  '<option value="annual-pro" ' + ((c.planSelectorValue === "annual-pro" || c.activePlan === "annual-pro") ? "selected" : "") + '>Pro Annual Pass (1,200/mo drip)</option>' +
  '</select><button type="button" class="btn btn-sm" data-cact="set_plan">Set Plan</button></div></div>' +
- ((c.memoryBooks && c.memoryBooks.length) ? '<div style="margin-top:12px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">📖 trueStory Memory Books (' + c.memoryBooks.length + '):</div><div class="row">' + c.memoryBooks.map(function (mb) {
- return '<span class="item-row row" style="padding:7px 11px;margin:0;gap:7px;"><span style="font-size:0.86rem;"><strong>' + esc(mb.title) + '</strong> (' + esc(mb.storytellerName) + ' • ' + (mb.cardCount || 0) + ' memories • ' + (mb.videoDropCount || 0) + ' videos)</span>' +
- '<span class="pill-tag ' + (mb.hasFullPass ? "green" : "") + '">' + (mb.hasFullPass ? "Full Pass" : "Free Ch.1") + '</span>' +
- (mb.storyUrl ? '<button type="button" class="btn btn-sm btn-gold" data-copy-cust-link="' + esc(mb.storyUrl) + '">📋 Elder ?story= Link</button>' : '') +
- (mb.askUrl ? '<button type="button" class="btn btn-sm" data-copy-cust-link="' + esc(mb.askUrl) + '">🎥 Family ?ask= Link</button>' : '') +
- '</span>';
- }).join("") + '</div></div>' : '') +
- ((c.memoryGiftPassesOwned && c.memoryGiftPassesOwned.length) ? '<div style="margin-top:10px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">🎁 Purchased Gift Passes (' + c.memoryGiftPassesOwned.length + '):</div><div class="row">' + c.memoryGiftPassesOwned.map(function (gp) {
- return '<span class="item-row row" style="padding:6px 10px;margin:0;gap:6px;"><strong style="font-size:0.85rem;color:var(--gold-bright);">' + esc(gp.code) + '</strong>' +
- (gp.recipientName ? '<span style="font-size:0.83rem;">for ' + esc(gp.recipientName) + '</span>' : '') +
- (gp.url ? '<button type="button" class="btn btn-sm" data-copy-cust-link="' + esc(gp.url) + '">📋 Copy Gift Link</button>' : '') + '</span>';
- }).join("") + '</div></div>' : '') +
- ((c.kidsDeskBooks && c.kidsDeskBooks.length) ? '<div style="margin-top:10px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">🪵 kidsDesk Kid-Made Books (' + c.kidsDeskBooks.length + '):</div><div class="row">' + c.kidsDeskBooks.map(function (kb) {
- return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(kb.title) + ' (' + (kb.pageCount || 4) + 'p • ' + (kb.paidTier === "tier2_699" ? "Color+Coloring" : (kb.paidTier === "tier1_499" ? "Illustrated" : "Free")) + ')</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_book" data-bk="' + esc(kb.id) + '">🗑️ Delete</button></span>';
- }).join("") + '</div></div>' : '') +
  ((c.personalBooks && c.personalBooks.length) ? '<div style="margin-top:12px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">📕 Customer Uploaded / AI Books (' + c.personalBooks.length + '):</div><div class="row">' + c.personalBooks.map(function (pb) {
  return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(pb.title) + ' (' + pb.pageCount + 'p)</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_book" data-bk="' + esc(pb.id) + '">🗑️ Delete</button></span>';
  }).join("") + '</div></div>' : '') +
@@ -1555,13 +1334,6 @@
  toast(data.message || data.summary || "Gift saved!"); bootAll();
  });
  document.getElementById("customersList").addEventListener("click", async function (e) {
- const copyBtn = e.target.closest("[data-copy-cust-link]");
- if (copyBtn) {
-  const linkVal = copyBtn.getAttribute("data-copy-cust-link") || "";
-  try { await navigator.clipboard.writeText(linkVal); toast("Copied link to clipboard!"); }
-  catch (_) { prompt("Copy link:", linkVal); }
-  return;
- }
  const btn = e.target.closest("[data-cact]"); if (!btn) return;
  const card = btn.closest("[data-cust-card]"); const email = card.dataset.custCard; const action = btn.dataset.cact; const payload = { email: email, action: action };
  if (action === "add_credits") payload.credits = Number(btn.dataset.val);
@@ -1951,19 +1723,16 @@
  const badge = document.getElementById("inboxUnreadBadge");
  badge.textContent = String(unread); badge.classList.toggle("hidden", unread === 0);
 
- const counts = { all: all.length, unread: unread, parent_unlock: 0, truestory_help: 0, kidsdesk_wish: 0, sponsorship: 0, soil_fund: 0, family_in_need: 0, pronunciation: 0, questions: 0, issues: 0 };
+ const counts = { all: all.length, unread: unread, sponsorship: 0, soil_fund: 0, family_in_need: 0, pronunciation: 0, questions: 0, issues: 0 };
  all.forEach(function (m) { const g = classifyInboxItem(m).group; counts[g] = (counts[g] || 0) + 1; });
 
  const filters = [
  { id: "all", label: "All (" + counts.all + ")" },
  { id: "unread", label: "🔔 Unread (" + counts.unread + ")" },
- { id: "parent_unlock", label: "🔓 Kid Unlock Requests (" + counts.parent_unlock + ")" },
- { id: "truestory_help", label: "📸 trueStory Help Alerts (" + counts.truestory_help + ")" },
- { id: "kidsdesk_wish", label: "✨ kidsDesk Unfulfilled Kid Wishes (" + counts.kidsdesk_wish + ")" },
  { id: "sponsorship", label: "🤝 Sponsors (" + counts.sponsorship + ")" },
  { id: "soil_fund", label: "🌱 Soil & Books (" + counts.soil_fund + ")" },
  { id: "family_in_need", label: "🙏 Free Access Requests (" + counts.family_in_need + ")" },
- { id: "pronunciation", label: "🗣️ Pronunciations (" + counts.pronunciation + ")" },
+      { id: "pronunciation", label: "🗣️ Pronunciations (" + counts.pronunciation + ")" },
  { id: "questions", label: "💬 Questions & Praise (" + counts.questions + ")" },
  { id: "issues", label: "🛠️ Issues (" + counts.issues + ")" }
  ];
@@ -1981,7 +1750,6 @@
  document.getElementById("inboxList").innerHTML = filtered.length ? filtered.map(function (m) {
  const cls = classifyInboxItem(m);
  const isNeed = cls.group === "family_in_need";
-       const isParentUnlock = cls.group === "parent_unlock";
       const isPron = cls.group === "pronunciation";
       const pronMatch = isPron ? String(m.text || "").match(/"([^"]+)"\s*(?:→|->)\s*"([^"]+)"/) : null;
       const pWord = m.approvedWord || (pronMatch ? pronMatch[1] : "");
@@ -2004,7 +1772,6 @@
  '<select class="msg-gift-credits"><option value="0">No Voice Credits Gift</option><option value="100">+100 Free Voice Credits</option><option value="300">+300 Free Voice Credits</option><option value="600">+600 Free Voice Credits</option></select>' +
  '<select class="msg-gift-book">' + giftOpts + '</select></div>' +
  '<div class="row" style="margin-top:10px;">' +
- (isParentUnlock ? '<button type="button" class="btn btn-green btn-sm" data-mact="approve_parent_unlock" ' + (m.unlockApproved ? 'disabled' : '') + '>' + (m.unlockApproved ? "✓ Unlocked on Kid\'s Screen" : "✅ 1-Tap Approve Kid Unlock") + '</button>' : '') +
  '<button type="button" class="btn btn-gold btn-sm" data-mact="reply_and_gift">✉️ Send Reply &amp; Gift</button>' +
  (isNeed && m.fromEmail ? '<button type="button" class="btn btn-green btn-sm" data-mact="grant_sponsored_vip">👑 1-Tap Grant Free Sponsored VIP</button>' : '') +
  (m.status === "unread" ? '<button type="button" class="btn btn-sm" data-mact="mark_read">✓ Mark Read</button>' : '') +
@@ -2033,12 +1800,6 @@
       const resP = await (await api("/api/hq/inbox", { method: "POST", json: { id: card.dataset.msgId, action: "approve_pronunciation", word: wVal, phonetic: pVal } })).json();
       if (resP.items) { STATE.inbox = resP.items; renderInbox(); renderOverview(); toast("✅ Pronunciation live for all drivers!"); }
       else toast(resP.error || "Enter both word and phonetic spelling.");
-      return;
-    }
-    if (act === "approve_parent_unlock") {
-      const resU = await (await api("/api/hq/inbox", { method: "POST", json: { id: card.dataset.msgId, action: "approve_parent_unlock" } })).json();
-      if (resU.items) { STATE.inbox = resU.items; renderInbox(); renderOverview(); toast("✅ Approved! The child's screen will unlock automatically in ~2 seconds!"); }
-      else toast(resU.error || "Could not approve unlock request.");
       return;
     }
     if (act === "mark_read") {
@@ -2148,237 +1909,18 @@
  document.getElementById("manualSaleAmt").value = ""; toast("Sale logged to Revenue & HI GET!"); bootAll();
  });
 
- /* 100% OFFLINE BUILT-IN SVG QR GENERATOR V1-V10 (UP TO 271 CHARS, CAMERA-VERIFIED, ZERO EXTERNAL CALLS) */
- const HQ_QR_V_SPECS = [
-  null,
-  { size: 21, totalCodewords: 26, ecCodewords: 7, blocks: 1, align: [] },
-  { size: 25, totalCodewords: 44, ecCodewords: 10, blocks: 1, align: [6, 18] },
-  { size: 29, totalCodewords: 70, ecCodewords: 15, blocks: 1, align: [6, 22] },
-  { size: 33, totalCodewords: 100, ecCodewords: 20, blocks: 1, align: [6, 26] },
-  { size: 37, totalCodewords: 134, ecCodewords: 26, blocks: 1, align: [6, 30] },
-  { size: 41, totalCodewords: 172, ecCodewords: 18, blocks: 2, align: [6, 34] },
-  { size: 45, totalCodewords: 196, ecCodewords: 20, blocks: 2, align: [6, 22, 38], vInfo: 0x07c94 },
-  { size: 49, totalCodewords: 242, ecCodewords: 24, blocks: 2, align: [6, 24, 42], vInfo: 0x085bc },
-  { size: 53, totalCodewords: 292, ecCodewords: 30, blocks: 2, align: [6, 26, 46], vInfo: 0x09a99 },
-  { size: 57, totalCodewords: 346, ecCodewords: 18, g1Blocks: 2, g1Data: 68, g2Blocks: 2, g2Data: 69, align: [6, 28, 50], vInfo: 0x0a4d3 }
- ];
- const HQ_GF_EXP = new Uint8Array(512);
- const HQ_GF_LOG = new Uint8Array(256);
- (function initHqGf256() {
-  let x = 1;
-  for (let i = 0; i < 255; i++) {
-   HQ_GF_EXP[i] = x;
-   HQ_GF_LOG[x] = i;
-   x <<= 1;
-   if (x & 0x100) x ^= 0x11d;
-  }
-  for (let i = 255; i < 512; i++) HQ_GF_EXP[i] = HQ_GF_EXP[i - 255];
- })();
- function hqGfMul(a, b) {
-  return (a === 0 || b === 0) ? 0 : HQ_GF_EXP[HQ_GF_LOG[a] + HQ_GF_LOG[b]];
- }
- function hqRsGeneratorPoly(degree) {
-  let poly = [1];
-  for (let i = 0; i < degree; i++) {
-   const next = new Array(poly.length + 1).fill(0);
-   const root = HQ_GF_EXP[i];
-   for (let j = 0; j < poly.length; j++) {
-    next[j] ^= poly[j];
-    next[j + 1] ^= hqGfMul(poly[j], root);
-   }
-   poly = next;
-  }
-  return poly;
- }
- function hqRsComputeRemainder(dataBytes, ecLen) {
-  const gen = hqRsGeneratorPoly(ecLen);
-  const rem = new Uint8Array(ecLen);
-  for (let i = 0; i < dataBytes.length; i++) {
-   const factor = dataBytes[i] ^ rem[0];
-   for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
-   rem[ecLen - 1] = 0;
-   for (let j = 0; j < ecLen; j++) rem[j] ^= hqGfMul(gen[j + 1], factor);
-  }
-  return Array.from(rem);
- }
- function getHqQrDataCap(sp) {
-  if (sp.g1Blocks) return sp.g1Blocks * sp.g1Data + (sp.g2Blocks || 0) * (sp.g2Data || 0);
-  const blocks = sp.blocks || 1;
-  return sp.totalCodewords - sp.ecCodewords * blocks;
- }
- function generateHqQrSvg(text, pxSize) {
-  const sz = Number(pxSize || 260);
-  const utf8 = Array.from(new TextEncoder().encode(String(text || "")));
-  let ver = 1;
-  while (ver <= 10) {
-   const spCheck = HQ_QR_V_SPECS[ver];
-   const cap = getHqQrDataCap(spCheck);
-   const headerBytes = ver >= 10 ? 3 : 2;
-   if (utf8.length + headerBytes <= cap) break;
-   ver++;
-  }
-  if (ver > 10) return generateHqQrSvg(String(text || "").slice(0, 271), sz);
-  const sp = HQ_QR_V_SPECS[ver];
-  const dataCap = getHqQrDataCap(sp);
-  const bits = [];
-  const pushBits = function (val, len) {
-   for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
-  };
-  pushBits(4, 4);
-  pushBits(utf8.length, ver >= 10 ? 16 : 8);
-  utf8.forEach(function (b) { pushBits(b, 8); });
-  const maxBits = dataCap * 8;
-  for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
-  while (bits.length % 8 !== 0) bits.push(0);
-  const dataCw = [];
-  for (let i = 0; i < bits.length; i += 8) {
-   let byte = 0;
-   for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
-   dataCw.push(byte);
-  }
-  let padToggle = 0;
-  while (dataCw.length < dataCap) {
-   dataCw.push(padToggle % 2 === 0 ? 0xec : 0x11);
-   padToggle++;
-  }
-  const blockSizes = [];
-  if (sp.g1Blocks) {
-   for (let i = 0; i < sp.g1Blocks; i++) blockSizes.push(sp.g1Data);
-   for (let i = 0; i < (sp.g2Blocks || 0); i++) blockSizes.push(sp.g2Data);
-  } else {
-   const blocks = sp.blocks || 1;
-   const per = dataCap / blocks;
-   for (let i = 0; i < blocks; i++) blockSizes.push(per);
-  }
-  const dBlocks = [];
-  const eBlocks = [];
-  let offset = 0;
-  for (let b = 0; b < blockSizes.length; b++) {
-   const slice = dataCw.slice(offset, offset + blockSizes[b]);
-   offset += blockSizes[b];
-   dBlocks.push(slice);
-   eBlocks.push(hqRsComputeRemainder(slice, sp.ecCodewords));
-  }
-  const maxBlockLen = Math.max.apply(null, blockSizes);
-  const finalCodewords = [];
-  for (let i = 0; i < maxBlockLen; i++) {
-   for (let b = 0; b < dBlocks.length; b++) {
-    if (i < dBlocks[b].length) finalCodewords.push(dBlocks[b][i]);
-   }
-  }
-  for (let i = 0; i < sp.ecCodewords; i++) {
-   for (let b = 0; b < eBlocks.length; b++) finalCodewords.push(eBlocks[b][i]);
-  }
-  const N = sp.size;
-  const mat = Array.from({ length: N }, function () { return new Int8Array(N); });
-  const isFunc = Array.from({ length: N }, function () { return new Uint8Array(N); });
-  const setFunc = function (r, c, dark) {
-   if (r < 0 || c < 0 || r >= N || c >= N) return;
-   mat[r][c] = dark ? 1 : 0;
-   isFunc[r][c] = 1;
-  };
-  const drawFinder = function (r0, c0) {
-   for (let dr = -1; dr <= 7; dr++) {
-    for (let dc = -1; dc <= 7; dc++) {
-     const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
-     const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
-     const core = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
-     setFunc(r0 + dr, c0 + dc, inside && (border || core));
-    }
-   }
-  };
-  drawFinder(0, 0);
-  drawFinder(0, N - 7);
-  drawFinder(N - 7, 0);
-  for (let i = 8; i < N - 8; i++) {
-   setFunc(6, i, i % 2 === 0);
-   setFunc(i, 6, i % 2 === 0);
-  }
-  if (sp.align.length) {
-   for (let ai = 0; ai < sp.align.length; ai++) {
-    for (let aj = 0; aj < sp.align.length; aj++) {
-     const ar = sp.align[ai], ac = sp.align[aj];
-     if ((ar === 6 && ac === 6) || (ar === 6 && ac === N - 7) || (ar === N - 7 && ac === 6)) continue;
-     for (let dr = -2; dr <= 2; dr++) {
-      for (let dc = -2; dc <= 2; dc++) {
-       setFunc(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
-      }
-     }
-    }
-   }
-  }
-  if (ver >= 7 && sp.vInfo) {
-   for (let i = 0; i < 18; i++) {
-    const bit = ((sp.vInfo >>> i) & 1) === 1;
-    const a = Math.floor(i / 3);
-    const b = (i % 3) + N - 11;
-    setFunc(a, b, bit);
-    setFunc(b, a, bit);
-   }
-  }
-  for (let i = 0; i <= 8; i++) {
-   if (!isFunc[8][i]) isFunc[8][i] = 1;
-   if (!isFunc[i][8]) isFunc[i][8] = 1;
-  }
-  for (let i = 0; i < 8; i++) {
-   isFunc[8][N - 1 - i] = 1;
-   isFunc[N - 1 - i][8] = 1;
-  }
-  setFunc(N - 8, 8, true);
-  const streamBits = [];
-  finalCodewords.forEach(function (cw) {
-   for (let i = 7; i >= 0; i--) streamBits.push((cw >>> i) & 1);
-  });
-  let bitIdx = 0;
-  let upward = true;
-  for (let right = N - 1; right >= 1; right -= 2) {
-   if (right === 6) right = 5;
-   for (let vert = 0; vert < N; vert++) {
-    const r = upward ? (N - 1 - vert) : vert;
-    for (let j = 0; j < 2; j++) {
-     const c = right - j;
-     if (!isFunc[r][c]) {
-      const bit = bitIdx < streamBits.length ? streamBits[bitIdx++] : 0;
-      mat[r][c] = bit ^ (((r + c) % 2 === 0) ? 1 : 0);
-     }
-    }
-   }
-   upward = !upward;
-  }
-  const fmt = 0x77c4;
-  const fBit = function (i) { return ((fmt >>> i) & 1) === 1; };
-  const fCoords1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-  fCoords1.forEach(function (pair, idx) { mat[pair[0]][pair[1]] = fBit(14 - idx) ? 1 : 0; });
-  for (let i = 0; i < 7; i++) mat[N - 1 - i][8] = fBit(14 - i) ? 1 : 0;
-  for (let i = 7; i < 15; i++) mat[8][N - 15 + i] = fBit(14 - i) ? 1 : 0;
-  const pad = 4;
-  const view = N + pad * 2;
-  let rects = "";
-  for (let r = 0; r < N; r++) {
-   for (let c = 0; c < N; c++) {
-    if (mat[r][c]) rects += '<rect x="' + (c + pad) + '" y="' + (r + pad) + '" width="1" height="1"/>';
-   }
-  }
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + view + ' ' + view + '" width="' + sz + '" height="' + sz + '" shape-rendering="crispEdges"><rect width="' + view + '" height="' + view + '" fill="#ffffff"/><g fill="#111111">' + rects + '</g></svg>';
- }
- function buildHqQrDataUri(text, pxSize) {
-  return "data:image/svg+xml;utf8," + encodeURIComponent(generateHqQrSvg(text, pxSize || 280));
- }
- /* MARKETING, /WATCH EDIT & OFFLINE SVG QR CARD GENERATOR */
+ /* MARKETING, /WATCH EDIT & QR PRINT IMAGE-WAIT FIX */
  function renderMarketing() {
  document.getElementById("mpBookSelect").innerHTML = bookOptionsHtml();
  document.getElementById("magicPassesList").innerHTML = (STATE.magicPasses || []).map(function (p) {
- const qrTarget = p.shortHqUrl || p.shareUrl;
- const qrImg = buildHqQrDataUri(qrTarget, 280);
+ const qrImg = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=" + encodeURIComponent(p.shortHqUrl || p.shareUrl);
  const whoLine = (p.recipientName || p.senderName) ? (' • For: ' + esc(p.recipientName || "Recipient") + (p.senderName ? (' (From ' + esc(p.senderName) + ')') : '')) : '';
- return '<div class="item-row"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px;">' +
- '<div style="flex:1;min-width:200px;"><div class="row" style="justify-content:space-between;"><strong>' + esc(p.title) + ' (<code>' + esc(p.code) + '</code>)</strong><span class="pill-tag green">' + (p.scans || 0) + ' Scans • ' + (p.redemptions || 0) + '/' + (p.maxUses || 1) + ' Unlocked</span></div>' +
+ return '<div class="item-row"><div class="row" style="justify-content:space-between;"><strong>' + esc(p.title) + ' (<code>' + esc(p.code) + '</code>)</strong><span class="pill-tag green">' + (p.scans || 0) + ' Scans • ' + (p.redemptions || 0) + '/' + (p.maxUses || 1) + ' Unlocked</span></div>' +
  '<div style="font-size:0.85rem;color:var(--text-sub);margin-top:4px;">Unlocks: <strong>' + esc(p.bookId) + '</strong>' + (p.creditsGranted ? (" + " + p.creditsGranted + " Voice Credits") : "") + whoLine + '</div>' +
  (p.giftNote ? '<div style="font-size:0.83rem;color:var(--gold-bright);margin-top:3px;">“' + esc(p.giftNote) + '”</div>' : '') +
  '<div class="row" style="margin-top:10px;"><button type="button" class="btn btn-sm" data-copy-txt="' + esc(p.shareUrl) + '">📋 Copy Link</button>' +
- '<button type="button" class="btn btn-sm btn-gold" data-print-flyer="' + esc(p.code) + '" data-qr-target="' + esc(qrTarget) + '" data-title="' + esc(p.title) + '" data-url="' + esc(p.shareUrl) + '">🖨️ Print Booth QR Flyer</button>' +
- '<button type="button" class="btn btn-sm btn-red" data-del-pass="' + esc(p.code) + '">Delete</button></div></div>' +
- '<img src="' + esc(qrImg) + '" alt="Offline QR" style="width:64px;height:64px;border-radius:8px;border:1.5px solid var(--gold-border);background:#fff;padding:3px;flex-shrink:0;" /></div></div>';
+ '<button type="button" class="btn btn-sm btn-gold" data-print-flyer="' + esc(p.code) + '" data-qr="' + esc(qrImg) + '" data-title="' + esc(p.title) + '" data-url="' + esc(p.shareUrl) + '">🖨️ Print Booth QR Flyer</button>' +
+ '<button type="button" class="btn btn-sm btn-red" data-del-pass="' + esc(p.code) + '">Delete</button></div></div>';
  }).join("") || '<div style="font-size:0.88rem;color:var(--text-sub);">No QR Story Passes created yet.</div>';
 
  document.getElementById("commercialsList").innerHTML = (STATE.commercials || []).map(function (c) {
@@ -2496,15 +2038,13 @@
  const appAd = e.target.closest("[data-ad-approve]"); if (appAd) { STATE.campaigns = (await (await api("/api/hq/marketing", { method: "POST", json: { action: "update_ad_status", id: appAd.dataset.adApprove, status: "approved" } })).json()).campaigns; renderMarketing(); toast("Ad approved!"); return; }
  const pr = e.target.closest("[data-print-flyer]");
  if (pr) {
- toast("Preparing crisp offline QR card for print...");
+ toast("Loading crisp QR code for print...");
  const area = document.getElementById("printableFlyerArea"); area.classList.remove("hidden");
- const qrSvgMarkup = generateHqQrSvg(pr.dataset.qrTarget || pr.dataset.url || "", 260);
- const hostLabel = String(pr.dataset.url || "").includes("kidsdesk.pages.dev") ? "kidsdesk.pages.dev" : "alongwithyou.app";
- area.innerHTML = '<div style="border:4px solid #134e2a;border-radius:24px;padding:36px;max-width:640px;margin:0 auto;font-family:Georgia,serif;text-align:center;">' +
+ area.innerHTML = '<div style="border:4px solid #134e2a;border-radius:24px;padding:36px;max-width:640px;margin:0 auto;font-family:Georgia,serif;">' +
  '<div style="font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#134e2a;font-weight:bold;">Dr. Dirt &amp; withYou • Hawaiʻi</div>' +
- '<h1 style="color:#134e2a;font-size:32px;margin:14px 0;">' + esc(pr.dataset.title) + '</h1>' +
- '<p style="font-size:18px;color:#222;margin-bottom:24px;">Point your phone or iPad camera at the QR code below to unlock your gift instantly at <strong>' + esc(hostLabel) + '</strong>!</p>' +
- '<div style="display:inline-block;border:2px solid #d6ab50;padding:12px;border-radius:16px;background:#ffffff;">' + qrSvgMarkup + '</div>' +
+ '<h1 style="color:#134e2a;font-size:34px;margin:14px 0;">' + esc(pr.dataset.title) + '</h1>' +
+ '<p style="font-size:18px;color:#222;margin-bottom:24px;">Point your phone camera at the QR code below to open your free illustrated Dr. Dirt storybook read aloud at <strong>alongwithyou.app</strong>!</p>' +
+ '<img id="flyerQrImgEl" src="' + esc(pr.dataset.qr) + '" alt="QR Code" style="width:260px;height:260px;border:2px solid #d6ab50;padding:10px;border-radius:16px;" />' +
  '<p style="font-size:16px;margin-top:18px;font-family:sans-serif;color:#111;">Pass Code: <strong>' + esc(pr.dataset.printFlyer) + '</strong></p>' +
  '<p style="font-size:13px;color:#444;font-family:sans-serif;">' + esc(pr.dataset.url) + '</p></div>';
  const qrEl = document.getElementById("flyerQrImgEl");
