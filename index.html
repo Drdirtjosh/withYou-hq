@@ -3,14 +3,14 @@
 <head>
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
- <title>withYou HQ — Master Command Center (v24)</title>
+ <title>withYou HQ — Master Command Center (v25)</title>
  <meta name="theme-color" content="#0c2217" />
  <meta name="apple-mobile-web-app-capable" content="yes" />
  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
  <meta name="apple-mobile-web-app-title" content="withYou HQ" />
  <link rel="manifest" href="manifest.json" />
  <style>
- /* === WITHYOU HQ v24 — VOICE CREDITS, 4 GIFT PASSES, PRONUNCIATIONS & HIGH-VISIBILITY COMMAND CENTER === */
+ /* === WITHYOU HQ v25 — TRUESTORY HELP ALERTS, 8-DOOR LIVE SWITCHBOARD, ADD-ON COUNTERS & COMMAND CENTER === */
  :root {
  --bg-deep: #07130d;
  --bg-grad-top: #123120;
@@ -283,6 +283,19 @@
  .item-row.is-sponsor { border-color: #f5c451; background: rgba(245, 196, 81, 0.1); }
  .item-row.is-soil { border-color: var(--soil-border); background: var(--soil-bg); }
  .item-row.is-need { border-color: var(--sky-border); background: var(--sky-bg); }
+ .item-row.is-truestory { border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); }
+ body.daylight-mode .item-row.is-truestory { border-color: #b45309; background: rgba(245, 158, 11, 0.11); }
+
+ .door-switch-card {
+  background: var(--row-bg);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 13px;
+  padding: 12px 13px;
+ }
+ .door-switch-card.is-closed {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+ }
 
  .pill-tag {
  display: inline-flex; align-items: center; gap: 4px;
@@ -296,6 +309,8 @@
  body.daylight-mode .pill-tag.soil { color: #6b3e16; }
  .pill-tag.sky { background: var(--sky-bg); color: #bae6fd; border-color: var(--sky-border); }
  body.daylight-mode .pill-tag.sky { color: #075985; }
+ .pill-tag.truestory { background: rgba(245, 158, 11, 0.24); color: #fde68a; border-color: #f59e0b; }
+ body.daylight-mode .pill-tag.truestory { background: rgba(245, 158, 11, 0.18); color: #92400e; border-color: #b45309; }
 
  .filter-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
  .filter-chip {
@@ -464,8 +479,10 @@
  <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="appBannerEnabled" style="width:20px;height:20px;min-height:20px;" /> Show Live</label>
  <select id="appBannerTarget" style="width:auto;flex:1;min-width:155px;">
  <option value="books">Button &rarr; Bookshelf</option>
+ <option value="truestory">Button &rarr; trueStory Memory Book</option>
  <option value="companion">Button &rarr; Companion</option>
  <option value="drive">Button &rarr; Drive</option>
+ <option value="kidsdesk">Button &rarr; kidsDesk</option>
  <option value="shop">Button &rarr; Store</option>
  </select>
  <button type="button" class="btn btn-gold btn-sm" id="btnSaveBanner">Update Banner</button>
@@ -474,6 +491,27 @@
  <div class="row">
  <button type="button" class="btn btn-green btn-sm" id="btnDownloadBackup2">⬇️ Download Master Backup (.json)</button>
  <label class="btn btn-sm" style="margin:0;cursor:pointer;">⬆️ Restore Backup <input type="file" id="restoreBackupInput" accept=".json" class="hidden" /></label>
+ </div>
+ </div>
+ </div>
+
+ <div class="card" id="hqDoorsConfigCard">
+ <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+ <div>
+ <h3>🚪 Live App Doors &amp; "Coming Soon" Switchboard</h3>
+ <p style="font-size:0.88rem;color:var(--text-sub);margin:0;">Open or pause any door across <strong>alongwithyou.app</strong> &amp; <strong>kidsDesk</strong> in 1 tap (stored in <code>global:hq_doors_config</code>). Closed doors show a calm Coming Soon screen with your custom note below.</p>
+ </div>
+ <span id="doorsLiveSummaryBadge" class="pill-tag green">8 of 8 Open</span>
+ </div>
+ <div class="grid-2" id="doorsSwitchGrid" style="margin-top:10px;"></div>
+ <div class="grid-2" style="margin-top:12px;align-items:end;">
+ <div>
+ <label for="hqKidsDeskUrlInput" style="margin-top:4px;">kidsDesk App Web Address</label>
+ <input type="url" id="hqKidsDeskUrlInput" value="https://kidsdesk.pages.dev" placeholder="https://kidsdesk.pages.dev" />
+ </div>
+ <div class="row" style="justify-content:flex-end;padding-bottom:2px;">
+ <button type="button" class="btn btn-sm" id="btnOpenAllDoors">✓ Set All 8 Open</button>
+ <button type="button" class="btn btn-gold btn-sm" id="btnSaveDoorsConfig">💾 Save Live Doors &amp; Notes</button>
  </div>
  </div>
  </div>
@@ -549,7 +587,7 @@
  <div class="grid-3">
  <div><label for="pgEmail">Recipient Email</label><input type="email" id="pgEmail" placeholder="family@email.com" /></div>
  <div><label for="pgCredits">Bonus Voice Credits</label><input type="number" id="pgCredits" value="300" min="0" /></div>
- <div><label for="pgBookSelect">Free Book or v24 Pass</label><select id="pgBookSelect"><option value="">— Optional Book or Pass —</option></select></div>
+ <div><label for="pgBookSelect">Free Book or v25 Pass</label><select id="pgBookSelect"><option value="">— Optional Book or Pass —</option></select></div>
  </div>
  <div class="row" style="margin-top:12px;">
  <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer;"><input type="checkbox" id="pgVip" style="width:20px;height:20px;min-height:20px;" /> Grant Full VIP Free Unlimited Access</label>
@@ -691,8 +729,8 @@
  <div class="card">
  <div class="row" style="justify-content:space-between;">
  <div>
- <h2>💬 Inbox — Questions, Sponsors, Free Access Requests &amp; Soil Gifts</h2>
- <p style="font-size:0.9rem;color:var(--text-sub);margin:0;">Every floating box inside withYou lands right here, color-coded by section: Questions &amp; Praise, Family Sponsorships, Free Access Requests ("We're Here for You"), and Dr. Dirt Soil &amp; Free Books gifts.</p>
+ <h2>💬 Inbox — trueStory Help Alerts, Questions, Sponsors &amp; Soil Gifts</h2>
+ <p style="font-size:0.9rem;color:var(--text-sub);margin:0;">Every Storyteller Photo/Tech Help tap inside trueStory and every Creator box inside withYou lands right here, color-coded for 1-tap reply, resolution, or free gift unlock.</p>
  </div>
  <button type="button" class="btn btn-sm btn-gold" id="btnAddManualTestimonial">+ Log Praise</button>
  </div>
@@ -752,7 +790,7 @@
  <div><label for="mpCode">Custom Code (Blank = Auto MEM/FAM/KID/CLR)</label><input type="text" id="mpCode" placeholder="Auto (or MAKUU-FREE)" /></div>
  </div>
  <div class="grid-3">
- <div><label for="mpBookSelect">Book or v24 Pass Unlocked</label><select id="mpBookSelect"></select></div>
+ <div><label for="mpBookSelect">Book or v25 Pass Unlocked</label><select id="mpBookSelect"></select></div>
  <div><label for="mpCredits">Bonus Voice Credits</label><input type="number" id="mpCredits" value="0" min="0" /></div>
  <div><label for="mpMaxUses">Max Redemptions (1 for Gift)</label><input type="number" id="mpMaxUses" value="1" min="1" /></div>
  </div>
@@ -808,7 +846,7 @@
  <h3>🔗 Trackable ?ref= Links &amp; Member Broadcast</h3>
  <div class="grid-3">
  <div><label for="lnkSlug">Campaign Tag</label><input type="text" id="lnkSlug" placeholder="tiktok-bio" /></div>
- <div><label for="lnkDoor">Landing Door</label><select id="lnkDoor"><option value="">All Three Doors</option><option value="books">Bookshelf</option><option value="drive">Drive</option><option value="companion">Companion</option></select></div>
+ <div><label for="lnkDoor">Landing Door</label><select id="lnkDoor"><option value="">All Three Doors</option><option value="books">Bookshelf</option><option value="truestory">trueStory Memory Book</option><option value="drive">Drive</option><option value="companion">Companion</option></select></div>
  <div style="display:flex;align-items:flex-end;"><button type="button" class="btn btn-gold btn-sm" id="btnCreateSmartLink" style="width:100%;">Create Link</button></div>
  </div>
  <div id="smartLinksList" style="margin-top:12px;"></div>
@@ -911,8 +949,25 @@
  let INBOX_FILTER = "all";
  let pendingCoverDataUrl = "";
 
+ const HQ_DOOR_META = [
+  { key: "books", icon: "📚", label: "Bookshelf Library", hint: "Front Door 1 • Bookshelf & Free Vault" },
+  { key: "drive", icon: "🧭", label: "Drive & Tour Guide", hint: "Front Door 2 • GPS, Weather & Small Talk" },
+  { key: "companion", icon: "💬", label: "Companion & Ask Dr. Dirt", hint: "Front Door 3 • 23 Packages & Orb" },
+  { key: "truestory", icon: "📖", label: "trueStory Memory Book", hint: "Guided Voice Biographer, ?story= & ?ask=" },
+  { key: "voice_studio", icon: "🎙️", label: "Voice Studio (Cloning)", hint: "Settings Voice Studio & 3 Free Samples" },
+  { key: "kidsdesk", icon: "🎨", label: "kidsDesk App Door", hint: "Cross-App Launch to kidsDesk" },
+  { key: "kidsdesk_paid_books", icon: "✨", label: "kidsDesk Paid Create-a-Book", hint: "$4.99 / $6.99 Illustrated & Comic Passes" },
+  { key: "kidsdesk_free_books", icon: "🌱", label: "kidsDesk Free Create-a-Book", hint: "Free Kids Story & Drawing Tier" }
+ ];
+
  let STATE = {
  walletGuard: {},
+ doorsConfig: {
+  drive: true, books: true, companion: true, voice_studio: true,
+  truestory: true, kidsdesk: true, kidsdesk_paid_books: true, kidsdesk_free_books: true,
+  kidsDeskUrl: "https://kidsdesk.pages.dev",
+  notes: {}
+ },
  books: { allBooks: [], customBooks: [], builtinBooks: [], appBanner: null },
  voiceRoles: { voices: [] },
  customers: [], inbox: [], sales: { orders: [], bestSellers: [] },
@@ -1025,7 +1080,19 @@
  /* Classify Inbox Messages cleanly across all 3 Floating Creator Boxes */
  function classifyInboxItem(m) {
  const k = String(m.kind || "").toLowerCase();
+ const cat = String(m.category || "").toLowerCase();
+ const door = String((m.context && m.context.door) || "").toLowerCase();
  const txt = String(m.text || "");
+ if (cat === "truestory_help" || k === "truestory_help" || k === "photo_help" || k === "tech_help" || (door === "truestory" && /\[trueStory/i.test(txt))) {
+  const isTech = k === "tech_help" || /\[trueStory\s+Tech\s+Help\]/i.test(txt);
+  return {
+   group: "truestory_help",
+   badge: isTech ? "🛠️ TRUESTORY TECH HELP" : "📸 TRUESTORY PHOTO HELP",
+   pillCls: "truestory",
+   rowCls: "is-truestory",
+   isTechHelp: isTech
+  };
+ }
  if (k === "soil_fund" || /Soil\s*&\s*Free\s*Books\s*Fund/i.test(txt)) {
  return { group: "soil_fund", badge: "🌱 SOIL & BOOKS GIFT", pillCls: "soil", rowCls: "is-soil" };
  }
@@ -1046,6 +1113,7 @@
  const fin = STATE.finances || {}; const mon = fin.currentMonth || {};
  const inbox = STATE.inbox || [];
  const unread = inbox.filter(function (m) { return m.status === "unread"; });
+ const unreadTrueStory = unread.filter(function (m) { return classifyInboxItem(m).group === "truestory_help"; }).length;
  const unreadSponsors = unread.filter(function (m) { const g = classifyInboxItem(m).group; return g === "sponsorship" || g === "soil_fund"; }).length;
  const unreadRequests = unread.filter(function (m) { return classifyInboxItem(m).group === "family_in_need"; }).length;
  const wg = STATE.walletGuard || {};
@@ -1053,12 +1121,14 @@
  const alertEl = document.getElementById("overviewAlertStrip");
  if (unread.length > 0) {
  const parts = [];
+ if (unreadTrueStory) parts.push("<strong>" + unreadTrueStory + " trueStory Help Alert" + (unreadTrueStory > 1 ? "s" : "") + "</strong>");
  if (unreadSponsors) parts.push("<strong>" + unreadSponsors + " new Sponsor / Soil Gift" + (unreadSponsors > 1 ? "s" : "") + "</strong>");
  if (unreadRequests) parts.push("<strong>" + unreadRequests + " Free Access Request" + (unreadRequests > 1 ? "s" : "") + " waiting</strong>");
- const otherCnt = unread.length - unreadSponsors - unreadRequests;
+ const otherCnt = unread.length - unreadTrueStory - unreadSponsors - unreadRequests;
  if (otherCnt > 0) parts.push("<strong>" + otherCnt + " new Question/Note" + (otherCnt > 1 ? "s" : "") + "</strong>");
  alertEl.innerHTML = '<div>🔔 You have ' + parts.join(" • ") + ' in your HQ Inbox!</div>' +
  '<div class="row">' +
+ (unreadTrueStory ? '<button type="button" class="btn btn-sm btn-gold" data-alert-inbox="truestory_help">📸 trueStory Alerts (' + unreadTrueStory + ')</button>' : '') +
  (unreadRequests ? '<button type="button" class="btn btn-sm btn-gold" data-alert-inbox="family_in_need">🙏 View Requests</button>' : '') +
  (unreadSponsors ? '<button type="button" class="btn btn-sm btn-green" data-alert-inbox="sponsorship">💛 View Sponsors</button>' : '') +
  '<button type="button" class="btn btn-sm" data-alert-inbox="unread">Open Unread (' + unread.length + ') &rarr;</button></div>';
@@ -1086,6 +1156,8 @@
  document.getElementById("appBannerText").value = ban.text || "";
  document.getElementById("appBannerEnabled").checked = Boolean(ban.enabled);
  if (ban.ctaTarget) document.getElementById("appBannerTarget").value = ban.ctaTarget;
+
+ renderDoorsSwitchboard();
 
  const groups = {};
  (STATE.links || []).forEach(function (l) { const g = l.group || "Links"; groups[g] = groups[g] || []; groups[g].push(l); });
@@ -1140,6 +1212,85 @@
  };
  await api("/api/hq/books", { method: "POST", json: { action: "save_banner_and_voices", appBanner: appBanner } });
  STATE.books.appBanner = appBanner; toast("Live app banner updated!");
+ });
+
+ function renderDoorsSwitchboard() {
+  const activeEl = document.activeElement;
+  if (activeEl && activeEl.closest && activeEl.closest("#hqDoorsConfigCard") && (activeEl.classList.contains("hq-door-note") || activeEl.id === "hqKidsDeskUrlInput")) {
+   return;
+  }
+  const cfg = (STATE.doorsConfig && typeof STATE.doorsConfig === "object") ? STATE.doorsConfig : {};
+  const notes = (cfg.notes && typeof cfg.notes === "object") ? cfg.notes : {};
+  let openCnt = 0;
+  document.getElementById("doorsSwitchGrid").innerHTML = HQ_DOOR_META.map(function (d) {
+   const isOpen = typeof cfg[d.key] === "boolean" ? cfg[d.key] : true;
+   if (isOpen) openCnt += 1;
+   const noteVal = notes[d.key] != null ? String(notes[d.key]) : "";
+   return '<div class="door-switch-card ' + (isOpen ? "" : "is-closed") + '" data-door-card="' + esc(d.key) + '">' +
+    '<div class="row" style="justify-content:space-between;align-items:flex-start;">' +
+    '<label style="display:flex;align-items:center;gap:10px;margin:0;cursor:pointer;color:var(--text-main);flex:1;">' +
+    '<input type="checkbox" class="hq-door-chk" data-door-key="' + esc(d.key) + '" ' + (isOpen ? "checked" : "") + ' style="width:22px;height:22px;min-height:22px;flex-shrink:0;" />' +
+    '<span><strong style="font-size:0.95rem;">' + esc(d.icon) + ' ' + esc(d.label) + '</strong>' +
+    '<span style="display:block;font-size:0.8rem;color:var(--text-sub);font-weight:600;">' + esc(d.hint) + '</span></span></label>' +
+    '<span class="pill-tag ' + (isOpen ? "green" : "truestory") + '" data-door-pill="' + esc(d.key) + '">' + (isOpen ? "OPEN LIVE" : "COMING SOON") + '</span>' +
+    '</div>' +
+    '<input type="text" class="hq-door-note" data-door-note="' + esc(d.key) + '" value="' + esc(noteVal) + '" maxlength="260" placeholder="Optional custom Coming Soon message if paused..." style="margin-top:8px;min-height:38px;padding:7px 11px;" />' +
+    '</div>';
+  }).join("");
+  document.getElementById("hqKidsDeskUrlInput").value = cfg.kidsDeskUrl || "https://kidsdesk.pages.dev";
+  const sumBadge = document.getElementById("doorsLiveSummaryBadge");
+  if (sumBadge) {
+   const closedCnt = HQ_DOOR_META.length - openCnt;
+   sumBadge.textContent = closedCnt === 0 ? "All 8 Doors Open" : (openCnt + " Open • " + closedCnt + " Coming Soon");
+   sumBadge.className = "pill-tag " + (closedCnt === 0 ? "green" : "truestory");
+  }
+ }
+
+ document.getElementById("doorsSwitchGrid").addEventListener("change", function (e) {
+  const chk = e.target.closest(".hq-door-chk");
+  if (!chk) return;
+  const key = chk.dataset.doorKey;
+  const card = chk.closest("[data-door-card]");
+  const pill = card && card.querySelector("[data-door-pill]");
+  if (card) card.classList.toggle("is-closed", !chk.checked);
+  if (pill) {
+   pill.textContent = chk.checked ? "OPEN LIVE" : "COMING SOON";
+   pill.className = "pill-tag " + (chk.checked ? "green" : "truestory");
+  }
+  const allChks = document.querySelectorAll("#doorsSwitchGrid .hq-door-chk");
+  let openCnt = 0;
+  allChks.forEach(function (c) { if (c.checked) openCnt += 1; });
+  const closedCnt = HQ_DOOR_META.length - openCnt;
+  const sumBadge = document.getElementById("doorsLiveSummaryBadge");
+  if (sumBadge) {
+   sumBadge.textContent = closedCnt === 0 ? "All 8 Doors Open" : (openCnt + " Open • " + closedCnt + " Coming Soon");
+   sumBadge.className = "pill-tag " + (closedCnt === 0 ? "green" : "truestory");
+  }
+ });
+
+ async function saveHqDoorsFromDom() {
+  const nextCfg = {
+   kidsDeskUrl: document.getElementById("hqKidsDeskUrlInput").value.trim() || "https://kidsdesk.pages.dev",
+   notes: {}
+  };
+  document.querySelectorAll("#doorsSwitchGrid .hq-door-chk").forEach(function (chk) {
+   nextCfg[chk.dataset.doorKey] = Boolean(chk.checked);
+  });
+  document.querySelectorAll("#doorsSwitchGrid .hq-door-note").forEach(function (inp) {
+   nextCfg.notes[inp.dataset.doorNote] = inp.value.trim();
+  });
+  const res = await api("/api/hq/doors-config", { method: "POST", json: { doorsConfig: nextCfg } });
+  const data = await res.json();
+  if (!res.ok) return toast(data.error || "Could not save doors switchboard");
+  STATE.doorsConfig = data.doorsConfig;
+  renderDoorsSwitchboard();
+  toast("Live App Doors & Coming Soon notes updated!");
+ }
+
+ document.getElementById("btnSaveDoorsConfig").addEventListener("click", saveHqDoorsFromDom);
+ document.getElementById("btnOpenAllDoors").addEventListener("click", async function () {
+  document.querySelectorAll("#doorsSwitchGrid .hq-door-chk").forEach(function (chk) { chk.checked = true; });
+  await saveHqDoorsFromDom();
  });
 
  function clearLinkEditor() {
@@ -1238,7 +1389,7 @@
  '<div class="stat-card"><div class="stat-lbl">Active Listeners (15m)</div><div class="stat-val">' + actCnt + '</div><div class="stat-sub">' + np.length + ' recent play events</div></div>' +
  '<div class="stat-card"><div class="stat-lbl">Today Visits</div><div class="stat-val">' + (dm.guestVisits || pb.length || 0) + '</div><div class="stat-sub">' + esc(refs) + '</div></div>' +
  '<div class="stat-card"><div class="stat-lbl">$0 Cached Plays</div><div class="stat-val">' + (dm.cachedPlays || 0) + '</div><div class="stat-sub">' + (dm.livePaidPlays || 0) + ' live synthesis plays</div></div>' +
- '<div class="stat-card"><div class="stat-lbl">Doors Opened Today</div><div class="stat-val">' + totalDoors + '</div><div class="stat-sub">Books ' + (tabsObj.books || 0) + ' • Drive ' + (tabsObj.drive || 0) + ' • Comp ' + (tabsObj.companion || 0) + '</div></div>';
+ '<div class="stat-card"><div class="stat-lbl">Doors Opened Today</div><div class="stat-val">' + totalDoors + '</div><div class="stat-sub">Books ' + (tabsObj.books || 0) + ' • Story ' + (tabsObj.truestory || 0) + ' • Drive ' + (tabsObj.drive || 0) + ' • Comp ' + (tabsObj.companion || 0) + '</div></div>';
 
  document.getElementById("nowPlayingList").innerHTML = np.length ? np.map(function (x) {
  return '<div class="item-row">' +
@@ -1258,7 +1409,7 @@
 
  /* CUSTOMERS */
  function bookOptionsHtml() {
- return '<optgroup label="✨ v24 Memory Book, Kids Art Desk &amp; Family Passes">' +
+ return '<optgroup label="✨ v25 trueStory Memory Book, Kids Art Desk &amp; Family Passes">' +
  '<option value="memory-book-pass">📖 Guided Life Voice Memory Book Pass ($34.99 Value)</option>' +
  '<option value="family-creator-bundle">🎁 Family Creator Bundle — 1 Memory + 3 Kids Passes ($42.99 Value)</option>' +
  '<option value="kids-book-pass">🎨 Illustrated Kids Book or Comic Pass ($4.99 • +12 Images)</option>' +
@@ -1277,24 +1428,32 @@
  '</optgroup>';
  }
  function renderCustomers() {
- const opts = '<option value="">— Gift Any v24 Pass, Book or Bundle ($0) —</option>' + bookOptionsHtml();
+ const opts = '<option value="">— Gift Any v25 Pass, Book or Bundle ($0) —</option>' + bookOptionsHtml();
  document.getElementById("pgBookSelect").innerHTML = opts;
  const q = (document.getElementById("custSearchInput").value || "").trim().toLowerCase();
  const list = (STATE.customers || []).filter(function (c) { return !q || c.email.toLowerCase().includes(q) || String(c.name || "").toLowerCase().includes(q); });
  document.getElementById("customersList").innerHTML = list.length ? list.map(function (c) {
+ const boundCnt = Number(c.boundMemoirTokensCount || 0);
+ const addonCnt = Number(c.memoryBookAddonPacks || 0);
+ const memBooks = Array.isArray(c.memoryBooks) ? c.memoryBooks : [];
  return '<div class="card" data-cust-card="' + esc(c.email) + '">' +
  '<div class="row" style="justify-content:space-between;">' +
  '<div><h3 style="margin:0;">' + esc(c.name) + ' <span style="font-size:0.9rem;color:var(--text-sub);font-family:sans-serif;">(' + esc(c.email) + ')</span></h3>' +
  '<div style="font-size:0.86rem;color:var(--text-sub);margin-top:5px;">' +
  'Plan: <strong style="color:var(--gold-bright);">' + esc(c.activePlanLabel || c.activePlan) + '</strong> • Voice Credits: <strong style="color:var(--green-ok);">' + c.minutesBalance + '</strong> • ' +
- 'Memory Passes: <strong>' + (c.memoryBookPasses || 0) + '</strong> • Kids/Coloring Passes: <strong>' + ((c.kidsBookPasses || 0) + (c.kidsTwinColoringPasses || 0)) + '</strong> (🎨 ' + (c.bonusKidsImageCredits || 0) + ' imgs) • ' +
- 'Unlocked Books: <strong>' + (c.purchasedBooks || []).length + '</strong> • Trial Samples: ' + c.trialSamplesUsed + '/3 • AI Stories: ' + c.aiStoriesSavedCount + ' (+' + (c.extraAiStorySlots || 0) + ' bonus) • Phones: ' + (c.devices || []).length +
+ 'Memory Passes: <strong style="color:var(--gold-bright);">' + (c.memoryBookPasses || 0) + '</strong>' + (boundCnt > 0 ? ' <span style="font-size:0.8rem;">(' + boundCnt + ' bound)</span>' : '') +
+ ' • +15 Ch. Add-Ons: <strong style="color:var(--gold-bright);">' + addonCnt + '</strong>' + (addonCnt > 0 ? ' <span style="font-size:0.8rem;">(+' + (addonCnt * 15) + ' ch/vid)</span>' : '') +
+ ' • Memory Books: <strong>' + (c.memoryBooksCount || memBooks.length || 0) + '</strong> • ' +
+ 'Kids/Coloring Passes: <strong>' + ((c.kidsBookPasses || 0) + (c.kidsTwinColoringPasses || 0) + (c.kidsDrawnBookPasses || 0)) + '</strong> (🎨 ' + (c.bonusKidsImageCredits || 0) + ' imgs) • ' +
+ 'Unlocked Books: <strong>' + (c.purchasedBooks || []).length + '</strong> • Trial Samples: ' + c.trialSamplesUsed + '/3 • Phones: ' + (c.devices || []).length +
  '</div></div>' +
  '<div class="row">' + (c.isVip ? '<span class="pill-tag green">👑 VIP FREE</span>' : '') + (c.isMilitary ? '<span class="pill-tag">🎖️ 50% MILITARY</span>' : '') + '</div></div>' +
  '<div class="row" style="margin-top:12px;">' +
  '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="100">+100 Voice Credits</button>' +
  '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="300">+300 Voice Credits</button>' +
- '<button type="button" class="btn btn-sm btn-green" data-cact="add_credits" data-val="600">+600 Voice Credits</button>' +
+ '<button type="button" class="btn btn-sm btn-gold" data-cact="grant_memory_pass">📖 +1 Memory Pass</button>' +
+ '<button type="button" class="btn btn-sm btn-gold" data-cact="grant_memory_addon">➕ +15 Ch. Add-On</button>' +
+ (boundCnt > 0 ? '<button type="button" class="btn btn-sm" data-cact="release_memoir_bindings" title="Free up bound pass slots if customer tested on a sample book">🔓 Unbind Pass (' + boundCnt + ')</button>' : '') +
  '<button type="button" class="btn btn-sm" data-cact="toggle_vip" data-val="' + (!c.isVip) + '">' + (c.isVip ? "Remove VIP" : "👑 Grant VIP Free") + '</button>' +
  '<button type="button" class="btn btn-sm" data-cact="toggle_military" data-val="' + (!c.isMilitary) + '">' + (c.isMilitary ? "Remove Military" : "🎖️ Grant 50% Military") + '</button>' +
  '<button type="button" class="btn btn-sm" data-cact="reset_quotas" data-val="all">🔄 Reset Samples/Phones</button></div>' +
@@ -1309,14 +1468,22 @@
  '<option value="annual-family" ' + ((c.planSelectorValue === "annual-family" || c.activePlan === "annual-family") ? "selected" : "") + '>Family Annual Pass (600/mo drip)</option>' +
  '<option value="annual-pro" ' + ((c.planSelectorValue === "annual-pro" || c.activePlan === "annual-pro") ? "selected" : "") + '>Pro Annual Pass (1,200/mo drip)</option>' +
  '</select><button type="button" class="btn btn-sm" data-cact="set_plan">Set Plan</button></div></div>' +
- ((c.personalBooks && c.personalBooks.length) ? '<div style="margin-top:12px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">📕 Customer Uploaded / AI Books (' + c.personalBooks.length + '):</div><div class="row">' + c.personalBooks.map(function (pb) {
- return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(pb.title) + ' (' + pb.pageCount + 'p)</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_book" data-bk="' + esc(pb.id) + '">🗑️ Delete</button></span>';
+ (memBooks.length ? '<div style="margin-top:12px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">📖 Customer trueStory Memory Books (' + memBooks.length + '):</div><div class="row">' + memBooks.map(function (mb) {
+  const paceBadge = mb.paceMode === "memory_care" ? "Gentle Memory-Care" : (mb.paceMode === "sharp" ? "Sharp" : "Gentle");
+  const sUrl = (mb.shareToken && mb.shareToken !== "local") ? ("https://alongwithyou.app/?story=" + encodeURIComponent(mb.shareToken)) : "";
+  return '<span class="item-row row" style="padding:7px 11px;margin:0;">' +
+   '<span style="font-size:0.86rem;"><strong>' + esc(mb.title) + '</strong> (' + mb.storyCount + ' stories' + (mb.compiledPageCount ? ' • ' + mb.compiledPageCount + 'p' : '') + ' • ' + paceBadge + (mb.hasFullPass ? ' • ✓ Full Pass' : ' • Trial') + ')</span>' +
+   (sUrl ? '<button type="button" class="btn btn-sm" data-copy-cust-link="' + esc(sUrl) + '">📋 Story Link</button>' : '') +
+   '</span>';
+ }).join("") + '</div></div>' : '') +
+ ((c.personalBooks && c.personalBooks.length) ? '<div style="margin-top:12px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">📕 Customer Uploaded / AI / Saved Books (' + c.personalBooks.length + '):</div><div class="row">' + c.personalBooks.map(function (pb) {
+ return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(pb.title) + ' (' + pb.pageCount + (pb.isMemoryBook ? 'p/stories' : 'p') + ')</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_book" data-bk="' + esc(pb.id) + '">🗑️ Delete</button></span>';
  }).join("") + '</div></div>' : '') +
  ((c.customVoices && c.customVoices.length) ? '<div style="margin-top:10px;"><div style="font-size:0.84rem;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">🎙️ Customer Cloned Voices:</div><div class="row">' + c.customVoices.map(function (cv) {
  return '<span class="item-row row" style="padding:7px 11px;margin:0;"><span style="font-size:0.86rem;">' + esc(cv.name) + '</span><button type="button" class="btn btn-sm btn-red" data-cact="delete_customer_voice" data-vid="' + esc(cv.id) + '">× Delete</button></span>';
  }).join("") + '</div></div>' : '') +
  '</div>';
- }).join("") : '<div class="card" style="color:var(--text-sub);">No signed-up accounts match yet. Use "🎁 Gift by Email" above to pre-grant free v24 Passes, books, Voice Credits, or Sponsored VIP to any email address before they even sign up!</div>';
+ }).join("") : '<div class="card" style="color:var(--text-sub);">No signed-up accounts match yet. Use "🎁 Gift by Email" above to pre-grant free v25 Passes, books, Voice Credits, or Sponsored VIP to any email address before they even sign up!</div>';
  }
 
  document.getElementById("btnTogglePreGrant").addEventListener("click", function () { document.getElementById("preGrantBox").classList.toggle("hidden"); });
@@ -1334,9 +1501,20 @@
  toast(data.message || data.summary || "Gift saved!"); bootAll();
  });
  document.getElementById("customersList").addEventListener("click", async function (e) {
+ const cpBtn = e.target.closest("[data-copy-cust-link]");
+ if (cpBtn) {
+  if (navigator.clipboard) navigator.clipboard.writeText(cpBtn.dataset.copyCustLink).catch(function () {});
+  toast("Storyteller link copied!");
+  return;
+ }
  const btn = e.target.closest("[data-cact]"); if (!btn) return;
  const card = btn.closest("[data-cust-card]"); const email = card.dataset.custCard; const action = btn.dataset.cact; const payload = { email: email, action: action };
  if (action === "add_credits") payload.credits = Number(btn.dataset.val);
+ if (action === "grant_memory_pass") payload.count = 1;
+ if (action === "grant_memory_addon") payload.count = 1;
+ if (action === "release_memoir_bindings") {
+  if (!confirm("Free up bound Memory Book pass slots for " + email + " so they can bind their pass to another book?")) return;
+ }
  if (action === "toggle_vip") payload.isVip = btn.dataset.val === "true";
  if (action === "toggle_military") payload.isMilitary = btn.dataset.val === "true";
  if (action === "reset_quotas") payload.which = "all";
@@ -1723,16 +1901,17 @@
  const badge = document.getElementById("inboxUnreadBadge");
  badge.textContent = String(unread); badge.classList.toggle("hidden", unread === 0);
 
- const counts = { all: all.length, unread: unread, sponsorship: 0, soil_fund: 0, family_in_need: 0, pronunciation: 0, questions: 0, issues: 0 };
+ const counts = { all: all.length, unread: unread, truestory_help: 0, sponsorship: 0, soil_fund: 0, family_in_need: 0, pronunciation: 0, questions: 0, issues: 0 };
  all.forEach(function (m) { const g = classifyInboxItem(m).group; counts[g] = (counts[g] || 0) + 1; });
 
  const filters = [
  { id: "all", label: "All (" + counts.all + ")" },
  { id: "unread", label: "🔔 Unread (" + counts.unread + ")" },
+ { id: "truestory_help", label: "📸 trueStory Help Alerts (" + counts.truestory_help + ")" },
  { id: "sponsorship", label: "🤝 Sponsors (" + counts.sponsorship + ")" },
  { id: "soil_fund", label: "🌱 Soil & Books (" + counts.soil_fund + ")" },
  { id: "family_in_need", label: "🙏 Free Access Requests (" + counts.family_in_need + ")" },
-      { id: "pronunciation", label: "🗣️ Pronunciations (" + counts.pronunciation + ")" },
+ { id: "pronunciation", label: "🗣️ Pronunciations (" + counts.pronunciation + ")" },
  { id: "questions", label: "💬 Questions & Praise (" + counts.questions + ")" },
  { id: "issues", label: "🛠️ Issues (" + counts.issues + ")" }
  ];
@@ -1746,36 +1925,43 @@
  return classifyInboxItem(m).group === INBOX_FILTER;
  });
 
- const giftOpts = '<option value="">— Optional Free v24 Pass or Book Gift —</option>' + bookOptionsHtml();
+ const giftOpts = '<option value="">— Optional Free v25 Pass or Book Gift —</option>' + bookOptionsHtml();
  document.getElementById("inboxList").innerHTML = filtered.length ? filtered.map(function (m) {
  const cls = classifyInboxItem(m);
  const isNeed = cls.group === "family_in_need";
-      const isPron = cls.group === "pronunciation";
-      const pronMatch = isPron ? String(m.text || "").match(/"([^"]+)"\s*(?:→|->)\s*"([^"]+)"/) : null;
-      const pWord = m.approvedWord || (pronMatch ? pronMatch[1] : "");
-      const pPhon = m.approvedPhonetic || (pronMatch ? pronMatch[2] : "");
+ const isTrueStory = cls.group === "truestory_help";
+ const isPron = cls.group === "pronunciation";
+ const pronMatch = isPron ? String(m.text || "").match(/"([^"]+)"\s*(?:→|->)\s*"([^"]+)"/) : null;
+ const pWord = m.approvedWord || (pronMatch ? pronMatch[1] : "");
+ const pPhon = m.approvedPhonetic || (pronMatch ? pronMatch[2] : "");
+ const tsToken = (isTrueStory && m.context && m.context.shareToken && m.context.shareToken !== "local") ? String(m.context.shareToken) : "";
+ const tsStoryUrl = tsToken ? ("https://alongwithyou.app/?story=" + encodeURIComponent(tsToken)) : "";
  return '<div class="card item-row ' + cls.rowCls + '" data-msg-id="' + esc(m.id) + '" data-msg-email="' + esc(m.fromEmail || "") + '">' +
  '<div class="row" style="justify-content:space-between;">' +
  '<div class="row"><strong>' + esc(m.fromName || "Visitor") + '</strong> ' +
- (m.fromEmail ? '<span style="color:var(--text-sub);font-size:0.88rem;">(' + esc(m.fromEmail) + ')</span>' : '') +
+ (m.fromEmail ? '<span style="color:var(--text-sub);font-size:0.88rem;">(Organizer: ' + esc(m.fromEmail) + ')</span>' : '') +
  '<span class="pill-tag ' + cls.pillCls + '">' + cls.badge + '</span>' +
- (m.status === "unread" ? '<span class="pill-tag red">NEW</span>' : '') +
+ (m.status === "unread" ? '<span class="pill-tag red">NEW</span>' : (m.status === "resolved" ? '<span class="pill-tag green">✓ RESOLVED</span>' : '')) +
  (m.featuredOnWatch ? '<span class="pill-tag green">★ On /watch</span>' : '') +
  '</div><span style="font-size:0.82rem;color:var(--text-sub);">' + fmtTime(m.createdAt) + '</span></div>' +
  '<p style="margin:12px 0;font-size:1rem;font-weight:600;">“' + esc(m.text) + '”</p>' +
- '<div style="font-size:0.83rem;color:var(--text-sub);">Door: ' + esc((m.context && m.context.door) || "app") + ' • Book: ' + esc((m.context && m.context.book) || "—") + ' • Device: ' + esc((m.context && m.context.device) || "Mobile") + '</div>' +
+ '<div class="row" style="justify-content:space-between;font-size:0.83rem;color:var(--text-sub);">' +
+ '<span>Door: <strong>' + esc((m.context && m.context.door) || "app") + '</strong> • Chapter / Book: <strong>' + esc((m.context && m.context.book) || "—") + '</strong> • Device: ' + esc((m.context && m.context.device) || "Mobile") + '</span>' +
+ (tsStoryUrl ? '<button type="button" class="btn btn-sm" data-copy-ts-url="' + esc(tsStoryUrl) + '">📋 Copy Story Link</button>' : '') +
+ '</div>' +
  ((m.replies && m.replies.length) ? m.replies.map(function (r) {
  return '<div class="item-row" style="margin-top:10px;border-left:4px solid var(--gold);"><small style="color:var(--gold-bright);font-weight:800;">Your Reply (' + fmtTime(r.at) + '):</small><div style="font-size:0.9rem;margin-top:2px;">' + esc(r.text) + (r.vipGranted ? " (👑 Sponsored VIP Unlocked!)" : "") + (r.giftCredits ? " (+" + r.giftCredits + " Voice Credits)" : "") + (r.giftBookId ? " (+Book: " + esc(r.giftBookId) + ")" : "") + '</div></div>';
  }).join("") : '') +
  (isPron ? '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap;"><input type="text" class="pron-word-inp" value="' + esc(pWord) + '" placeholder="Street / Town" style="flex:1;min-width:130px;" /><input type="text" class="pron-phon-inp" value="' + esc(pPhon) + '" placeholder="Spell how it sounds..." style="flex:1;min-width:140px;" /><button type="button" class="btn btn-green btn-sm" data-mact="approve_pronunciation">' + (m.pronApproved ? "✓ Live Nationally (Update)" : "✅ 1-Tap Approve Pronunciation Live") + '</button></div>' : '') + '<div class="grid-3" style="margin-top:12px;">' +
- '<input type="text" class="msg-reply-inp" placeholder="' + (isNeed ? "We're right here for you — unlocked your sponsored access!" : "Write warm reply or thank-you...") + '" />' +
+ '<input type="text" class="msg-reply-inp" placeholder="' + (isNeed ? "We're right here for you — unlocked your sponsored access!" : (isTrueStory ? "Optional note to family organizer (e.g. Photo added to chapter!)..." : "Write warm reply or thank-you...")) + '" />' +
  '<select class="msg-gift-credits"><option value="0">No Voice Credits Gift</option><option value="100">+100 Free Voice Credits</option><option value="300">+300 Free Voice Credits</option><option value="600">+600 Free Voice Credits</option></select>' +
  '<select class="msg-gift-book">' + giftOpts + '</select></div>' +
  '<div class="row" style="margin-top:10px;">' +
+ (isTrueStory && m.status !== "resolved" ? '<button type="button" class="btn btn-green btn-sm" data-mact="resolve_truestory_help">✅ Resolve Help Alert</button>' : '') +
  '<button type="button" class="btn btn-gold btn-sm" data-mact="reply_and_gift">✉️ Send Reply &amp; Gift</button>' +
  (isNeed && m.fromEmail ? '<button type="button" class="btn btn-green btn-sm" data-mact="grant_sponsored_vip">👑 1-Tap Grant Free Sponsored VIP</button>' : '') +
  (m.status === "unread" ? '<button type="button" class="btn btn-sm" data-mact="mark_read">✓ Mark Read</button>' : '') +
- '<button type="button" class="btn btn-sm" data-mact="toggle_watch_praise">' + (m.featuredOnWatch ? "Remove /watch" : "★ Feature on /watch") + '</button>' +
+ (!isTrueStory ? '<button type="button" class="btn btn-sm" data-mact="toggle_watch_praise">' + (m.featuredOnWatch ? "Remove /watch" : "★ Feature on /watch") + '</button>' : '') +
  '<button type="button" class="btn btn-sm btn-red" data-mact="delete">Delete</button></div></div>';
  }).join("") : '<div class="card" style="color:var(--text-sub);">No messages in this filter right now. All Questions, Sponsorship thank-yous, Free Access requests, and Soil &amp; Book gifts show up right here!</div>';
  }
@@ -1790,8 +1976,26 @@
  document.getElementById("manualTestimonialBox").classList.add("hidden"); renderInbox(); renderOverview(); toast("Featured on /watch!");
  });
  document.getElementById("inboxList").addEventListener("click", async function (e) {
+ const cpTs = e.target.closest("[data-copy-ts-url]");
+ if (cpTs) {
+  if (navigator.clipboard) navigator.clipboard.writeText(cpTs.dataset.copyTsUrl).catch(function () {});
+  toast("Storyteller link copied!");
+  return;
+ }
  const btn = e.target.closest("[data-mact]"); if (!btn) return;
  const card = btn.closest("[data-msg-id]"); const act = btn.dataset.mact;
+ if (act === "resolve_truestory_help") {
+  const replyInp = card.querySelector(".msg-reply-inp");
+  const optNote = (replyInp && replyInp.value.trim()) || "";
+  const resTs = await (await api("/api/hq/inbox", { method: "POST", json: { id: card.dataset.msgId, action: "resolve_truestory_help", replyText: optNote } })).json();
+  if (resTs.items) {
+   STATE.inbox = resTs.items;
+   renderInbox();
+   renderOverview();
+   toast("✅ trueStory Help Alert resolved & synced to Memory Book!");
+  }
+  return;
+ }
  if (act === "approve_pronunciation") {
       const wEl = card.querySelector(".pron-word-inp");
       const pEl = card.querySelector(".pron-phon-inp");
@@ -2039,11 +2243,19 @@
  const pr = e.target.closest("[data-print-flyer]");
  if (pr) {
  toast("Loading crisp QR code for print...");
+ const passCodeUpper = String(pr.dataset.printFlyer || "").toUpperCase();
+ const isMemGift = passCodeUpper.startsWith("MEM-") || passCodeUpper.startsWith("FAM-");
+ const isKidGift = passCodeUpper.startsWith("KID-") || passCodeUpper.startsWith("CLR-");
+ const flyerDesc = isMemGift
+  ? 'Point your phone camera at the QR code below to unlock your <strong>Guided Voice Memory Book Gift Pass</strong> at <strong>alongwithyou.app</strong> — zero password needed to begin!'
+  : (isKidGift
+   ? 'Point your phone camera at the QR code below to unlock your <strong>Kids Create-a-Book &amp; Comic Gift Pass</strong>!'
+   : 'Point your phone camera at the QR code below to open your free illustrated Dr. Dirt storybook read aloud at <strong>alongwithyou.app</strong>!');
  const area = document.getElementById("printableFlyerArea"); area.classList.remove("hidden");
  area.innerHTML = '<div style="border:4px solid #134e2a;border-radius:24px;padding:36px;max-width:640px;margin:0 auto;font-family:Georgia,serif;">' +
  '<div style="font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#134e2a;font-weight:bold;">Dr. Dirt &amp; withYou • Hawaiʻi</div>' +
  '<h1 style="color:#134e2a;font-size:34px;margin:14px 0;">' + esc(pr.dataset.title) + '</h1>' +
- '<p style="font-size:18px;color:#222;margin-bottom:24px;">Point your phone camera at the QR code below to open your free illustrated Dr. Dirt storybook read aloud at <strong>alongwithyou.app</strong>!</p>' +
+ '<p style="font-size:18px;color:#222;margin-bottom:24px;">' + flyerDesc + '</p>' +
  '<img id="flyerQrImgEl" src="' + esc(pr.dataset.qr) + '" alt="QR Code" style="width:260px;height:260px;border:2px solid #d6ab50;padding:10px;border-radius:16px;" />' +
  '<p style="font-size:16px;margin-top:18px;font-family:sans-serif;color:#111;">Pass Code: <strong>' + esc(pr.dataset.printFlyer) + '</strong></p>' +
  '<p style="font-size:13px;color:#444;font-family:sans-serif;">' + esc(pr.dataset.url) + '</p></div>';

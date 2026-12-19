@@ -1,10 +1,13 @@
-// === WITHYOU-HQ | v24-COMPLETE-SYNC | DEC 15, 2026 ===
+// === WITHYOU-HQ | v25-TRUESTORY-DOORS-SYNC | DEC 18, 2026 ===
 /**
  * withYou HQ — Master Command Center & Public Commercials Showcase (_worker.js)
  * Repo: Drdirtjosh/withYou-hq | Live: https://withyou-hq.pages.dev | Showcase: /watch
  * Shared Database: env.WITHYOU_KV | Shared Audio & Media Vault: env.WITHYOU_AUDIO (R2)
  *
- * Synced 1-to-1 with withYou v24 Final:
+ * Synced 1-to-1 with withYou & trueStory v25+:
+ * - Live 8-Door Switchboard & Coming Soon Notes (global:hq_doors_config: drive, books, companion, voice_studio, truestory, kidsdesk, kidsdesk_paid_books, kidsdesk_free_books + kidsDeskUrl)
+ * - Dedicated trueStory Help Alerts Inbox Filter & 2-Way memoir:share:<token> Resolution Sync
+ * - Customer Concierge memoryBookPasses, memoryBookAddonPacks (+15 Ch.), boundMemoirTokens & Active Memory Books Controls
  * - Strict Dr. Dirt Voice Lock (ONLY Dr. Dirt books, The Last Gardener, Borrowed Cheer, The Raven & When Winter Had Teeth ["An AI Story"])
  * - Word-Highlight Timing Pre-Cacher (/with-timestamps -> .mp3 + .mp3.align.json in tts/v4-book-hd/ & tts/v4-verse-hd/)
  * - Sponsorship, Soil & Free Books Fund, and Free Access Request ("We're Here for You") Inbox + 1-Tap Sponsored VIP Grant
@@ -59,6 +62,65 @@ const HQ_DOCK_CHECKLIST_KEY = "global:hq_dock_checklist";
 const HQ_NOW_PLAYING_KEY = "hq:now_playing";
 const HQ_PASSERSBY_KEY = "hq:passersby";
 const HQ_SALES_LOG_KEY = "hq:sales_log";
+const HQ_DOORS_CONFIG_KEY = "global:hq_doors_config";
+const HQ_DOOR_KEYS = [
+ "drive", "books", "companion", "voice_studio",
+ "truestory", "kidsdesk", "kidsdesk_paid_books", "kidsdesk_free_books"
+];
+const DEFAULT_HQ_DOORS_CONFIG = {
+ drive: true,
+ books: true,
+ companion: true,
+ voice_studio: true,
+ truestory: true,
+ kidsdesk: true,
+ kidsdesk_paid_books: true,
+ kidsdesk_free_books: true,
+ kidsDeskUrl: "https://kidsdesk.pages.dev",
+ notes: {
+  drive: "", books: "", companion: "", voice_studio: "",
+  truestory: "", kidsdesk: "", kidsdesk_paid_books: "", kidsdesk_free_books: ""
+ },
+ updatedAt: 0
+};
+
+function normalizeHqDoorsConfig(raw) {
+ const s = (raw && typeof raw === "object") ? raw : {};
+ const notesSrc = (s.notes && typeof s.notes === "object") ? s.notes : {};
+ const out = {
+  kidsDeskUrl: String(s.kidsDeskUrl || DEFAULT_HQ_DOORS_CONFIG.kidsDeskUrl).trim().slice(0, 260) || DEFAULT_HQ_DOORS_CONFIG.kidsDeskUrl,
+  notes: {},
+  updatedAt: Number(s.updatedAt || 0) || 0
+ };
+ if (out.kidsDeskUrl && !/^https?:\/\//i.test(out.kidsDeskUrl) && !out.kidsDeskUrl.startsWith("/")) {
+  out.kidsDeskUrl = "https://" + out.kidsDeskUrl;
+ }
+ for (const k of HQ_DOOR_KEYS) {
+  out[k] = typeof s[k] === "boolean" ? s[k] : DEFAULT_HQ_DOORS_CONFIG[k];
+  out.notes[k] = String(notesSrc[k] != null ? notesSrc[k] : "").trim().slice(0, 260);
+ }
+ return out;
+}
+
+async function getHqDoorsConfig(env) {
+ if (!env.WITHYOU_KV) return normalizeHqDoorsConfig(null);
+ const raw = await getKvJson(env, HQ_DOORS_CONFIG_KEY, null);
+ return normalizeHqDoorsConfig(raw);
+}
+
+async function handleHqDoorsConfigSave(request, env) {
+ if (!env.WITHYOU_KV) return jsonResponse({ error: "WITHYOU_KV not bound." }, 503);
+ const body = await safeJson(request, {});
+ const current = await getHqDoorsConfig(env);
+ const incoming = (body && body.doorsConfig && typeof body.doorsConfig === "object") ? body.doorsConfig : body;
+ const mergedRaw = Object.assign({}, current, incoming || {}, {
+  notes: Object.assign({}, current.notes || {}, (incoming && incoming.notes && typeof incoming.notes === "object") ? incoming.notes : {}),
+  updatedAt: Date.now()
+ });
+ const normalized = normalizeHqDoorsConfig(mergedRaw);
+ await putKvJson(env, HQ_DOORS_CONFIG_KEY, normalized);
+ return jsonResponse({ ok: true, doorsConfig: normalized });
+}
 
 const MODEL_FALLBACK_CHAIN = [
  "gemini-2.5-flash",
@@ -1617,15 +1679,18 @@ async function listAllCustomers(env, search = "") {
  ].map(x => String(x || "").trim()).filter(Boolean));
  const rawPersonalBooks = Array.isArray(p.personalBooks) ? p.personalBooks : [];
  const rawMemoryBooks = Array.isArray(p.memoryBooks) ? p.memoryBooks : [];
+ const activeMemoryBooks = rawMemoryBooks.filter(mb => mb && mb.id && !delBooksSet.has(String(mb.id).trim()));
+ const memoryBookIdSet = new Set(activeMemoryBooks.map(mb => String(mb.id).trim()));
  const seenBookIds = new Set();
  const personalBooks = [];
- for (const bk of rawPersonalBooks.concat(rawMemoryBooks)) {
+ for (const bk of rawPersonalBooks.concat(activeMemoryBooks)) {
   if (!bk || !bk.id) continue;
   const bid = String(bk.id).trim();
   if (!bid || delBooksSet.has(bid) || seenBookIds.has(bid)) continue;
   seenBookIds.add(bid);
   personalBooks.push(bk);
  }
+ const boundMemoirTokens = (Array.isArray(p.boundMemoirTokens) ? p.boundMemoirTokens : []).map(x => String(x || "").trim()).filter(Boolean).slice(0, 50);
  const customVoices = (Array.isArray(p.customVoices) ? p.customVoices : []).filter(v => v && v.id && !delVoicesSet.has(String(v.id).trim()));
  const devices = Array.isArray(rec.devices) ? rec.devices : (Array.isArray(p.registeredDevices) ? p.registeredDevices : []);
  const annualPass = (p.annualPass && typeof p.annualPass === "object" && p.annualPass.tier) ? p.annualPass : null;
@@ -1651,8 +1716,23 @@ async function listAllCustomers(env, search = "") {
  annualPass,
  minutesBalance: Number(p.minutesBalance || 0),
  memoryBookPasses: Number(p.memoryBookPasses || 0),
+ memoryBookAddonPacks: Number(p.memoryBookAddonPacks || 0),
+ boundMemoirTokensCount: boundMemoirTokens.length,
+ boundMemoirTokens,
+ memoryBooksCount: activeMemoryBooks.length,
+ memoryBooks: activeMemoryBooks.map(mb => ({
+  id: String(mb.id),
+  title: String(mb.title || (mb.storytellerName ? (mb.storytellerName + "'s Memory Book") : "Memory Book")),
+  storytellerName: String(mb.storytellerName || ""),
+  shareToken: String(mb.shareToken || ""),
+  storyCount: Array.isArray(mb.chapters) ? mb.chapters.filter(ch => ch && String(ch.text || ch.polishedText || "").trim()).length : 0,
+  compiledPageCount: Array.isArray(mb.compiledPages) ? mb.compiledPages.length : 0,
+  paceMode: String((mb.storytellerProfile && mb.storytellerProfile.paceMode) || "gentle"),
+  hasFullPass: Boolean(mb.hasFullPass || boundMemoirTokens.includes(String(mb.shareToken || "").trim()))
+ })),
  kidsBookPasses: Number(p.kidsBookPasses || 0) + Number(p.kidsIllusPasses || 0),
  kidsTwinColoringPasses: Number(p.kidsTwinColoringPasses || 0) + Number(p.kidsTwinPasses || 0),
+ kidsDrawnBookPasses: Number(p.kidsDrawnBookPasses || 0),
  bonusKidsImageCredits: Math.max(Number(p.bonusKidsImageCredits || 0), Number(p.kidsAiImageAllowance || 0)),
  purchasedBooks: Array.isArray(p.purchasedBooks) ? p.purchasedBooks : [],
  selectedFreeBooks: Array.isArray(p.selectedFreeBooks) ? p.selectedFreeBooks : [],
@@ -1660,13 +1740,22 @@ async function listAllCustomers(env, search = "") {
  aiStoriesSavedCount: Math.max(Number(p.aiStoriesCreatedCount || 0), personalBooks.filter(b => b && (b.isAiStory || b.author === "An AI Story")).length),
  extraAiStorySlots: Math.max(Number(p.aiStorySlotsBonus || 0), Number(p.extraAiStorySlots || 0)),
  cloneExpiresAt: p.cloneExpiresAt || null,
- personalBooks: personalBooks.map(b => ({
- id: b.id,
- title: b.title || "Untitled Book",
- author: b.author || "Customer Upload",
- pageCount: Array.isArray(b.pages) ? b.pages.length : 0,
- isAiStory: Boolean(b.isAiStory || b.author === "An AI Story")
- })),
+ personalBooks: personalBooks.map(b => {
+  const isMem = Boolean(b.isMemoryBook || memoryBookIdSet.has(String(b.id).trim()));
+  const pCnt = (Array.isArray(b.pages) && b.pages.length)
+   ? b.pages.length
+   : ((Array.isArray(b.compiledPages) && b.compiledPages.length)
+    ? b.compiledPages.length
+    : (Array.isArray(b.chapters) ? b.chapters.length : 0));
+  return {
+   id: b.id,
+   title: b.title || (b.storytellerName ? (b.storytellerName + "'s Memory Book") : "Untitled Book"),
+   author: b.author || (isMem ? "trueStory Memory Book" : "Customer Upload"),
+   pageCount: pCnt,
+   isMemoryBook: isMem,
+   isAiStory: Boolean(b.isAiStory || b.author === "An AI Story")
+  };
+ }),
  customVoices: customVoices.map(v => ({ id: v.id, name: v.name || "Cloned Voice" })),
  devices,
  hqNotes: Array.isArray(rec.hqNotes) ? rec.hqNotes : [],
@@ -1710,15 +1799,19 @@ function expandGiftedBookIds(bookId, curSet, profile = null) {
  if (profile) profile.memoryBookAddonPacks = Number(profile.memoryBookAddonPacks || 0) + 1;
  } else if (bookId === "kids-book-pass") {
  curSet.add("kids-book-pass");
+ curSet.add("kd-parent-book-uploader");
  if (profile) {
  profile.kidsBookPasses = Number(profile.kidsBookPasses || 0) + 1;
  profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 12;
+ profile.kidsParentUploaderUnlocked = true;
  }
  } else if (bookId === "kids-twin-coloring-pass") {
  curSet.add("kids-twin-coloring-pass");
+ curSet.add("kd-parent-book-uploader");
  if (profile) {
  profile.kidsTwinColoringPasses = Number(profile.kidsTwinColoringPasses || 0) + 1;
  profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 24;
+ profile.kidsParentUploaderUnlocked = true;
  }
  } else if (bookId === "kids-drawn-pass") {
  curSet.add("kids-drawn-pass");
@@ -1728,11 +1821,13 @@ function expandGiftedBookIds(bookId, curSet, profile = null) {
  } else if (bookId === "family-creator-bundle") {
  curSet.add("memory-book-pass");
  curSet.add("kids-book-pass");
+ curSet.add("kd-parent-book-uploader");
  curSet.add("family-creator-bundle");
  if (profile) {
  profile.memoryBookPasses = Number(profile.memoryBookPasses || 0) + 1;
  profile.kidsBookPasses = Number(profile.kidsBookPasses || 0) + 3;
  profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 36;
+ profile.kidsParentUploaderUnlocked = true;
  }
  } else if (bookId === "all-dr-dirt-11" || bookId === "book-dr-dirt") {
  curSet.add("book-dr-dirt");
@@ -1744,16 +1839,70 @@ function expandGiftedBookIds(bookId, curSet, profile = null) {
  curSet.add("memory-book-pass");
  curSet.add("kids-book-pass");
  curSet.add("kids-twin-coloring-pass");
+ curSet.add("kd-parent-book-uploader");
  curSet.add("family-creator-bundle");
+ curSet.add("everything-bundle");
  BUILTIN_BOOKS_CATALOG.forEach(b => curSet.add(b.id));
  if (profile) {
- profile.memoryBookPasses = Math.max(1, Number(profile.memoryBookPasses || 0));
- profile.kidsBookPasses = Math.max(3, Number(profile.kidsBookPasses || 0));
- profile.kidsTwinColoringPasses = Math.max(1, Number(profile.kidsTwinColoringPasses || 0));
+ profile.memoryBookPasses = Number(profile.memoryBookPasses || 0) + 1;
+ profile.kidsBookPasses = Number(profile.kidsBookPasses || 0) + 3;
+ profile.kidsTwinColoringPasses = Number(profile.kidsTwinColoringPasses || 0) + 1;
+ profile.kidsDrawnBookPasses = Number(profile.kidsDrawnBookPasses || 0) + 1;
  profile.bonusKidsImageCredits = Number(profile.bonusKidsImageCredits || 0) + 36;
+ profile.kidsParentUploaderUnlocked = true;
  }
  } else {
  curSet.add(bookId);
+ }
+}
+
+async function syncCustomerAddonCountToMemoirShares(env, userRecord, allowAutoBind = true) {
+ if (!env.WITHYOU_KV || !userRecord || !userRecord.profile) return;
+ const p = userRecord.profile;
+ const isVipOrAdmin = Boolean(userRecord.isVip || userRecord.isAdmin);
+ const ownedPasses = Number(p.memoryBookPasses || 0);
+ const addonCnt = Math.max(0, Number(p.memoryBookAddonPacks || 0));
+ const boundList = (Array.isArray(p.boundMemoirTokens) ? p.boundMemoirTokens : [])
+  .map(t => String(t || "").trim().replace(/[^a-zA-Z0-9_-]/g, ""))
+  .filter(t => t.length >= 6);
+ let profileBoundChanged = false;
+
+ const tokens = new Set(boundList);
+ (Array.isArray(p.memoryBooks) ? p.memoryBooks : []).forEach(mb => {
+  const clean = String((mb && mb.shareToken) || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+  if (clean.length >= 6) {
+   tokens.add(clean);
+   if (allowAutoBind && !isVipOrAdmin && !boundList.includes(clean) && boundList.length < ownedPasses) {
+    boundList.push(clean);
+    mb.hasFullPass = true;
+    profileBoundChanged = true;
+   }
+  }
+ });
+
+ if (profileBoundChanged) {
+  p.boundMemoirTokens = boundList.slice(0, 50);
+  if (userRecord.email) {
+   await putKvJson(env, `user:${String(userRecord.email).trim().toLowerCase()}`, userRecord);
+  }
+ }
+
+ const targetMaxCh = Math.min(150, 25 + addonCnt * 15);
+ const targetMaxVid = Math.min(120, 20 + addonCnt * 15);
+ for (const tok of tokens) {
+  const sKey = `memoir:share:${tok}`;
+  const sRec = await getKvJson(env, sKey, null);
+  if (sRec && typeof sRec === "object") {
+   sRec.addonPackCount = Math.max(Number(sRec.addonPackCount || 0), addonCnt);
+   const unlocked = Boolean(sRec.hasFullPass || isVipOrAdmin || boundList.includes(tok));
+   if (unlocked) {
+    sRec.hasFullPass = true;
+    sRec.maxChapters = Math.min(150, Math.max(Number(sRec.maxChapters || 25), targetMaxCh));
+    sRec.maxVideoDrops = Math.min(120, Math.max(Number(sRec.maxVideoDrops || 20), targetMaxVid));
+   }
+   sRec.updatedAt = Date.now();
+   await putKvJson(env, sKey, sRec);
+  }
  }
 }
 
@@ -1925,6 +2074,54 @@ async function handleCustomerAction(request, env) {
   } catch (_) {}
  }
  logSummary = `Deleted customer cloned voice '${voiceId}' (tombstoned across devices)`;
+ } else if (action === "grant_memory_pass") {
+  const addCnt = Math.max(1, Math.min(25, Number(body.count || 1)));
+  p.memoryBookPasses = Math.max(0, Number(p.memoryBookPasses || 0) + addCnt);
+  const cur = new Set(Array.isArray(p.purchasedBooks) ? p.purchasedBooks : []);
+  cur.add("memory-book-pass");
+  p.purchasedBooks = Array.from(cur);
+  logSummary = `Granted +${addCnt} Guided Memory Book Pass${addCnt > 1 ? "es" : ""} (Total: ${p.memoryBookPasses})`;
+ } else if (action === "grant_memory_addon") {
+  const addCnt = Math.max(1, Math.min(25, Number(body.count || 1)));
+  p.memoryBookAddonPacks = Math.max(0, Number(p.memoryBookAddonPacks || 0) + addCnt);
+  const cur = new Set(Array.isArray(p.purchasedBooks) ? p.purchasedBooks : []);
+  cur.add("memory-book-addon");
+  p.purchasedBooks = Array.from(cur);
+  logSummary = `Granted +${addCnt} trueStory Add-On Pack${addCnt > 1 ? "s" : ""} (+${addCnt * 15} Chapters & +${addCnt * 15} Family Videos • Total Add-Ons: ${p.memoryBookAddonPacks})`;
+ } else if (action === "set_memory_counters") {
+  if (body.memoryBookPasses !== undefined) {
+   p.memoryBookPasses = Math.max(0, Math.round(Number(body.memoryBookPasses || 0)));
+  }
+  if (body.memoryBookAddonPacks !== undefined) {
+   p.memoryBookAddonPacks = Math.max(0, Math.round(Number(body.memoryBookAddonPacks || 0)));
+  }
+  logSummary = `Updated trueStory counters (Passes: ${Number(p.memoryBookPasses || 0)}, +15 Ch. Add-Ons: ${Number(p.memoryBookAddonPacks || 0)})`;
+ } else if (action === "release_memoir_bindings") {
+  const prevTokens = (Array.isArray(p.boundMemoirTokens) ? p.boundMemoirTokens : [])
+   .map(t => String(t || "").trim().replace(/[^a-zA-Z0-9_-]/g, ""))
+   .filter(t => t.length >= 6);
+  const prevBound = prevTokens.length;
+  p.boundMemoirTokens = [];
+  if (!userRecord.isVip && !userRecord.isAdmin) {
+   for (const oldTok of prevTokens) {
+    const sRec = await getKvJson(env, `memoir:share:${oldTok}`, null);
+    if (sRec && typeof sRec === "object" && !sRec.redeemedGiftCode) {
+     sRec.hasFullPass = false;
+     sRec.maxChapters = 1;
+     sRec.maxVideoDrops = 1;
+     sRec.updatedAt = Date.now();
+     await putKvJson(env, `memoir:share:${oldTok}`, sRec);
+    }
+   }
+   if (Array.isArray(p.memoryBooks)) {
+    p.memoryBooks.forEach(mb => {
+     if (mb && prevTokens.includes(String(mb.shareToken || "").trim()) && !mb.redeemedGiftCode) {
+      mb.hasFullPass = false;
+     }
+    });
+   }
+  }
+  logSummary = `Released ${prevBound} bound Memory Book pass slot${prevBound === 1 ? "" : "s"} (resetting unbound test share links to Chapter 1 Trial)`;
  } else {
  return jsonResponse({ error: "Unknown customer action." }, 400);
  }
@@ -1933,6 +2130,7 @@ async function handleCustomerAction(request, env) {
  userRecord.hqNotes.unshift({ at: Date.now(), summary: logSummary, note: String(body.note || "").trim() });
  userRecord.hqNotes = userRecord.hqNotes.slice(0, 40);
  await putKvJson(env, `user:${email}`, userRecord);
+ await syncCustomerAddonCountToMemoirShares(env, userRecord, action !== "release_memoir_bindings").catch(() => {});
  const updatedList = await listAllCustomers(env, email);
  return jsonResponse({ ok: true, summary: logSummary, message: logSummary, customer: updatedList[0] || null });
 }
@@ -1967,6 +2165,50 @@ async function handleInboxGet(env) {
  return jsonResponse({ ok: true, items: Array.isArray(items) ? items : [] });
 }
 
+async function syncMemoirShareHelpAlertResolved(env, item, isResolved = true) {
+ if (!env.WITHYOU_KV || !item || !item.context) return;
+ const tok = String(item.context.shareToken || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+ if (!tok || tok === "local" || tok.length < 6) return;
+ const sKey = `memoir:share:${tok}`;
+ const sRec = await getKvJson(env, sKey, null);
+ if (!sRec || !Array.isArray(sRec.helpAlerts)) return;
+ let changed = false;
+ for (const a of sRec.helpAlerts) {
+  if (a && a.id === item.id) {
+   a.resolved = Boolean(isResolved);
+   a.resolvedAt = isResolved ? Date.now() : null;
+   a.resolvedByHq = Boolean(isResolved);
+   changed = true;
+  }
+ }
+ if (changed) {
+  sRec.updatedAt = Date.now();
+  await putKvJson(env, sKey, sRec);
+ }
+ const ownerEmail = String(item.fromEmail || (sRec && sRec.purchaserEmail) || "").trim().toLowerCase();
+ if (ownerEmail) {
+  const uRec = await getKvJson(env, `user:${ownerEmail}`, null);
+  if (uRec && uRec.profile && Array.isArray(uRec.profile.memoryBooks)) {
+   let uChanged = false;
+   uRec.profile.memoryBooks.forEach(mb => {
+    if (mb && Array.isArray(mb.helpAlerts)) {
+     mb.helpAlerts.forEach(a => {
+      if (a && a.id === item.id && Boolean(a.resolved) !== Boolean(isResolved)) {
+       a.resolved = Boolean(isResolved);
+       a.resolvedAt = isResolved ? Date.now() : null;
+       uChanged = true;
+      }
+     });
+    }
+   });
+   if (uChanged) {
+    uRec.updatedAt = Date.now();
+    await putKvJson(env, `user:${ownerEmail}`, uRec);
+   }
+  }
+ }
+}
+
 async function handleInboxAction(request, env) {
  const body = await safeJson(request, {});
  const items = await getKvJson(env, HQ_INBOX_KEY, []);
@@ -1987,7 +2229,7 @@ async function handleInboxAction(request, env) {
  createdAt: Date.now(),
  replies: []
  });
- await putKvJson(env, HQ_INBOX_KEY, list.slice(0, 300));
+ await putKvJson(env, HQ_INBOX_KEY, list.slice(0, 500));
  return jsonResponse({ ok: true, items: list });
  }
  const item = list.find(x => x && x.id === id);
@@ -2074,16 +2316,44 @@ async function handleInboxAction(request, env) {
     item.pronApproved = true;
     item.approvedWord = word;
     item.approvedPhonetic = phonetic;
-  } else if (action === "toggle_watch_praise") {
+  } else if (action === "resolve_truestory_help") {
+ item.status = "resolved";
+ item.resolvedAt = Date.now();
+ await syncMemoirShareHelpAlertResolved(env, item, true).catch(() => {});
+ const optNote = String(body.replyText || "").trim();
+ if (optNote && item.fromEmail && env.WITHYOU_KV) {
+  const cleanEmail = item.fromEmail.trim().toLowerCase();
+  const u = await getKvJson(env, `user:${cleanEmail}`, null);
+  if (u) {
+   u.hqMessages = Array.isArray(u.hqMessages) ? u.hqMessages : [];
+   u.hqMessages.unshift({ id: randomHex(6), text: optNote, kind: "truestory_help", createdAt: Date.now(), unread: true });
+   u.hqMessages = u.hqMessages.slice(0, 40);
+   u.updatedAt = Date.now();
+   await putKvJson(env, `user:${cleanEmail}`, u);
+  }
+  item.replies = Array.isArray(item.replies) ? item.replies : [];
+  item.replies.push({ text: optNote, at: Date.now() });
+ }
+ } else if (action === "toggle_watch_praise") {
  item.featuredOnWatch = !item.featuredOnWatch;
  } else if (action === "set_status") {
  item.status = String(body.status || "resolved");
+ if (item.status === "resolved") {
+  await syncMemoirShareHelpAlertResolved(env, item, true).catch(() => {});
+ }
  } else if (action === "delete") {
  const filtered = list.filter(x => x && x.id !== id);
  await putKvJson(env, HQ_INBOX_KEY, filtered);
  return jsonResponse({ ok: true, items: filtered });
  }
- await putKvJson(env, HQ_INBOX_KEY, list);
+ if (action === "reply_and_gift") {
+  await syncMemoirShareHelpAlertResolved(env, item, true).catch(() => {});
+  if (item.fromEmail && body.giftBookId) {
+   const uAfter = await getKvJson(env, `user:${item.fromEmail.trim().toLowerCase()}`, null);
+   if (uAfter) await syncCustomerAddonCountToMemoirShares(env, uAfter).catch(() => {});
+  }
+ }
+ await putKvJson(env, HQ_INBOX_KEY, list.slice(0, 500));
  return jsonResponse({ ok: true, items: list });
 }
 
@@ -2221,7 +2491,7 @@ async function handleSalesAndPromos(request, env) {
  redemptions: Number((prevPass && prevPass.redemptions) || 0),
  paidConversions: Number((prevPass && prevPass.paidConversions) || 0),
  ref: refSlug,
- shareUrl: `${PUBLIC_APP_URL}/?gift=${encodeURIComponent(code)}&ref=${encodeURIComponent(refSlug)}`,
+ shareUrl: `${String(chosenBookId || "").startsWith("kids-") ? String((await getHqDoorsConfig(env)).kidsDeskUrl || "https://kidsdesk.pages.dev").replace(/\/+$/, "") : PUBLIC_APP_URL}/?gift=${encodeURIComponent(code)}&ref=${encodeURIComponent(refSlug)}`,
  shortHqUrl: `${HQ_PUBLIC_URL}/g/${encodeURIComponent(code)}`,
  boothMode: Boolean(body.boothMode),
  giftedByHq: true,
@@ -2642,8 +2912,9 @@ async function handleMasterBackup(request, env) {
 }
 
 async function handleBootstrap(env) {
- const [walletGuard, booksData, customers, inbox, sales, commercials, campaigns, dockSaved, nowPlaying, passersby, roles, magicPasses, dayMetrics] = await Promise.all([
+ const [walletGuard, doorsConfig, booksData, customers, inbox, sales, commercials, campaigns, dockSaved, nowPlaying, passersby, roles, magicPasses, dayMetrics] = await Promise.all([
  getWalletGuardState(env),
+ getHqDoorsConfig(env),
  getMergedGlobalBooks(env),
  listAllCustomers(env, ""),
  getKvJson(env, HQ_INBOX_KEY, []),
@@ -2668,6 +2939,7 @@ async function handleBootstrap(env) {
  return jsonResponse({
  ok: true,
  walletGuard,
+ doorsConfig,
  books: {
  allBooks: booksData.allBooks,
  customBooks: booksData.customList,
@@ -2760,6 +3032,7 @@ export default {
  if (url.pathname.startsWith("/media/commercial/")) return streamR2Commercial(request, env, url.pathname.slice("/media/commercial/".length));
  if (url.pathname.startsWith("/g/")) return handleMagicPassShortRedirect(env, url.pathname.slice(3));
  if (url.pathname === "/api/twilio/sms" && request.method === "POST") return handleTwilioInboundSms(request, env);
+ if (url.pathname === "/api/public/doors-config" && request.method === "GET") return jsonResponse({ ok: true, doorsConfig: await getHqDoorsConfig(env) });
  if (url.pathname === "/api/hq/login" && request.method === "POST") return handleHqLogin(request, env);
 
  if (url.pathname.startsWith("/api/hq/")) {
@@ -2767,6 +3040,7 @@ export default {
  if (!auth.ok) return jsonResponse({ error: "HQ authentication required. Please enter your admin password." }, 401);
  if (url.pathname === "/api/hq/bootstrap") return handleBootstrap(env);
  if (url.pathname === "/api/hq/heartbeat") return handleHeartbeat(env);
+ if (url.pathname === "/api/hq/doors-config") return request.method === "POST" ? handleHqDoorsConfigSave(request, env) : jsonResponse({ ok: true, doorsConfig: await getHqDoorsConfig(env) });
  if (url.pathname === "/api/hq/wallet-guard") return request.method === "POST" ? handleWalletGuardSave(request, env) : jsonResponse({ ok: true, walletGuard: await getWalletGuardState(env) });
  if (url.pathname === "/api/hq/books" && request.method === "POST") return handleBooksSave(request, env);
  if (url.pathname === "/api/hq/books" && request.method === "GET") return jsonResponse(Object.assign({ ok: true }, await getMergedGlobalBooks(env)));
